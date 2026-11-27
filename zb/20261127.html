@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容运营周报 · 2026.11.23–11.27</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f4f6f9;--card:#fff;--ink:#111827;--ink2:#5b6472;--ink3:#94a3b8;
+  --line:#e9edf2;--brand:#4f46e5;--green:#10b981;--amber:#f59e0b;--sky:#0ea5e9;--red:#ef4444;
+  --radius:16px;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;padding:28px 18px 72px;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+
+/* 顶部周报切换 */
+.week-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.week-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:12px;
+  background:var(--card);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;
+  border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04);transition:all .15s ease}
+.week-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#1e293b,#0f172a 55%,#241f4f);
+  color:#fff;border-radius:22px;padding:34px 34px 30px}
+.hero::after{content:"";position:absolute;width:340px;height:340px;right:-100px;top:-130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(99,102,241,.55),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;font-weight:600;
+  color:#a5b4fc;text-transform:uppercase}
+.hero-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#818cf8;box-shadow:0 0 0 4px rgba(129,140,248,.2)}
+.hero h1{font-size:30px;line-height:1.25;margin:10px 0 8px;font-weight:700;letter-spacing:-.01em}
+.hero-sub{color:#cbd5e1;font-size:15px;max-width:780px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta span{font-size:13px;color:#e2e8f0;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 14px}
+
+/* KPI：6 张卡 */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:var(--card);border-radius:14px;padding:16px 15px;position:relative;overflow:hidden;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--brand))}
+.kpi-label{font-size:12px;color:var(--ink2);font-weight:500;white-space:nowrap}
+.kpi-value{font-size:26px;font-weight:700;line-height:1.15;margin:5px 0 3px;letter-spacing:-.02em}
+.kpi-value small{font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:2px}
+.kpi-note{font-size:11.5px;color:var(--ink3);line-height:1.45}
+.kpi.muted .kpi-value{color:#64748b}
+.kpi-chips{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 5px}
+.kpi-chips .chip{font-size:10.5px;padding:1px 7px}
+.chip{display:inline-flex;align-items:center;font-size:11.5px;padding:2px 9px;border-radius:999px;
+  background:#f1f5f9;color:#475569;white-space:nowrap;font-weight:500}
+.chip.blue{background:#eef2ff;color:#4f46e5}
+.chip.green{background:#ecfdf5;color:#059669}
+.chip.amber{background:#fffbeb;color:#b45309}
+.chip.sky{background:#e0f2fe;color:#0369a1}
+.chip.red{background:#fef2f2;color:#dc2626}
+
+/* Card */
+.card{background:var(--card);border-radius:var(--radius);padding:24px 26px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.card-head h2{font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:9px}
+.card-head h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--brand)}
+.card-head .hint{font-size:12.5px;color:var(--ink3);text-align:right}
+
+/* 主表 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.main{border-collapse:separate;border-spacing:0;width:100%;min-width:1080px;font-size:13px}
+table.main th{background:#fafbfc;color:var(--ink2);font-weight:600;font-size:12px;padding:11px 10px;
+  text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:2}
+table.main td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+table.main tbody tr:last-child td{border-bottom:none}
+table.main tbody tr:hover td{background:#fbfcfe}
+td.t-left,th.t-left{text-align:left}
+td.plat{font-weight:700;white-space:nowrap;border-left:4px solid var(--pc,#4f46e5);background:#fcfcfe}
+td.acc{white-space:nowrap;font-weight:500;color:var(--ink2)}
+td.content{text-align:left;min-width:250px;font-weight:500;line-height:1.5}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+td.strong{font-weight:700;color:var(--brand)}
+.form-tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:#4f46e5;font-weight:600}
+.form-tag.v{background:#e0f2fe;color:#0369a1}
+.tbl-note{font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.8}
+
+/* 图表 */
+.chart-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;justify-content:center;gap:20px;margin-top:10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* 成果汇总网格 */
+.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.outcome-item{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.outcome-k{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:3px}
+.outcome-v{font-size:13px;color:var(--ink2);line-height:1.5}
+
+/* 总结 */
+.summary p{font-size:14px;color:var(--ink2);line-height:1.95;margin-bottom:14px}
+.summary p:last-child{margin-bottom:0}
+.summary p strong{color:var(--ink);font-weight:600}
+
+/* 时间线 */
+.tl-day{display:flex;gap:16px;position:relative;padding-bottom:20px}
+.tl-day:last-child{padding-bottom:0}
+.tl-day:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:2px;width:2px;background:var(--line)}
+.tl-marker{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;
+  color:var(--brand);font-weight:700;font-size:14px;border:1px solid #e0e7ff}
+.tl-body{flex:1;min-width:0;padding-top:3px}
+.tl-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.tl-head h3{font-size:15px;font-weight:700}
+.tl-head .count{font-size:12px;color:var(--ink3)}
+.tl-items{display:flex;flex-direction:column;gap:9px}
+.tl-item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;background:#fafbfc;
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tl-item-title{font-size:14px;font-weight:600;margin-bottom:2px}
+.tl-item-desc{font-size:13px;color:var(--ink2)}
+.tl-item-tags{display:flex;flex-wrap:wrap;gap:6px;flex:0 0 auto;justify-content:flex-end}
+
+/* 下周计划 */
+.plan{display:flex;flex-direction:column;gap:11px}
+.plan-row{display:flex;gap:12px;align-items:flex-start;background:#fafbfc;border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px}
+.plan-day{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#eef2ff;
+  color:var(--brand);font-weight:700;font-size:13px;border:1px solid #e0e7ff}
+.plan-body{flex:1;min-width:0}
+.plan-title{font-size:14px;font-weight:600;margin-bottom:2px}
+.plan-desc{font-size:13px;color:var(--ink2)}
+.focus-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.focus-item{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;color:var(--ink2)}
+.focus-item strong{color:var(--ink);display:block;margin-bottom:2px;font-size:13.5px}
+
+/* 转化漏斗与渠道 */
+.conv-overview{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.conv-box{background:#fafbfc;border:1px solid var(--line);border-radius:14px;padding:20px 14px;text-align:center;position:relative;overflow:hidden}
+.conv-box.actual{border-left:4px solid var(--brand)}
+.conv-box.active{border-left:4px solid var(--green)}
+.conv-box.rate{border-left:4px solid #8b5cf6}
+.conv-box.paid{border-left:4px solid var(--sky)}
+.conv-box.forecast{border-left:4px solid var(--amber)}
+.conv-title{font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:10px}
+.conv-number{font-size:34px;font-weight:800;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.conv-box.actual .conv-number{color:var(--brand)}
+.conv-box.active .conv-number{color:var(--green)}
+.conv-box.rate .conv-number{color:#8b5cf6}
+.conv-box.paid .conv-number{color:var(--sky)}
+.conv-box.forecast .conv-number{color:var(--amber)}
+.conv-number span{font-size:14px;font-weight:600;color:var(--ink2);margin-left:3px}
+
+.conv-split{display:grid;grid-template-columns:1fr 1.6fr;gap:18px;margin-bottom:12px}
+.sub-panel{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:16px}
+.sub-panel h3{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--ink)}
+.ch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.ch-row:last-child{border-bottom:none}
+.ch-name{font-weight:600;color:var(--ink)}
+.ch-detail{font-size:12px;color:var(--ink3);margin-top:2px}
+.ch-val{font-weight:700;color:var(--brand);white-space:nowrap}
+
+table.mini{width:100%;border-collapse:collapse;font-size:12.5px}
+table.mini th{text-align:left;color:var(--ink2);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.mini td{padding:8px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.45}
+table.mini tr:last-child td{border-bottom:none}
+table.mini td.u-id{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+.conv-note{font-size:12.5px;color:var(--ink3);margin-top:10px;line-height:1.8}
+
+.foot{font-size:12.5px;color:var(--ink3);text-align:center;padding-top:4px;line-height:1.9}
+
+@media(max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .conv-overview{grid-template-columns:repeat(3,1fr)}
+  .conv-split{grid-template-columns:1fr}
+  .outcome-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:980px){
+  .chart-grid{grid-template-columns:1fr}
+  .focus-list{grid-template-columns:1fr}
+}
+@media(max-width:860px){.hero{padding:28px 24px 26px}.hero h1{font-size:24px}}
+@media(max-width:560px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .conv-overview{grid-template-columns:1fr}
+  .outcome-grid{grid-template-columns:1fr}
+  .tl-item{flex-direction:column;gap:8px}
+  .tl-item-tags{justify-content:flex-start}
+  .kpi-value{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="week-nav" aria-label="周报切换">
+    <a class="week-btn" href="20261120.html">← 上一周（11.20）</a>
+    <a class="week-btn" href="20261204.html">下一周（12.04）→</a>
+  </nav>
+  <header class="hero" id="hero"></header>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>全渠道内容数据总表</h2>
+      <span class="hint">17 份明细表汇总 · 空白「—」表示平台未提供该指标</span>
+    </div>
+    <div class="tbl-wrap" id="mainTable"></div>
+    <div class="tbl-note" id="tblNote"></div>
+  </section>
+
+  <section class="chart-grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>各内容播放 / 阅读量对比</h2>
+        <span class="hint">单位：次</span>
+      </div>
+      <div id="chartBar"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>抖音留存曲线</h2>
+        <span class="hint">官号 vs 小号 · 0–60 秒</span>
+      </div>
+      <div id="chartRetention"></div>
+      <div class="legend">
+        <span><i style="background:#4f46e5"></i>抖音官号</span>
+        <span><i style="background:#0ea5e9"></i>抖音小号</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="chart-grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>抖音流量来源对比</h2>
+        <span class="hint">官号 vs 小号</span>
+      </div>
+      <div id="chartTraffic"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>公众号读者画像</h2>
+        <span class="hint">《为什么有些工厂产品明明比不上你…》</span>
+      </div>
+      <div id="chartAudience"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>本周工作明细与成果</h2>
+      <span class="hint">11.23 周一 — 11.27 周五</span>
+    </div>
+    <div id="timeline"></div>
+    <div class="outcome-grid" id="outcomes"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>本周总结与产品反馈</h2></div>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>下周计划与运营重点</h2>
+      <span class="hint">周一 — 周五固定生产节奏</span>
+    </div>
+    <div class="plan" id="plan"></div>
+    <div class="focus-list" id="focusList"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>挖物平台注册与转化漏斗</h2>
+      <span class="hint">本周注册 21 人 · 实际使用 5 人 · 使用率 23.81%</span>
+    </div>
+    <div class="conv-overview" id="convOverview"></div>
+    <div class="conv-split" id="convSplit"></div>
+    <p class="conv-note" id="convNote"></p>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script>
+/* =========================================================
+   数据区（每周只改这里）
+   ========================================================= */
+const DATA = {
+  hero:{
+    tag:"WEEKLY REPORT",
+    title:"内容运营周报",
+    summary:"本周完成 3 条核心原创内容（1 图文 + 2 视频）、腾讯广告素材（视频累计 4 条 + 图片素材）及 5 篇 GEO/SEO 文章（搜狐/百家/头条），全渠道内容累计播放/阅读 6,715 次，互动 43 次；搜狐号 SEO 已可被各大搜索引擎检索，部分文章已实现 GEO 检索收录。平台端本周新增注册 21 人、实际使用 5 人（注册使用率 23.81%）、付费 0 人。",
+    meta:["2026 W48 · 11.23 — 11.27","公众号 / 小红书 / 抖音 / 快手 / 资讯号 / 腾讯AD","官号 + 小号 双矩阵"]
+  },
+
+  /* KPI：6 项 */
+  kpis:[
+    { label:"原创内容", value:"3", unit:"条", note:"另 GEO 文章 5 篇 · AD 素材若干",
+      chips:["图文 ×1","视频 ×2"], color:"#4f46e5" },
+    { label:"分发账号", value:"7", unit:"个", note:"4 社媒 + 3 资讯分发", color:"#0ea5e9" },
+    { label:"播放/阅读", value:"6,715", unit:"次", note:"快手双号占 92.2% · 抖音小号 290", color:"#10b981" },
+    { label:"总互动", value:"43", unit:"次", note:"赞 / 评 / 藏 / 分享（另在看 6）", color:"#f59e0b" },
+    { label:"净涨粉", value:"0", unit:"人", note:"本周各平台暂无净增粉丝", color:"#ef4444" },
+    { label:"本周注册", value:"21", unit:"人", note:"实际使用 5 人（23.81%）· 付费 0", color:"#64748b", muted:true }
+  ],
+
+  table:[
+    { platform:"公众号", pc:"#4f46e5", account:"主号",
+      content:"为什么有些工厂产品明明比不上你，生意却做得比你好？", form:"图文",
+      exposure:"78", views:"64", ctr:"5.1%", dur:"31s", comp:"18.75%",
+      like:"7", comment:"0", share:"9", collect:"0", follow:"0" },
+
+    { platform:"小红书", pc:"#ef4444", account:"官号",
+      content:"产品明明更好，为什么生意却不如别人？", form:"视频",
+      exposure:"136", views:"23", ctr:"7.9%", dur:"16.8s", comp:"0%",
+      like:"—", comment:"—", share:"—", collect:"—", follow:"0" },
+
+    { platform:"小红书", pc:"#ef4444", account:"小号",
+      content:"愚公移山：挖物降临！", form:"视频",
+      exposure:"—", views:"115", ctr:"—", dur:"—", comp:"—",
+      like:"—", comment:"—", share:"—", collect:"—", follow:"—" },
+
+    { platform:"抖音", pc:"#0f172a", account:"官号",
+      content:"产品明明更好，为什么生意却不如别人？", form:"视频",
+      exposure:"—", views:"32", ctr:"—", dur:"20s", comp:"14.29%",
+      like:"5", comment:"1", share:"0", collect:"4", follow:"0" },
+
+    { platform:"抖音", pc:"#0f172a", account:"小号",
+      content:"愚公移山：挖物降临！", form:"视频",
+      exposure:"—", views:"290", ctr:"—", dur:"16s", comp:"6.19%",
+      like:"2", comment:"0", share:"0", collect:"2", follow:"0" },
+
+    { platform:"快手", pc:"#f97316", account:"官号",
+      content:"产品明明更好，为什么生意却不如别人？", form:"视频",
+      exposure:"—", views:"3,094", ctr:"—", dur:"—", comp:"0%",
+      like:"5", comment:"1", share:"0", collect:"1", follow:"0" },
+
+    { platform:"快手", pc:"#f97316", account:"小号",
+      content:"愚公移山：挖物降临！", form:"视频",
+      exposure:"—", views:"3,097", ctr:"—", dur:"—", comp:"5.81%",
+      like:"4", comment:"1", share:"0", collect:"1", follow:"0" }
+  ],
+
+  tblNote:"说明：① 公众号「曝光」为送达人数 78，「点击率」= 公众号消息阅读 4 ÷ 送达 78（5.1%）；完播率为「完读率」18.75%，另有「在看 6」，阅读 64 人中朋友圈来源 52 人（含聊天会话 12 人）。② 小红书未提供点赞/评论/收藏明细，以「—」占位；《愚公移山：挖物降临！》明细表除观看数 115 外其余指标原始值为 -1，视为无数据。③ 抖音数据来自《内容吸引力/流量/观众/粉丝/流量来源》系列明细表，官号平均播放时长 20s、粉丝播放占比 81.25%，小号推荐页流量占比 97.7%、非粉触达 99.66%。④ 快手官号播放量为 11.25–11.26 累计（3,033 + 61 = 3,094），互动指标取累计值（赞 5、评 1、藏 1）；快手双号平均播放时长原始数据异常，未采用。⑤ 搜狐号 / 百家号 / 头条号本周发布 5 篇 GEO/SEO 文章，未导出播放明细表。",
+
+  barData:[
+    { label:"快手小号 · 愚公移山：挖物降临！", value:3097, color:"#fb923c" },
+    { label:"快手官号 · 产品明明更好…", value:3094, color:"#f97316" },
+    { label:"抖音小号 · 愚公移山：挖物降临！", value:290, color:"#334155" },
+    { label:"小红书小号 · 愚公移山：挖物降临！", value:115, color:"#f87171" },
+    { label:"公众号主号 · 为什么有些工厂…", value:64, color:"#4f46e5" },
+    { label:"抖音官号 · 产品明明更好…", value:32, color:"#0f172a" },
+    { label:"小红书官号 · 产品明明更好…", value:23, color:"#ef4444" }
+  ],
+
+  retention:{
+    seconds:[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60],
+    main:[100,57.14,45.71,38.1,36.19,30.48,26.67,24.76,22.86,20.95,20.95,19.05,17.14,17.14,17.14,17.14,17.14,15.24,13.33,13.33,13.33,11.43,11.43,11.43,11.43,11.43,11.43,11.43,11.43,11.43,11.43],
+    sub:[100,69.47,49.22,40.19,34.89,32.09,30.22,27.73,24.3,23.36,20.56,20.25,19.94,19.0,19.0,17.76,17.76,16.82,16.82,15.58,15.26,14.95,13.08,12.77,12.46,11.84,11.53,11.53,11.53,10.9,10.9]
+  },
+
+  traffic:{
+    labels:["推荐页","个人主页","朋友页","消息页","搜索","其他"],
+    main:[57.1,23.8,9.5,7.1,0,2.4],
+    sub:[97.7,1.3,0.3,0,0.7,0]
+  },
+
+  audience:[
+    { group:"年龄", items:[["26-35 岁",51.56],["36-45 岁",32.81],["18-25 岁",12.5],["46-55 岁",3.12]] },
+    { group:"地域", items:[["福建省",75],["广东省",18.75],["黑龙江省",3.12],["山东省",1.56],["浙江省",1.56]] },
+    { group:"性别", items:[["男",67.19],["女",32.81]] }
+  ],
+
+  days:[
+    { day:"一", items:[
+      { title:"腾讯广告（腾讯AD）视频素材", desc:"制作腾讯广告视频素材，结合上周已完成素材，本阶段累计完成 4 条视频", tags:["腾讯AD","视频"] },
+      { title:"公众号文章内容制作", desc:"主号《为什么有些工厂产品明明比不上你，生意却做得比你好？》撰写与排版", tags:["图文","公众号"] }
+    ]},
+    { day:"二", items:[
+      { title:"公众号发布", desc:"正式发布公众号主号文章", tags:["发布","公众号"] },
+      { title:"官号视频制作推进", desc:"启动并推进抖音、快手、小红书三平台官号视频《产品明明更好，为什么生意却不如别人？》制作", tags:["视频","官号"] }
+    ]},
+    { day:"三", items:[
+      { title:"官号视频多平台发布", desc:"《产品明明更好…》发布至抖音 / 快手 / 小红书官号", tags:["发布","官号"] },
+      { title:"腾讯AD图片素材 + 小号内容启动", desc:"制作腾讯AD广告图片素材；同步启动抖音、快手、小红书三平台小号视频制作", tags:["腾讯AD","小号"] }
+    ]},
+    { day:"四", items:[
+      { title:"小号视频完成并发布", desc:"受挖物AI报错影响，周四完成《愚公移山：挖物降临！》制作并发布至抖音 / 快手 / 小红书小号", tags:["视频","小号"] },
+      { title:"三平台 GEO / SEO 文章发布", desc:"制作 5 篇文章（3 篇挖物及电商垂直领域 + 2 篇日常维护及权重保持），同步发布至搜狐号 / 百家号 / 头条号", tags:["GEO/SEO","分发"] }
+    ]},
+    { day:"五", items:[
+      { title:"数据统计与竞品分析", desc:"统计本周各平台内容发布与运营数据，开展竞品账号及内容分析，整理下周规划", tags:["复盘","竞品"] }
+    ]}
+  ],
+
+  outcomes:[
+    { k:"公众号", v:"1 篇文章制作及发布（阅读 64、分享 9、完读率 18.75%）" },
+    { k:"腾讯AD", v:"视频素材累计完成 4 条；同步完成广告图片素材制作" },
+    { k:"官号运营", v:"抖音 / 快手 / 小红书视频《产品明明更好…》制作与发布" },
+    { k:"小号运营", v:"抖音 / 快手 / 小红书视频《愚公移山：挖物降临！》制作与发布" },
+    { k:"GEO / SEO 内容", v:"5 篇文章覆盖搜狐号、百家号、头条号（3 垂直 + 2 维护）" },
+    { k:"数据运营", v:"全平台数据统计、竞品账号及内容分析" }
+  ],
+
+  summary:[
+    "<strong>多渠道内容与 SEO/GEO 成效：</strong>本周完成了公众号、腾讯AD素材（视频累计 4 条及广告图片）、三大平台官号与小号视频，以及搜狐号、百家号、头条号 5 篇文章等多渠道内容生产与发布，并完成全平台数据统计与竞品分析。值得肯定的是，<strong>搜狐号做的 SEO 已经可以被各大搜索引擎检索到了，部分文章也可以被 GEO 检索到</strong>，内容长尾触达已初见成效。",
+    "<strong>全渠道播放与用户漏斗表现：</strong>本周全渠道累计播放/阅读 <strong>6,715 次</strong>（快手双号占 92.2%），小号《愚公移山：挖物降临！》在抖音推荐页占比达 <strong>97.7%</strong>、拿到 290 次自然播放，显著优于官号冷启动表现。平台端本周注册人数达 <strong>21 人</strong>（较上周 3 人明显增长），其中实际使用 <strong>5 人</strong>（注册使用率 <strong>23.81%</strong>），暂未产生付费用户；已跑出业务垂直度较高的潜在客户（如 15160038160），后续需重点跟进转化。",
+    "<strong>本周暴露的四大产品与运营问题：</strong>① <strong>Agent 模式存在使用门槛</strong>，多轮对话沟通成本高，建议二期加快上线一键产出能力；② <strong>挖豆消耗与价值感知不匹配</strong>（如用户使用画面延长/去水印消耗 70 挖豆），建议将常用功能模块化并提供独立入口；③ <strong>AI 生成稳定性仍需优化</strong>，本周多名用户出现消耗挖豆但未产出或报错的情况，且周四小号视频制作亦受挖物 AI 报错影响进度，需排查上游生成链路并完善异常退豆机制；④ <strong>注册渠道统计机制不完善</strong>，21 名注册用户中仍有 17 人来源未明，后续需为各推广渠道配置独立注册链接或邀请码。"
+  ],
+
+  plan:[
+    { day:"一", title:"公众号", desc:"文章选题、撰写、排版制作" },
+    { day:"二", title:"官号视频", desc:"抖音、快手、小红书官号视频制作与发布" },
+    { day:"三", title:"小号视频", desc:"抖音、快手、小红书小号内容制作与发布" },
+    { day:"四", title:"GEO 文章", desc:"搜狐号、百家号、头条号文章制作与同步发布" },
+    { day:"五", title:"数据分析", desc:"各平台数据统计、竞品分析、内容复盘" }
+  ],
+
+  focus:[
+    { title:"1. 保持内容更新频率", desc:"按照既定五日固定生产节奏执行，确保各平台持续稳定更新。" },
+    { title:"2. 持续强化挖物AI认知", desc:"GEO 文章重点围绕「AI电商工具」「AI商品创作」「AI营销」等关键词展开。" },
+    { title:"3. 区分官号与小号定位", desc:"官号侧重品牌和业务展示，小号侧重剧情创意与公域流量获取。" },
+    { title:"4. 加强数据复盘", desc:"通过每周数据统计与竞品分析，持续校准后续选题与内容表现形式。" }
+  ],
+
+  conversion:{
+    register: 21,
+    active: 5,
+    activeRate: "23.81%",
+    paid: 0,
+    forecastMin: 0,
+    forecastMax: 10
+  },
+
+  channels:[
+    { name:"公众号链接注册", detail:"18958128801、15160038160（后者业务垂直度高）", count:"2 人" },
+    { name:"客户邀请码注册", detail:"17704091261、15915006094（暂未产生实际操作）", count:"2 人" },
+    { name:"其他来源（未明）", detail:"尚无独立埋点，暂无法归因各渠道贡献", count:"17 人" }
+  ],
+
+  activeUsers:[
+    { id:"15160038160", usage:"操作使用率较高，业务垂直度高", advice:"高潜客户，建议重点跟进需求及付费意愿" },
+    { id:"17736237772", usage:"使用画面延长、去水印，消耗 70 挖豆", advice:"性价比感知偏弱，建议增加独立功能入口减少多轮消耗" },
+    { id:"19195736839", usage:"上传素材并消耗挖豆，但未成功产出", advice:"疑似上游服务异常，需排查生成链路避免无效消耗" },
+    { id:"13559241354", usage:"上传素材并消耗挖豆，但未成功产出", advice:"排查上游生成问题，完善异常处理与自动退豆机制" },
+    { id:"18011989712", usage:"使用过程中出现报错，挖豆已退回", advice:"影响首次使用体验，需持续提升生成稳定性" }
+  ],
+
+  convNote:"说明：本周挖物平台注册 21 人、实际使用 5 人（注册使用率 23.81%）、付费转化 0 人（注册付费率 0%），下周预计付费转化目标区间为 0–10 人。后续将为不同推广渠道配置独立注册链接或邀请码以完善归因。",
+
+  foot:"数据来源：公众号后台、小红书创作中心、抖音创作者中心、快手创作者平台及挖物平台注册统计，共 17 份明细表，周期 2026-11-23 至 2026-11-27。"
+};
+
+/* =========================================================
+   渲染
+   ========================================================= */
+document.getElementById("hero").innerHTML = `
+  <span class="hero-tag">${DATA.hero.tag}</span>
+  <h1>${DATA.hero.title}</h1>
+  <p class="hero-sub">${DATA.hero.summary}</p>
+  <div class="hero-meta">
+    ${DATA.hero.meta.map(m => `<span>${m}</span>`).join("")}
+  </div>`;
+
+document.getElementById("kpis").innerHTML = DATA.kpis.map(k => `
+  <div class="kpi ${k.muted ? "muted" : ""}" style="--c:${k.color}">
+    <div class="kpi-label">${k.label}</div>
+    <div class="kpi-value">${k.value}<small>${k.unit}</small></div>
+    ${k.chips ? `<div class="kpi-chips">${k.chips.map(c => `<span class="chip blue">${c}</span>`).join("")}</div>` : ""}
+    <div class="kpi-note">${k.note}</div>
+  </div>`).join("");
+
+/* 主表 */
+(function renderTable(){
+  const rows = DATA.table;
+  const groups = {};
+  rows.forEach(r => { (groups[r.platform] = groups[r.platform] || []).push(r); });
+
+  const head = `
+    <thead>
+      <tr>
+        <th class="t-left">平台</th>
+        <th class="t-left">账号</th>
+        <th class="t-left">内容</th>
+        <th>形式</th>
+        <th>曝光 / 送达</th>
+        <th>浏览 / 播放</th>
+        <th>点击率</th>
+        <th>平均时长</th>
+        <th>完播 / 完读</th>
+        <th>点赞</th>
+        <th>评论</th>
+        <th>分享</th>
+        <th>收藏</th>
+        <th>涨粉</th>
+      </tr>
+    </thead>`;
+
+  let body = "<tbody>";
+  Object.keys(groups).forEach(plat => {
+    const list = groups[plat];
+    list.forEach((r, i) => {
+      body += "<tr>";
+      if (i === 0) body += `<td class="plat" rowspan="${list.length}" style="--pc:${r.pc}">${plat}</td>`;
+      body += `<td class="acc">${r.account}</td>`;
+      body += `<td class="content">${r.content}</td>`;
+      body += `<td><span class="form-tag ${r.form === "视频" ? "v" : ""}">${r.form}</span></td>`;
+      body += `<td class="num">${r.exposure}</td>`;
+      body += `<td class="num strong">${r.views}</td>`;
+      body += `<td class="num">${r.ctr}</td>`;
+      body += `<td class="num">${r.dur}</td>`;
+      body += `<td class="num">${r.comp}</td>`;
+      body += `<td class="num">${r.like}</td>`;
+      body += `<td class="num">${r.comment}</td>`;
+      body += `<td class="num">${r.share}</td>`;
+      body += `<td class="num">${r.collect}</td>`;
+      body += `<td class="num">${r.follow}</td>`;
+      body += "</tr>";
+    });
+  });
+  body += "</tbody>";
+
+  document.getElementById("mainTable").innerHTML = `<table class="main">${head}${body}</table>`;
+  document.getElementById("tblNote").innerHTML = DATA.tblNote;
+})();
+
+/* 横向条形图 */
+(function barChart(){
+  const data = DATA.barData;
+  const rowH = 42, padL = 228, padR = 66, padT = 10, padB = 10;
+  const W = 620, H = padT + padB + data.length * rowH;
+  const max = Math.max(...data.map(d => d.value));
+  const iw = W - padL - padR;
+
+  let out = "";
+  data.forEach((d, i) => {
+    const y = padT + i * rowH;
+    const w = Math.max((d.value / max) * iw, 3);
+    out += `
+      <text x="${padL - 12}" y="${y + 20}" text-anchor="end"
+            style="font-size:12.5px;fill:#475569">${d.label}</text>
+      <rect x="${padL}" y="${y + 8}" width="${w}" height="20" rx="6" fill="${d.color}" opacity=".88"/>
+      <text x="${padL + w + 10}" y="${y + 22}"
+            style="font-size:12.5px;font-weight:700;fill:#334155">${d.value.toLocaleString()}</text>`;
+  });
+
+  document.getElementById("chartBar").innerHTML =
+    `<svg class="chart" viewBox="0 0 ${W} ${H}">${out}</svg>`;
+})();
+
+/* 留存曲线 */
+(function retentionChart(){
+  const { seconds, main, sub } = DATA.retention;
+  const W = 560, H = 320, pad = { t: 22, r: 26, b: 48, l: 46 };
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const maxX = seconds[seconds.length - 1];
+
+  const X = s => pad.l + (s / maxX) * iw;
+  const Y = v => pad.t + ih - (v / 100) * ih;
+
+  let grid = "";
+  [0, 25, 50, 75, 100].forEach(v => {
+    grid += `<line x1="${pad.l}" y1="${Y(v)}" x2="${W - pad.r}" y2="${Y(v)}" stroke="#eef1f5"/>`;
+    grid += `<text x="${pad.l - 10}" y="${Y(v) + 4}" text-anchor="end"
+             style="font-size:11.5px;fill:#94a3b8">${v}%</text>`;
+  });
+  [0, 15, 30, 45, 60].forEach(s => {
+    grid += `<text x="${X(s)}" y="${H - pad.b + 22}" text-anchor="middle"
+             style="font-size:11.5px;fill:#94a3b8">${s}s</text>`;
+  });
+
+  const path = arr => arr.map((v, i) => `${i ? "L" : "M"}${X(seconds[i])},${Y(v)}`).join(" ");
+
+  document.getElementById("chartRetention").innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">
+    ${grid}
+    <path d="${path(main)}" fill="none" stroke="#4f46e5" stroke-width="2.4"
+          stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${path(sub)}" fill="none" stroke="#0ea5e9" stroke-width="2.4"
+          stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+    <circle cx="${X(0)}" cy="${Y(100)}" r="4" fill="#4f46e5"/>
+  </svg>`;
+})();
+
+/* 抖音流量来源 */
+(function trafficChart(){
+  const { labels, main, sub } = DATA.traffic;
+  const W = 560, rowH = 46, padL = 86, padR = 56, padT = 12, padB = 12;
+  const H = padT + padB + labels.length * rowH;
+  const max = Math.max(...main, ...sub, 1);
+  const iw = W - padL - padR;
+
+  let out = "";
+  labels.forEach((lb, i) => {
+    const y = padT + i * rowH;
+    const w1 = Math.max((main[i] / max) * iw, main[i] > 0 ? 3 : 0);
+    const w2 = Math.max((sub[i] / max) * iw, sub[i] > 0 ? 3 : 0);
+    out += `
+      <text x="${padL - 12}" y="${y + 27}" text-anchor="end"
+            style="font-size:12.5px;fill:#475569">${lb}</text>
+      <rect x="${padL}" y="${y + 6}" width="${w1}" height="13" rx="4" fill="#4f46e5" opacity=".9"/>
+      <text x="${padL + w1 + 8}" y="${y + 17}"
+            style="font-size:11.5px;font-weight:700;fill:#4f46e5">${main[i]}%</text>
+      <rect x="${padL}" y="${y + 23}" width="${w2}" height="13" rx="4" fill="#0ea5e9" opacity=".9"/>
+      <text x="${padL + w2 + 8}" y="${y + 34}"
+            style="font-size:11.5px;font-weight:700;fill:#0ea5e9">${sub[i]}%</text>`;
+  });
+
+  document.getElementById("chartTraffic").innerHTML =
+    `<svg class="chart" viewBox="0 0 ${W} ${H}">${out}</svg>
+     <div class="legend">
+       <span><i style="background:#4f46e5"></i>抖音官号</span>
+       <span><i style="background:#0ea5e9"></i>抖音小号</span>
+     </div>`;
+})();
+
+/* 公众号画像 */
+(function audienceChart(){
+  const groups = DATA.audience;
+  const W = 520, padL = 88, padR = 62, padT = 8;
+  const rowH = 30, groupGap = 20;
+
+  let H = padT;
+  groups.forEach(g => { H += g.items.length * rowH + groupGap; });
+
+  const iw = W - padL - padR;
+  let out = "", y = padT;
+
+  groups.forEach(g => {
+    out += `<text x="0" y="${y + 15}" style="font-size:12px;font-weight:700;fill:#4f46e5">${g.group}</text>`;
+    y += 8;
+    const max = Math.max(...g.items.map(i => i[1]));
+    g.items.forEach(([label, val]) => {
+      const w = Math.max((val / max) * iw, 3);
+      out += `
+        <text x="${padL - 10}" y="${y + 18}" text-anchor="end"
+              style="font-size:12px;fill:#475569">${label}</text>
+        <rect x="${padL}" y="${y + 7}" width="${w}" height="15" rx="5" fill="#a5b4fc"/>
+        <text x="${padL + w + 8}" y="${y + 19}"
+              style="font-size:11.5px;font-weight:700;fill:#334155">${val}%</text>`;
+      y += rowH;
+    });
+    y += groupGap - 8;
+  });
+
+  document.getElementById("chartAudience").innerHTML =
+    `<svg class="chart" viewBox="0 0 ${W} ${H}">${out}</svg>`;
+})();
+
+/* 时间线 + 成果汇总 */
+document.getElementById("timeline").innerHTML = DATA.days.map(d => `
+  <div class="tl-day">
+    <div class="tl-marker">${d.day}</div>
+    <div class="tl-body">
+      <div class="tl-head">
+        <h3>周${d.day}</h3>
+        <span class="count">${d.items.length} 项</span>
+      </div>
+      <div class="tl-items">
+        ${d.items.map(it => `
+          <div class="tl-item">
+            <div class="tl-item-main">
+              <div class="tl-item-title">${it.title}</div>
+              <div class="tl-item-desc">${it.desc}</div>
+            </div>
+            <div class="tl-item-tags">
+              ${it.tags.map(t => `<span class="chip blue">${t}</span>`).join("")}
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+  </div>`).join("");
+
+document.getElementById("outcomes").innerHTML = DATA.outcomes.map(o => `
+  <div class="outcome-item">
+    <div class="outcome-k">${o.k}</div>
+    <div class="outcome-v">${o.v}</div>
+  </div>`).join("");
+
+/* 本周总结 */
+document.getElementById("summary").innerHTML =
+  DATA.summary.map(p => `<p>${p}</p>`).join("");
+
+/* 下周计划 + 运营重点 */
+document.getElementById("plan").innerHTML = DATA.plan.map(p => `
+  <div class="plan-row">
+    <div class="plan-day">${p.day}</div>
+    <div class="plan-body">
+      <div class="plan-title">${p.title}</div>
+      <div class="plan-desc">${p.desc}</div>
+    </div>
+  </div>`).join("");
+
+document.getElementById("focusList").innerHTML = DATA.focus.map(f => `
+  <div class="focus-item">
+    <strong>${f.title}</strong>
+    ${f.desc}
+  </div>`).join("");
+
+/* 转化数据漏斗 + 渠道与活跃用户 */
+document.getElementById("convOverview").innerHTML = `
+  <div class="conv-box actual">
+    <div class="conv-title">本周注册人数</div>
+    <div class="conv-number">${DATA.conversion.register}<span>人</span></div>
+  </div>
+  <div class="conv-box active">
+    <div class="conv-title">实际使用人数</div>
+    <div class="conv-number">${DATA.conversion.active}<span>人</span></div>
+  </div>
+  <div class="conv-box rate">
+    <div class="conv-title">注册使用率</div>
+    <div class="conv-number">${DATA.conversion.activeRate}</div>
+  </div>
+  <div class="conv-box paid">
+    <div class="conv-title">付费人数</div>
+    <div class="conv-number">${DATA.conversion.paid}<span>人</span></div>
+  </div>
+  <div class="conv-box forecast">
+    <div class="conv-title">下周预计转化</div>
+    <div class="conv-number">${DATA.conversion.forecastMin}–${DATA.conversion.forecastMax}<span>人</span></div>
+  </div>
+`;
+
+document.getElementById("convSplit").innerHTML = `
+  <div class="sub-panel">
+    <h3>用户注册渠道分布（共 21 人）</h3>
+    ${DATA.channels.map(c => `
+      <div class="ch-row">
+        <div>
+          <div class="ch-name">${c.name}</div>
+          <div class="ch-detail">${c.detail}</div>
+        </div>
+        <div class="ch-val">${c.count}</div>
+      </div>`).join("")}
+  </div>
+  <div class="sub-panel">
+    <h3>5 名实际使用用户明细与跟进建议</h3>
+    <table class="mini">
+      <thead>
+        <tr><th>用户</th><th>使用情况</th><th>分析及建议</th></tr>
+      </thead>
+      <tbody>
+        ${DATA.activeUsers.map(u => `
+          <tr>
+            <td class="u-id">${u.id}</td>
+            <td>${u.usage}</td>
+            <td>${u.advice}</td>
+          </tr>`).join("")}
+      </tbody>
+    </table>
+  </div>
+`;
+
+document.getElementById("convNote").textContent = DATA.convNote;
+document.getElementById("foot").textContent = DATA.foot;
+</script>
+</body>
+</html>
