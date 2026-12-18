@@ -196,6 +196,92 @@ table.mini td.u-id{font-variant-numeric:tabular-nums;font-weight:600;color:var(-
   .tl-item-tags{justify-content:flex-start}
   .kpi-value{font-size:24px}
 }
+/* 四个数据图表，样式仅限周报图表卡片 */
+.viz{min-width:0;display:flex;flex-direction:column;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.viz .card-head{gap:9px;margin-bottom:16px}
+.viz .v-tabs{display:inline-flex;align-items:center;gap:2px;background:#f1f4f8;border-radius:9px;padding:3px}
+.viz button,.viz select{font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.viz button{background:transparent;border:0;padding:5px 11px;border-radius:7px;line-height:20px;white-space:nowrap}
+.viz button:hover{color:var(--brand)}
+.viz [aria-pressed=true]{background:white;box-shadow:0 1px 4px #1e293b1c;color:#4338ca;font-weight:600}
+.viz :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.viz select{max-width:100%;min-height:32px;background:#fff;color:var(--ink);border:1px solid #dae0e9;border-radius:7px;font-weight:600;padding:4px 9px}
+.viz .v-view{display:flex;flex-direction:column;flex:1;min-width:0}
+.viz .v-note{font-size:12px;color:#606d81;line-height:1.6;margin-top:auto;padding-top:12px}
+.viz .v-fact{color:#38435a;font-size:13.5px;line-height:1.75}
+.viz .v-fact b{color:#4338ca;font-weight:700}
+.viz .v-dots{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;text-align:center}
+.viz .v-dots span{white-space:nowrap}
+.viz .v-dots em{font-size:12px;font-style:normal;color:#64748b;margin-left:7px}
+.viz .v-key{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#475569}
+.viz .v-key:before{content:"";width:9px;height:9px;background:var(--pc);border-radius:3px}
+.viz .v-compare{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center;margin-top:13px}
+.viz .v-compare+.v-compare{margin-top:11px}
+.viz .v-metric{display:grid;color:var(--ink2);font-size:12px;line-height:1.45}
+.viz .v-metric b{color:var(--ink);font-size:16px}
+.viz .v-stack{display:flex;overflow:hidden;border-radius:4px;background:#f1f4f9;height:10px;margin-bottom:6px}
+.viz .v-stack i{display:block}
+.viz .v-heat{border-collapse:separate;border-spacing:4px 5px;table-layout:fixed;width:100%;font-size:13px;line-height:1.4;margin:10px 0 0}
+.viz .v-heat th{font-weight:500;font-size:12.5px;color:#536178}
+.viz .v-heat th:first-child{width:30%;text-align:left}
+.viz .v-heat thead th{padding:1px 0 3px}
+.viz .v-heat tbody th{color:var(--ink);font-size:13px;font-weight:600}
+.viz .v-heat small{display:block;font-weight:400;color:#64748b;font-size:11px}
+.viz .v-heat td{text-align:center;height:45px;background:var(--shade);color:#312e81;border-radius:6px;font-weight:600}
+.viz .v-heat td.v-peak{color:#fff;background:#5147cd}
+.viz .v-heat td:last-child{color:var(--ink);font-weight:700}
+.viz .v-heat td.v-best{color:#4338ca}
+.viz .v-heat tbody tr:hover th{color:#4338ca}
+.viz .v-axis{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.viz .v-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:#536178}
+.viz .v-line:before{display:inline-block;content:"";vertical-align:middle;width:17px;border-top:3px solid #4f46e5;margin-right:6px}
+.viz .v-line+.v-line:before{border-top:2px dashed #64748b}
+.viz .v-plot{margin-top:9px;height:184px;position:relative}
+.viz .v-plot svg{display:block;width:100%;height:100%;overflow:visible}
+.viz .v-slider{position:absolute;left:39px;right:14px;top:0;bottom:20px;cursor:crosshair;touch-action:pan-y}
+.viz .v-readout{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;min-height:35px;font-size:12.5px;color:#536178;margin-top:5px}
+.viz .v-readout strong{color:#4338ca}
+.viz .v-readout b{color:var(--ink)}
+.viz .v-mini{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 16px;gap:6px}
+.viz .v-mini span{font-size:12px;color:#566177}
+.viz .v-mini span+span{border-left:1px solid var(--line);padding-left:18px}
+.viz .v-mini b{font-size:22px;line-height:1.4;color:var(--ink);display:block}
+.viz .v-mini span:nth-child(2) b{color:#4338ca}
+.viz .v-bars{display:grid;gap:13px;margin-top:18px}
+.viz .v-item{display:grid;grid-template-columns:78px 1fr 64px;gap:9px;align-items:center;font-size:13px}
+.viz .v-item span{color:#485569}
+.viz .v-item b{text-align:right;font-weight:600}
+.viz .v-track{height:10px;background:#f0f3f8;border-radius:5px;overflow:hidden}
+.viz .v-track i{height:100%;background:#8c8ae8;border-radius:inherit;display:block}
+.viz .v-item:first-child i{background:var(--brand)}
+.viz .v-rows{min-height:225px;display:flex;flex-direction:column}
+.viz .v-rows .v-bars{padding:3px 0 18px}
+.viz .v-rows .v-dual{gap:6px;padding:0 0 10px;margin-top:12px}
+.viz .v-dual .v-track{height:7px}
+.viz .v-dual .v-track+.v-track{margin-top:9px}
+.viz .v-dual .v-item b{line-height:16px;font-size:12px}
+@media(max-width:560px){
+ .card.viz{padding:18px 15px}
+ .viz .card-head{margin-bottom:12px}
+ .viz button{padding:5px 9px}
+ .viz .v-compare{grid-template-columns:52px minmax(0,1fr);gap:6px}
+ .viz .v-metric b{font-size:14px}
+ .viz .v-dots em{display:block;line-height:1.3;margin:0;font-size:11px}
+ .viz .v-heat{border-spacing:3px 4px}
+ .viz .v-heat th:first-child{width:28%}
+ .viz .v-heat tbody th,.viz .v-heat th,.viz .v-heat td{font-size:12px}
+ .viz .v-mini span+span{padding-left:9px}
+ .viz .v-mini b{font-size:19px}
+ .viz .v-legend{gap:8px}
+ .viz .v-plot{height:168px}
+ .viz .v-item{grid-template-columns:72px 1fr 54px;gap:7px}
+ .viz .v-readout{gap:3px 8px;font-size:12px}
+}
+@media print{
+ .card.viz{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .viz button[aria-pressed=false]{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -217,40 +303,36 @@ table.mini td.u-id{font-variant-numeric:tabular-nums;font-weight:600;color:var(-
   </section>
 
   <section class="chart-grid">
-    <div class="card">
+    <div class="card viz">
       <div class="card-head">
-        <h2>各内容播放 / 阅读量对比</h2>
-        <span class="hint">单位：次</span>
+        <h2>视频平台贡献</h2>
+        <div class="v-tabs" role="group" aria-label="视频平台贡献切换"><button type="button" aria-controls="chartBar" aria-pressed="true">全部</button><button type="button" aria-controls="chartBar" aria-pressed="false">官号</button><button type="button" aria-controls="chartBar" aria-pressed="false">小号</button></div>
       </div>
-      <div id="chartBar"></div>
+      <div id="chartBar" class="v-view"></div>
     </div>
-    <div class="card">
+    <div class="card viz">
       <div class="card-head">
-        <h2>抖音留存曲线</h2>
-        <span class="hint">官号 3 条均值（0–40s）vs 小号（0–30s）</span>
+        <h2>视频选题表现</h2>
+        <div class="v-tabs" role="group" aria-label="视频选题表现切换"><button type="button" aria-controls="chartTopics" aria-pressed="true">收藏</button><button type="button" aria-controls="chartTopics" aria-pressed="false">互动</button><button type="button" aria-controls="chartTopics" aria-pressed="false">播放</button></div>
       </div>
-      <div id="chartRetention"></div>
-      <div class="legend">
-        <span><i style="background:#4f46e5"></i>抖音官号</span>
-        <span><i style="background:#0ea5e9"></i>抖音小号</span>
-      </div>
+      <div id="chartTopics" class="v-view"></div>
     </div>
   </section>
 
   <section class="chart-grid">
-    <div class="card">
+    <div class="card viz">
       <div class="card-head">
-        <h2>抖音流量来源对比</h2>
-        <span class="hint">官号 3 条来源占比均值 vs 小号</span>
+        <h2>抖音留存与流量</h2>
+        <div class="v-tabs" role="group" aria-label="抖音留存与流量切换"><button type="button" aria-controls="chartRetention" aria-pressed="true">前 10 秒</button><button type="button" aria-controls="chartRetention" aria-pressed="false">全片</button><button type="button" aria-controls="chartRetention" aria-pressed="false">流量来源</button></div>
       </div>
-      <div id="chartTraffic"></div>
+      <div id="chartRetention" class="v-view"></div>
     </div>
-    <div class="card">
+    <div class="card viz">
       <div class="card-head">
-        <h2>公众号读者画像</h2>
-        <span class="hint">《TikTok Shop黑五增长超60%…》</span>
+        <h2>公众号阅读分析</h2>
+        <div class="v-tabs" role="group" aria-label="公众号阅读分析切换"><button type="button" aria-controls="chartAudience" aria-pressed="true">来源</button><button type="button" aria-controls="chartAudience" aria-pressed="false">年龄</button><button type="button" aria-controls="chartAudience" aria-pressed="false">地域</button><button type="button" aria-controls="chartAudience" aria-pressed="false">性别</button></div>
       </div>
-      <div id="chartAudience"></div>
+      <div id="chartAudience" class="v-view"></div>
     </div>
   </section>
 
@@ -342,26 +424,9 @@ const DATA = {
 
   tblNote:"① 公众号送达 85 人，4 人通过公众号消息打开，打开率 4.71%。文章阅读 34 人，平均停留 54 秒，完读率 35.29%，7 人分享带来 27 人阅读，另有 5 人在看。② 小红书官号 3 篇笔记共曝光 615 次、观看 190 次。互动数据结合创作后台核对，小号按运营记录计 14 次观看、0 赞、0 藏。③ 抖音 4 条视频采用 12 月 18 日导出总览，3 条官号视频对应白底图、香水场景图和上新活动，小号为《下班前》。④ 快手播放与互动按日汇总至 12 月 17 日，带 * 的完播率取发布首日。快手平均时长原始值单位不明，未计入。⑤ 公众号明细截至 12 月 17 日。播放 / 阅读按各渠道原值相加，未跨平台去重。涨粉按账号周净增统计。快手官号 +12、小号 +4，抖音官号周四 +1，其余账号及公众号均为 0。同一账号只计一次。校企合作附文及 5 篇资讯稿只计制作量。",
 
-  barData:[
-    {"label":"快手官号 · AI 商品图的背后","value":3221,"color":"#f97316"},
-    {"label":"快手官号 · 活动图咋做？","value":3068,"color":"#f97316"},
-    {"label":"快手官号 · 一张白底图做上新图","value":3053,"color":"#f97316"},
-    {"label":"快手小号 · 下班前，老板说「可以啊」","value":3033,"color":"#fb923c"},
-    {"label":"小红书官号 · 一张白底图做上新图","value":124,"color":"#ef4444"},
-    {"label":"抖音官号 · 一张白底图做上新图","value":80,"color":"#0f172a"},
-    {"label":"小红书官号 · AI 商品图的背后","value":58,"color":"#ef4444"},
-    {"label":"抖音官号 · 主图刚定，广告呢？","value":39,"color":"#0f172a"},
-    {"label":"公众号主号 · TikTok Shop 黑五","value":34,"color":"#4f46e5"},
-    {"label":"抖音官号 · AI 商品图的背后","value":32,"color":"#0f172a"},
-    {"label":"抖音小号 · 下班前，老板说「可以啊」","value":22,"color":"#334155"},
-    {"label":"小红书小号 · 下班前，老板说「可以啊」","value":14,"color":"#f87171"},
-    {"label":"小红书官号 · 又来了 3 个「顺便」","value":8,"color":"#ef4444"}
-  ],
-
-  retention:{"seconds":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40],"main":[100.0,44.01,24.4,16.94,13.38,10.95,10.04,9.75,9.75,8.85,8.56,8.2,7.91,7.91,7.62,6.71,6.71,6.42,6.42,5.41,5.12],"sub":[100.0,33.33,16.67,16.67,13.33,13.33,13.33,13.33,10.0,10.0,10.0,10.0,10.0,6.67,3.33,0.0]},
-
-  traffic:{"labels":["推荐页","个人主页","消息页","搜索","朋友页"],"main":[48.7,25.0,15.6,5.4,5.4],"sub":[65.5,13.8,null,10.3,10.3]},
-
+  // 与主表每个平台的四条视频顺序一致。留存从 0 秒开始，每秒一点。
+  videos:[{"name":"白底图上新","own":[100.0,71.74,45.65,36.96,28.7,24.35,22.61,20.0,15.65,15.65,13.91,13.04,13.04,13.04,12.17,12.17,12.17,11.3,11.3,10.43,10.43,10.43,10.43,9.57,9.57,9.57,9.57,8.7,8.7,8.7,7.83,7.83,7.83,6.96,6.96,6.96,6.96,6.96,6.09,6.09,5.22],"peer":[100.0,81.57,54.26,44.21,37.26,32.05,28.59,25.91,23.36,21.22,19.37,17.05,14.77,13.49,12.5,11.64,10.79,10.01,9.41,8.9,8.43,8.02,7.64,7.28,6.96,6.66,6.37,6.1,5.85,5.62,5.4,5.19,4.99,4.81,4.63,4.46,4.3,4.14,3.95,3.79,3.61],"sources":{"推荐页":72.6,"个人主页":14.7,"消息页":8.4,"搜索":3.2,"朋友页":1.1}},{"name":"香水场景图","own":[100.0,63.44,41.94,29.03,20.43,13.98,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,4.3,4.3,2.15],"peer":[100.0,82.87,60.53,50.31,43.51,38.58,35.19,32.55,30.12,28.06,26.38,24.73,23.13,21.96,20.97,20.11,19.3,18.51,17.83,17.2,16.6,16.03,15.54,15.07,14.58,14.12,13.69,13.29,12.91,12.57,12.25,11.93,11.63,11.32,11.01,10.74,10.47,10.19,9.94,9.7,9.47,9.24,9.01,8.78,8.57,8.36,8.15,7.94,7.73,7.5,7.26,7.05,6.83,6.62,6.43,6.25,6.08,5.91,5.76,5.61,5.46,5.32,5.19,5.07,4.95,4.84,4.72,4.6,4.49,4.37,4.27,4.16,4.06,3.95,3.84,3.73,3.61,3.49,3.35,3.21,3.04],"sources":{"推荐页":42.2,"个人主页":28.9,"消息页":13.3,"朋友页":8.9,"搜索":6.7}},{"name":"上新活动","own":[100.0,66.67,44.44,35.19,24.07,20.37,18.52,16.67,14.81,12.96,9.26,9.26,7.41,7.41,7.41,7.41,7.41,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85],"peer":[100.0,85.82,64.54,53.54,46.59,41.74,38.22,35.48,33.08,30.98,29.34,27.79,26.41,25.27,24.26,23.36,22.54,21.78,21.1,20.48,19.91,19.33,18.76,18.26,17.76,17.26,16.81,16.41,16.05,15.7,15.34,14.94,14.29,13.88,13.53,13.21,12.89,12.6,12.33,12.07,11.83,11.58,11.35,11.12,10.9,10.69,10.48,10.28,10.08,9.88,9.69,9.51,9.32,9.13,8.94,8.75,8.56,8.38,8.21,8.05,7.87,7.69,7.52,7.37,7.23,7.09,6.96,6.83,6.71,6.59,6.47,6.36,6.24,6.13,6.02,5.91,5.81,5.69,5.59,5.49,5.39,5.29,5.19,5.08,4.97,4.86,4.73,4.59,4.38,4.04,3.8],"sources":{"个人主页":31.3,"推荐页":31.3,"消息页":25.0,"朋友页":6.3,"搜索":6.3}},{"name":"下班前","own":[100.0,66.67,33.33,26.67,16.67,16.67,16.67,16.67,13.33,13.33,13.33,13.33,13.33,13.33,13.33,13.33,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,6.67,3.33,3.33,0.0,0.0],"peer":[100.0,83.27,59.72,48.46,41.15,35.97,32.28,29.52,27.21,25.3,23.66,22.06,20.63,19.51,18.56,17.7,16.88,16.1,15.39,14.69,13.96,13.29,12.67,12.09,11.54,11.02,10.51,10.02,9.52,8.99,8.35],"sources":{"推荐页":65.5,"个人主页":13.8,"搜索":10.3,"朋友页":10.3}}],
+  wechat:{"readers":34,"shared":7,"via":27,"sources":[["朋友圈",19],["聊天会话",8],["推荐",5],["公众号消息",4],["搜一搜",1]]},
   audience:{"groups":[{"group":"年龄","items":[["26-35 岁",50.0],["36-45 岁",29.41],["18-25 岁",20.59]]},{"group":"地域","items":[["福建省",82.35],["广东省",8.82],["北京市",2.94],["未知",2.94],["浙江省",2.94]]},{"group":"性别","items":[["男",52.94],["女",47.06]]}]},
 
   days:[
@@ -487,127 +552,160 @@ document.getElementById("kpis").innerHTML = DATA.kpis.map(k => `
   document.getElementById("tblNote").innerHTML = DATA.tblNote;
 })();
 
-/* 横向条形图 */
-(function barChart(){
-  const data = DATA.barData;
-  const rowH = 40, padL = 236, padR = 66, padT = 10, padB = 10;
-  const W = 620, H = padT + padB + data.length * rowH;
-  const max = Math.max(...data.map(d => d.value));
-  const iw = W - padL - padR;
-
-  let out = "";
-  data.forEach((d, i) => {
-    const y = padT + i * rowH;
-    const w = Math.max((d.value / max) * iw, 3);
-    out += `
-      <text x="${padL - 12}" y="${y + 21}" text-anchor="end"
-            style="font-size:12.5px;fill:#475569">${d.label}</text>
-      <rect x="${padL}" y="${y + 9}" width="${w}" height="18" rx="6" fill="${d.color}" opacity=".88"/>
-      <text x="${padL + w + 10}" y="${y + 22}"
-            style="font-size:12.5px;font-weight:700;fill:#334155">${d.value.toLocaleString()}</text>`;
-  });
-
-  document.getElementById("chartBar").innerHTML =
-    `<svg class="chart" viewBox="0 0 ${W} ${H}">${out}</svg>`;
-})();
-
-/* 留存曲线（官号 vs 小号） */
-(function retentionChart(){
-  const { seconds, main, sub } = DATA.retention;
-  const W = 560, H = 300, pad = { t: 22, r: 26, b: 46, l: 46 };
-  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
-  const maxX = seconds[seconds.length - 1];
-
-  const X = s => pad.l + (s / maxX) * iw;
-  const Y = v => pad.t + ih - (v / 100) * ih;
-
-  let grid = "";
-  [0, 25, 50, 75, 100].forEach(v => {
-    grid += `<line x1="${pad.l}" y1="${Y(v)}" x2="${W - pad.r}" y2="${Y(v)}" stroke="#eef1f5"/>`;
-    grid += `<text x="${pad.l - 10}" y="${Y(v) + 4}" text-anchor="end"
-             style="font-size:11.5px;fill:#94a3b8">${v}%</text>`;
-  });
-  [0, 10, 20, 30, 40].forEach(s => {
-    grid += `<text x="${X(s)}" y="${H - pad.b + 22}" text-anchor="middle"
-             style="font-size:11.5px;fill:#94a3b8">${s}s</text>`;
-  });
-
-  const path = arr => arr.map((v, i) => `${i ? "L" : "M"}${X(seconds[i])},${Y(v)}`).join(" ");
-
-  document.getElementById("chartRetention").innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">
-    ${grid}
-    <path d="${path(main)}" fill="none" stroke="#4f46e5" stroke-width="2.4"
-          stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="${path(sub)}" fill="none" stroke="#0ea5e9" stroke-width="2.4"
-          stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
-    <circle cx="${X(seconds[main.length - 1])}" cy="${Y(main[main.length - 1])}" r="3.5" fill="#4f46e5"/>
-  </svg>`;
-})();
-
-/* 抖音流量来源（官号 vs 小号） */
-(function trafficChart(){
-  const { labels, main, sub } = DATA.traffic;
-  const W = 560, rowH = 44, padL = 86, padR = 56, padT = 10, padB = 10;
-  const H = padT + padB + labels.length * rowH;
-  const max = Math.max(...main, ...sub, 1);
-  const iw = W - padL - padR;
-
-  let out = "";
-  labels.forEach((lb, i) => {
-    const y = padT + i * rowH;
-    const w1 = Math.max((main[i] / max) * iw, main[i] > 0 ? 3 : 0);
-    const w2 = Math.max((sub[i] / max) * iw, sub[i] > 0 ? 3 : 0);
-    out += `
-      <text x="${padL - 12}" y="${y + 25}" text-anchor="end"
-            style="font-size:12.5px;fill:#475569">${lb}</text>
-      <rect x="${padL}" y="${y + 6}" width="${w1}" height="12" rx="4" fill="#4f46e5" opacity=".9"/>
-      <text x="${padL + w1 + 8}" y="${y + 16}"
-            style="font-size:11.5px;font-weight:700;fill:#4f46e5">${main[i]}%</text>
-      <rect x="${padL}" y="${y + 22}" width="${w2}" height="12" rx="4" fill="#0ea5e9" opacity=".9"/>
-      <text x="${padL + w2 + 8}" y="${y + 32}"
-            style="font-size:11.5px;font-weight:700;fill:#0ea5e9">${sub[i] == null ? "—" : sub[i]+"%"}</text>`;
-  });
-
-  document.getElementById("chartTraffic").innerHTML =
-    `<svg class="chart" viewBox="0 0 ${W} ${H}">${out}</svg>
-     <div class="legend">
-       <span><i style="background:#4f46e5"></i>抖音官号</span>
-       <span><i style="background:#0ea5e9"></i>抖音小号</span>
-     </div>`;
-})();
-
-/* 公众号画像 */
-(function audienceChart(){
-  const groups = DATA.audience.groups;
-  const W = 520, padL = 88, padR = 62, padT = 8;
-  const rowH = 26, groupGap = 18;
-
-  let H = padT;
-  groups.forEach(g => { H += g.items.length * rowH + groupGap; });
-
-  const iw = W - padL - padR;
-  let out = "", y = padT;
-
-  groups.forEach(g => {
-    out += `<text x="0" y="${y + 14}" style="font-size:12px;font-weight:700;fill:#4f46e5">${g.group}</text>`;
-    y += 8;
-    const max = Math.max(...g.items.map(i => i[1]));
-    g.items.forEach(([label, val]) => {
-      const w = Math.max((val / max) * iw, 3);
-      out += `
-        <text x="${padL - 10}" y="${y + 16}" text-anchor="end"
-              style="font-size:12px;fill:#475569">${label}</text>
-        <rect x="${padL}" y="${y + 6}" width="${w}" height="14" rx="5" fill="#a5b4fc"/>
-        <text x="${padL + w + 8}" y="${y + 17}"
-              style="font-size:11.5px;font-weight:700;fill:#334155">${val}%</text>`;
-      y += rowH;
+/* 图表：平台、选题、留存与公众号 */
+(function weeklyCharts(){
+  const byId=id=>document.getElementById(id);
+  const fmt=n=>n.toLocaleString('zh-CN');
+  const num=s=>Number(String(s).replaceAll(',',''));
+  const sum=a=>a.reduce((a,b)=>a+b,0);
+  const pct=(a,b)=>b?(a*100/b).toFixed(1).replace(/\.0$/,'')+'%':'—';
+  const fact=s=>`<div class="v-fact">${s}</div>`;
+  const note=s=>`<div class="v-note">${s}</div>`;
+  const names=['快手','抖音','小红书'];
+  const groups=names.map(n=>DATA.table.filter(r=>r.platform===n && r.form==='视频'));
+  const colors=groups.map(g=>g[0].pc);
+  const measure=(r,key)=>key==='eng'?sum(['like','comment','share','collect'].map(k=>num(r[k]))):num(r[key]);
+  function switcher(id,draw){
+    const box=byId(id), btns=[...box.parentElement.querySelectorAll('button')];
+    function select(i){
+      btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      draw(box,i,btns[i].textContent);
+    }
+    btns.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+    select(0);
+  }
+  function bars(items,scale,unit,places=0){
+    return '<div class="v-bars">'+items.map(([name,v])=>`<div class="v-item"><span>${name}</span><div class="v-track" aria-hidden="true"><i style="width:${v==null?0:v*100/scale}%"></i></div><b>${v==null?'—':Number(v.toFixed(places))+unit}</b></div>`).join('')+'</div>';
+  }
+  // 按平台、账号汇总。周净涨粉是账号指标，每个账号只取一次。
+  switcher('chartBar',(box,i,role)=>{
+    const selected=groups.map(g=>g.filter(r=>!i||r.account===role));
+    const metrics=[['播放','views'],['互动','eng'],['收藏','collect'],['净涨粉','follow']];
+    const rows=metrics.map(([label,key])=>{
+      const values=selected.map(group=>key==='follow'?sum([...new Map(group.map(r=>[r.account,num(r.follow)])).values()]):sum(group.map(r=>measure(r,key))));
+      return {label,values,total:sum(values)};
     });
-    y += groupGap - 8;
+    const ratio=(id,k)=>pct(rows[id].values[k],rows[id].total);
+    const lead=i===2?`小号新增的 <b>${rows[3].total} 位</b>粉丝都来自快手，抖音贡献了 <b>${ratio(2,1)}</b> 的收藏。`:
+      `快手贡献了 <b>${ratio(0,0)}</b> 的播放，抖音贡献了 <b>${ratio(2,1)}</b> 的收藏。`;
+    box.innerHTML=fact(lead)+`<div class="v-compare"><span></span><div class="v-dots">${names.map((name,k)=>`<span class="v-key" style="--pc:${colors[k]}">${name}</span>`).join('')}</div></div>`+
+      rows.map(({label,values,total})=>`<div class="v-compare"><div class="v-metric">${label}<b>${fmt(total)}</b></div><div>
+        <div class="v-stack" aria-hidden="true">${values.map((v,k)=>`<i style="background:${colors[k]};width:${total?v*100/total:0}%"></i>`).join('')}</div>
+        <div class="v-dots">${values.map((v,k)=>`<span aria-label="${names[k]}${label} ${v}，占比 ${pct(v,total)}"><b>${fmt(v)}</b><em>${pct(v,total)}</em></span>`).join('')}</div>
+      </div></div>`).join('')+note('互动含点赞、评论、分享和收藏。净涨粉按账号统计，以上均不含公众号。');
   });
-
-  document.getElementById("chartAudience").innerHTML =
-    `<svg class="chart" viewBox="0 0 ${W} ${H}">${out}</svg>`;
+  // 同一平台内用相同色阶，单独标记每列最高值。
+  switcher('chartTopics',(box,i,label)=>{
+    const key=['collect','eng','views'][i];
+    const rows=DATA.videos.map(({name},j)=>{
+      const values=groups.map(g=>measure(g[j],key));
+      return {name,role:groups[0][j].account,values,total:sum(values)};
+    });
+    const max=names.map((_,k)=>Math.max(...rows.map(r=>r.values[k])));
+    const best=rows.reduce((a,b)=>b.total>a.total?b:a);
+    const lead=`《${best.name}》${label}最多，三平台合计 <b>${fmt(best.total)} 次</b>。`;
+    box.innerHTML=fact(lead)+`<table class="v-heat" aria-label="按选题和平台对比${label}次数"><thead><tr><th scope="col">选题</th>${names.map(n=>`<th scope="col">${n}</th>`).join('')}<th scope="col">合计</th></tr></thead><tbody>`+
+      rows.map(r=>`<tr><th scope="row">${r.name}<small>${r.role}</small></th>${r.values.map((v,k)=>{
+        const peak=v>0&&v===max[k], shade=v?`rgba(79,70,229,${.05+.20*v/max[k]})`:'#f4f6f9';
+        return `<td class="${peak?'v-peak':''}" style="--shade:${shade}" aria-label="${names[k]} ${fmt(v)}${peak?'，本列最高':''}">${fmt(v)}</td>`;
+      }).join('')}<td class="${r.total===best.total?'v-best':''}">${fmt(r.total)}</td></tr>`).join('')+
+      '</tbody></table>'+note('各平台按列比较，深紫色标出该平台最高值。不同平台的同一选题合并为一行。');
+  });
+  let video=0;
+  const labels=['推荐页','个人主页','消息页','搜索','朋友页'];
+  const plotHost=byId('chartRetention');
+  plotHost.innerHTML=`<div class="v-axis"><select aria-label="选择抖音视频">${DATA.videos.map(({name},i)=>`<option value="${i}">${groups[1][i].account} · ${name}</option>`).join('')}<option value="-1">官号与小号对比</option></select><div class="v-legend"></div></div><div class="v-rows"></div><div class="v-fact"></div>`;
+  const picker=plotHost.querySelector('select'), region=plotHost.querySelector('.v-rows');
+  const official=DATA.videos.filter((v,i)=>groups[1][i].account==='官号');
+  const sub=DATA.videos.find((v,i)=>groups[1][i].account==='小号');
+  const average=fn=>sum(official.map(fn))/official.length;
+  const paired={own:sub.own.map((_,t)=>+average(v=>v.own[t]).toFixed(2)),peer:sub.own};
+  let watchMode=0,resize;
+  function renderWatch(){
+    if(resize) resize.disconnect();
+    const compare=video===-1,srcMode=watchMode===2;
+    const {own,peer,sources}=compare?paired:DATA.videos[video];
+    plotHost.parentElement.querySelectorAll('button')[1].textContent=compare?'前 30 秒':'全片';
+    const legend=plotHost.querySelector('.v-legend'),caption=plotHost.querySelector('.v-fact');
+    legend.innerHTML=compare?'<span class="v-line">官号均值</span><span class="v-line">小号</span>':srcMode?'播放来源占比':'<span class="v-line">本条视频</span><span class="v-line">同类视频</span>';
+    if(srcMode && compare){
+      legend.innerHTML='<span class="v-key" style="--pc:#4f46e5">官号均值</span><span class="v-key" style="--pc:#64748b">小号</span>';
+      region.innerHTML='<div class="v-bars v-dual">'+labels.map(l=>{
+        const pair=[+average(v=>v.sources[l]).toFixed(1),sub.sources[l]];
+        return '<div class="v-item"><span>'+l+'</span><div>'+pair.map((v,k)=>'<div class="v-track"><i style="width:'+(v??0)+'%;background:'+(k?'#64748b':'#4f46e5')+'"></i></div>').join('')+'</div><b>'+pair.map(v=>v==null?'—':v+'%').join('<br>')+'</b></div>';
+      }).join('')+'</div>';
+      caption.textContent='官号取 3 条视频来源占比的平均值。小号未列出消息页数据。';
+      return;
+    }
+    if(srcMode){
+      const sourcesList=labels.map(l=>[l,sources[l]]).sort((a,b)=>(b[1]??-1)-(a[1]??-1));
+      region.innerHTML=bars(sourcesList,100,'%',1);
+      const top=sourcesList.filter(t=>t[1]===sourcesList[0][1]);
+      caption.innerHTML=`${top.map(t=>t[0]).join('和')}${top.length>1?'并列第一，各':'占比最高，为'} <b>${top[0][1]}%</b>。`+(sourcesList.some(t=>t[1]==null)?'“—”表示后台未列出该来源。':'');
+      return;
+    }
+    const last=watchMode===0?10:own.length-1;
+    const advice=['试试先把白底图和整套上新图并排展示。','开场先让同一瓶香水连换四个场景。','开场直接打出“今晚 8 点上新，广告图呢？”','第一秒就弹出老板的那句“可以啊”。'];
+    caption.innerHTML=compare?'官号取 3 条视频的逐秒留存均值，与小号对比相同时段。':`第 2 秒留存 <b>${own[2]}%</b>。${advice[video]}`;
+    region.innerHTML=`<div class="v-plot"><svg aria-hidden="true"></svg><div class="v-slider" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="${last}" aria-label="逐秒查看视频留存，按左右键调整"></div></div><div class="v-readout"></div>`;
+    const svg=region.querySelector('svg'),slider=region.querySelector('.v-slider'),readout=region.querySelector('.v-readout');
+    let t=5;
+    function draw(){
+      const w=svg.clientWidth,h=svg.clientHeight;
+      if(!w||!h)return;
+      const left=39,right=w-14,base=h-23,x=i=>left+(right-left)*i/last,y=v=>base-(base-11)*v/100;
+      const line=items=>items.slice(0,last+1).map((v,i)=>`${i?'L':'M'}${x(i).toFixed(2)} ${y(v).toFixed(2)}`).join('');
+      const trace=line(own);
+      let out=`<defs><linearGradient id="retFill" x2="0" y2="1"><stop stop-color="#6366f1" stop-opacity=".2"/><stop offset="1" stop-color="#6366f1" stop-opacity=".025"/></linearGradient></defs><g fill="#64748b" font-size="11.5">`;
+      for(const v of [0,25,50,75,100]){
+        out+=`<line x1="${left}" x2="${right}" y1="${y(v)}" y2="${y(v)}" stroke="#e6ebf3"/><text x="${left-7}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+      }
+      const steps=last===10?5:(last%4===0?4:3);
+      for(let j=0;j<=steps;j++){
+        const k=j*last/steps;
+        out+=`<text text-anchor="middle" x="${x(k)}" y="${h-5}">${k}s</text>`;
+      }
+      svg.innerHTML=out+`</g><path d="${trace}L${right} ${base}H${left}Z" fill="url(#retFill)"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${line(peer)}" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5"/><path d="${trace}" stroke="#4f46e5" stroke-width="2.6"/></g><g class="v-marker"></g>`;
+      function point(n){
+        t=Math.max(0,Math.min(n,last));
+        svg.querySelector('.v-marker').innerHTML=`<line x1="${x(t)}" x2="${x(t)}" y1="10" y2="${base}" stroke="#99a0bc" stroke-dasharray="3 3"/>`+[peer,own].map((a,k)=>`<circle cx="${x(t)}" cy="${y(a[t])}" r="${k?4.4:4}" fill="${k?'#4f46e5':'#64748b'}" stroke="#fff" stroke-width="1.5"/>`).join('');
+        const delta=own[t]-peer[t];
+        readout.innerHTML=`<b>第 ${t} 秒</b><strong>${compare?'官号':'本条'} ${own[t]}%</strong><span>${compare?'小号':'同类'} ${peer[t]}%</span><span>${delta===0?'持平':(delta>0?'+':'−')+Math.abs(delta).toFixed(2)+' 个百分点'}</span>`;
+        slider.setAttribute('aria-valuenow',t);
+        slider.setAttribute('aria-valuetext',readout.innerText);
+      }
+      point(t);
+      slider.onpointermove=slider.onpointerdown=e=>point(Math.round((e.clientX-slider.getBoundingClientRect().left)*last/(right-left)));
+      slider.onkeydown=e=>{
+        const n=({ArrowRight:t+1,ArrowLeft:t-1,ArrowDown:t-1,ArrowUp:t+1,Home:0,End:last})[e.key];
+        if(n!=null){e.preventDefault();point(n)}
+      };
+    }
+    draw();
+    resize=new ResizeObserver(draw);resize.observe(svg);
+  }
+  picker.addEventListener('change',()=>{video=+picker.value;renderWatch()});
+  switcher('chartRetention',(box,i)=>{watchMode=i;renderWatch()});
+  switcher('chartAudience',(box,i)=>{
+    const {readers,shared,via,sources}=DATA.wechat;
+    const group=DATA.audience.groups[i-1];
+    const stats=[['文章阅读',readers+' 人'],['分享带来阅读',via+' 人'],['分享文章',shared+' 人']];
+    const headline=`<div class="v-mini">${stats.map(([name,value])=>`<span>${name}<b>${value}</b></span>`).join('')}</div>`;
+    let lead,chart,footer;
+    if(group){
+      const [name,value]=group.items[0];
+      lead=`按${group.group}看，${name}${group.group==='性别'?'性':''}读者占比最高，为 <b>${value}%</b>。`;
+      chart=bars(group.items,100,'%',2);
+      footer='读者画像来自本篇文章的阅读数据，样本较小。';
+    }else{
+      lead=`分享带来的读者占 <b>${pct(via,readers)}</b>，其中朋友圈带来 ${sources[0][1]} 人阅读。`;
+      chart=bars(sources,readers,' 人');
+      footer='按日汇总各来源阅读人数。同一读者可能多次出现，各项不相加。';
+    }
+    box.innerHTML=headline+fact(lead)+chart+note(footer);
+  });
 })();
+
 
 /* 时间线 + 成果汇总 */
 document.getElementById("timeline").innerHTML = DATA.days.map(d => `
