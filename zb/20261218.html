@@ -142,7 +142,7 @@ td.strong{font-weight:700;color:var(--brand)}
 .focus-item strong{color:var(--ink);display:block;margin-bottom:2px;font-size:13.5px}
 
 /* 转化漏斗与渠道 */
-.conv-overview{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.conv-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
 .conv-box{background:#fafbfc;border:1px solid var(--line);border-radius:14px;padding:20px 14px;text-align:center;position:relative;overflow:hidden}
 .conv-box.actual{border-left:4px solid var(--brand)}
 .conv-box.coop{border-left:4px solid var(--sky)}
@@ -265,8 +265,8 @@ table.mini td.u-id{font-variant-numeric:tabular-nums;font-weight:600;color:var(-
 
   <section class="card">
     <div class="card-head">
-      <h2>内容策略迭代与 SEO/GEO 复盘</h2>
-      <span class="hint">官号与小号分工 · 封面与前 2s/5s 留存 · 三平台资讯稿</span>
+      <h2>内容策略迭代 · 纯代码生成挖物 AI 营销展示视频</h2>
+      <span class="hint">从一张白底图到整套上新素材</span>
     </div>
     <div class="insight-grid" id="strategyInsights"></div>
   </section>
@@ -288,10 +288,10 @@ table.mini td.u-id{font-variant-numeric:tabular-nums;font-weight:600;color:var(-
   <section class="card">
     <div class="card-head">
       <h2>挖物平台注册与转化漏斗</h2>
-      <span class="hint">本周总注册 14 人 · 全站成功使用 56 人 · 会员付费 4 人（不含挖豆充值）</span>
+      <span class="hint">本周注册 14 人 · 使用 56 人 · 总付费 7 人</span>
     </div>
     <div class="conv-overview" id="convOverview"></div>
-    <div class="conv-split" id="convSplit"></div>
+    <div id="convSplit"></div>
     <p class="conv-note" id="convNote"></p>
   </section>
 
@@ -303,15 +303,15 @@ table.mini td.u-id{font-variant-numeric:tabular-nums;font-weight:600;color:var(-
    数据区（每周只改这里）
    ========================================================= */
 const DATA = {
-  hero:{"tag":"WEEKLY REPORT","title":"内容运营周报","summary":"本周发布公众号文章《TikTok Shop黑五增长超60%，跨境商家下一波生意应该怎么接？》，完成下周校企合作附文。官号制作 3 条视频、小号制作 1 条视频，同步发布至抖音、快手、小红书，共分发 12 次。另为搜狐号、百家号、头条号制作 5 篇内容。全渠道累计播放 / 阅读 12,786，总互动 101 次（另有 5 人在看）。挖物平台新增注册 14 人，会员付费 4 人，已剔除挖豆充值。","meta":["2026 W51 · 12.12 — 12.18","公众号 / 小红书 / 抖音 / 快手 / 资讯号","官号产品演示 + 小号剧情创作 + SEO/GEO 复盘"]},
+  hero:{"tag":"WEEKLY REPORT","title":"内容运营周报","summary":"本周发布公众号文章《TikTok Shop黑五增长超60%，跨境商家下一波生意应该怎么接？》，完成下周校企合作附文。官号制作 3 条视频、小号制作 1 条视频，同步发布至抖音、快手、小红书，共分发 12 次。另为搜狐号、百家号、头条号制作 5 篇内容。全渠道累计播放 / 阅读 12,786，总互动 101 次（另有 5 人在看）。本周净涨粉 17 人。挖物平台新增注册 14 人，使用 56 人，付费 7 人（含新老用户）。","meta":["2026 W51 · 12.12 — 12.18","公众号 / 小红书 / 抖音 / 快手 / 资讯号","挖物 AI 营销展示 · 纯代码视频制作"]},
 
   kpis:[
     {"label":"原创内容","value":"11","unit":"篇/条","note":"公众号 2 + 官号 3 + 小号 1 + 资讯 5","chips":["图文 ×7","视频 ×4"],"color":"#4f46e5"},
     {"label":"分发账号","value":"10","unit":"个","note":"公众号 1 + 双号社媒 6 已发布，另为 3 个资讯号备稿","color":"#0ea5e9"},
     {"label":"播放/阅读","value":"12,786","unit":"次","note":"视频播放 12,752 次 · 公众号阅读 34 人","color":"#10b981"},
     {"label":"总互动","value":"101","unit":"次","note":"赞 63 / 评 6 / 藏 25 / 分享 7（另在看 5）","color":"#f59e0b"},
-    {"label":"净涨粉","value":"—","unit":"人","note":"已统计作品新增关注 0 人，账号净增数据不全","color":"#ef4444"},
-    {"label":"本周注册","value":"14","unit":"人","note":"全站会员付费 4 人（不含挖豆充值）","color":"#64748b","muted":true}
+    {"label":"净涨粉","value":"17","unit":"人","note":"快手官号 +12 · 小号 +4 · 抖音官号 +1","color":"#ef4444"},
+    {"label":"本周注册","value":"14","unit":"人","note":"使用 56 人 · 付费 7 人（含新老用户）","color":"#64748b","muted":true}
   ],
 
   table:[
@@ -319,18 +319,18 @@ const DATA = {
     {"platform":"小红书","pc":"#ef4444","account":"官号","content":"一张白底图，能做出整套上新图吗？","form":"视频","exposure":"373","views":"124","ctr":"7.4%","dur":"8.5s","comp":"7.5%","like":"2","comment":"0","share":"0","collect":"3","follow":"0"},
     {"platform":"小红书","pc":"#ef4444","account":"官号","content":"原来AI生成一张图，背后发生了这么多事……","form":"视频","exposure":"207","views":"58","ctr":"4.5%","dur":"5.3s","comp":"3.2%","like":"3","comment":"0","share":"0","collect":"2","follow":"0"},
     {"platform":"小红书","pc":"#ef4444","account":"官号","content":"主图刚定，群里又来了3个「顺便」😭","form":"视频","exposure":"35","views":"8","ctr":"22.9%","dur":"20.6s","comp":"14.3%","like":"2","comment":"0","share":"0","collect":"2","follow":"0"},
-    {"platform":"小红书","pc":"#ef4444","account":"小号","content":"下班前，最怕老板回一句「可以啊」","form":"视频","exposure":"—","views":"14","ctr":"—","dur":"—","comp":"—","like":"0","comment":"0","share":"0","collect":"0","follow":"—"},
-    {"platform":"抖音","pc":"#0f172a","account":"官号","content":"一张白底图，能做出整套上新图吗？","form":"视频","exposure":"—","views":"80","ctr":"—","dur":"7s","comp":"9.47%","like":"6","comment":"0","share":"0","collect":"5","follow":"0"},
-    {"platform":"抖音","pc":"#0f172a","account":"官号","content":"原来AI生成一张商品图，背后发生了这么多事……","form":"视频","exposure":"—","views":"32","ctr":"—","dur":"8s","comp":"2.22%","like":"5","comment":"0","share":"0","collect":"4","follow":"0"},
-    {"platform":"抖音","pc":"#0f172a","account":"官号","content":"今晚8点上新，主图刚定，广告呢？","form":"视频","exposure":"—","views":"39","ctr":"—","dur":"6s","comp":"1.96%","like":"4","comment":"1","share":"0","collect":"4","follow":"0"},
+    {"platform":"小红书","pc":"#ef4444","account":"小号","content":"下班前，最怕老板回一句「可以啊」","form":"视频","exposure":"—","views":"14","ctr":"—","dur":"—","comp":"—","like":"0","comment":"0","share":"0","collect":"0","follow":"0"},
+    {"platform":"抖音","pc":"#0f172a","account":"官号","content":"一张白底图，能做出整套上新图吗？","form":"视频","exposure":"—","views":"80","ctr":"—","dur":"7s","comp":"9.47%","like":"6","comment":"0","share":"0","collect":"5","follow":"1"},
+    {"platform":"抖音","pc":"#0f172a","account":"官号","content":"原来AI生成一张商品图，背后发生了这么多事……","form":"视频","exposure":"—","views":"32","ctr":"—","dur":"8s","comp":"2.22%","like":"5","comment":"0","share":"0","collect":"4","follow":"1"},
+    {"platform":"抖音","pc":"#0f172a","account":"官号","content":"今晚8点上新，主图刚定，广告呢？","form":"视频","exposure":"—","views":"39","ctr":"—","dur":"6s","comp":"1.96%","like":"4","comment":"1","share":"0","collect":"4","follow":"1"},
     {"platform":"抖音","pc":"#0f172a","account":"小号","content":"下班前，最怕老板回一句「可以啊」","form":"视频","exposure":"—","views":"22","ctr":"—","dur":"5s","comp":"3.45%","like":"2","comment":"0","share":"0","collect":"2","follow":"0"},
-    {"platform":"快手","pc":"#f97316","account":"官号","content":"一张白底图，能做出整套上新图吗？","form":"视频","exposure":"—","views":"3,053","ctr":"—","dur":"—","comp":"1.83%*","like":"6","comment":"1","share":"0","collect":"0","follow":"0"},
-    {"platform":"快手","pc":"#f97316","account":"官号","content":"原来AI生成一张商品图，背后发生了这么多事……","form":"视频","exposure":"—","views":"3,221","ctr":"—","dur":"—","comp":"0.46%*","like":"8","comment":"0","share":"0","collect":"1","follow":"0"},
-    {"platform":"快手","pc":"#f97316","account":"官号","content":"活动图咋做，顾客一看就懂？","form":"视频","exposure":"—","views":"3,068","ctr":"—","dur":"—","comp":"0%*","like":"8","comment":"2","share":"0","collect":"1","follow":"0"},
-    {"platform":"快手","pc":"#f97316","account":"小号","content":"下班前，最怕老板回一句「可以啊」","form":"视频","exposure":"—","views":"3,033","ctr":"—","dur":"—","comp":"4.72%*","like":"12","comment":"2","share":"0","collect":"1","follow":"0"}
+    {"platform":"快手","pc":"#f97316","account":"官号","content":"一张白底图，能做出整套上新图吗？","form":"视频","exposure":"—","views":"3,053","ctr":"—","dur":"—","comp":"1.83%*","like":"6","comment":"1","share":"0","collect":"0","follow":"12"},
+    {"platform":"快手","pc":"#f97316","account":"官号","content":"原来AI生成一张商品图，背后发生了这么多事……","form":"视频","exposure":"—","views":"3,221","ctr":"—","dur":"—","comp":"0.46%*","like":"8","comment":"0","share":"0","collect":"1","follow":"12"},
+    {"platform":"快手","pc":"#f97316","account":"官号","content":"活动图咋做，顾客一看就懂？","form":"视频","exposure":"—","views":"3,068","ctr":"—","dur":"—","comp":"0%*","like":"8","comment":"2","share":"0","collect":"1","follow":"12"},
+    {"platform":"快手","pc":"#f97316","account":"小号","content":"下班前，最怕老板回一句「可以啊」","form":"视频","exposure":"—","views":"3,033","ctr":"—","dur":"—","comp":"4.72%*","like":"12","comment":"2","share":"0","collect":"1","follow":"4"}
   ],
 
-  tblNote:"① 公众号送达 85 人，4 人通过公众号消息打开，打开率 4.71%。文章阅读 34 人，平均停留 54 秒，完读率 35.29%，7 人分享带来 27 人阅读，另有 5 人在看。② 小红书官号 3 篇笔记共曝光 615 次、观看 190 次。互动数据结合创作后台核对，小号按运营记录计 14 次观看、0 赞、0 藏。③ 抖音 4 条视频采用 12 月 18 日导出总览，3 条官号视频对应白底图、香水场景图和上新活动，小号为《下班前》。④ 快手播放与互动按日汇总至 12 月 17 日，带 * 的完播率取发布首日。快手平均时长原始值单位不明，未计入。⑤ 公众号明细截至 12 月 17 日。播放 / 阅读按各渠道原值相加，未跨平台去重。作品新增关注与账号净涨粉分开统计。校企合作附文及 5 篇资讯稿只计制作量。",
+  tblNote:"① 公众号送达 85 人，4 人通过公众号消息打开，打开率 4.71%。文章阅读 34 人，平均停留 54 秒，完读率 35.29%，7 人分享带来 27 人阅读，另有 5 人在看。② 小红书官号 3 篇笔记共曝光 615 次、观看 190 次。互动数据结合创作后台核对，小号按运营记录计 14 次观看、0 赞、0 藏。③ 抖音 4 条视频采用 12 月 18 日导出总览，3 条官号视频对应白底图、香水场景图和上新活动，小号为《下班前》。④ 快手播放与互动按日汇总至 12 月 17 日，带 * 的完播率取发布首日。快手平均时长原始值单位不明，未计入。⑤ 公众号明细截至 12 月 17 日。播放 / 阅读按各渠道原值相加，未跨平台去重。涨粉按账号周净增统计。快手官号 +12、小号 +4，抖音官号周四 +1，其余账号及公众号均为 0。同一账号只计一次。校企合作附文及 5 篇资讯稿只计制作量。",
 
   barData:[
     {"label":"快手官号 · AI 商品图的背后","value":3221,"color":"#f97316"},
@@ -367,16 +367,16 @@ const DATA = {
     {"k":"官号矩阵","v":"3 条视频共发布 9 次，累计播放 9,683 次。快手 9,342 次、小红书 190 次、抖音 151 次。"},
     {"k":"小号矩阵","v":"《下班前》同步发布 3 次，累计播放 3,069 次。快手 3,033 次、抖音 22 次、小红书 14 次。"},
     {"k":"视频内容迭代","v":"官号展示一款商品在不同场景的成片效果和整套上新素材，小号用临时改稿的剧情表现实际使用场景。"},
-    {"k":"SEO / GEO 内容","v":"完成 5 篇资讯平台稿件，覆盖搜狐号、百家号和头条号。后续按原有六项维度跟踪检索表现。"},
+    {"k":"SEO / GEO 内容","v":"完成 5 篇资讯平台稿件，覆盖搜狐号、百家号和头条号。后续跟踪各平台的检索表现。"},
     {"k":"数据与内容设计","v":"整理 32 份导出表及后台记录，完成竞品分析、内容复盘、发布设计及下周选题安排。"}
   ],
 
-  strategy:{"leftTitle":"官号与小号内容方向、封面和前 5 秒留存","leftItems":[{"title":"1. 官号展示商品从原图到成品的变化","desc":"白底图教程在抖音和小红书分别有 80 次、124 次观看，均为本周该平台最高。两端合计 8 次收藏。下次把原图、模特上身图和详情页放在开头同一画面里，先交代商家能拿到什么。"},{"title":"2. 小号用剧情带出挖物的使用场景","desc":"《下班前》在快手有 3,033 次播放、15 次互动，首日完播率 4.72%，在本周四条快手视频中最高。抖音的 2 秒跳出率为 67.74%，后续可以直接用老板发来改稿消息作为第一幕。"},{"title":"3. 分开看封面点击和前 5 秒留存","desc":"抖音官号三条视频的 5 秒完播率依次为 23.93%、14.00%、19.30%。小红书《主图刚定》封面点击率达 22.9%，但曝光仅 35 次，先保留这一选题继续观察。"}],"rightTitle":"搜狐号、百家号、头条号 SEO / GEO 复盘","seoRows":[{"dim":"标题包含品牌词","judge":"保留挖物品牌词，同时写清要解决的商品制作问题。"},{"dim":"行业话题关联度","judge":"围绕电商上新、跨境投放、详情页等具体需求选题。"},{"dim":"品牌与业务的语义关联","judge":"用原图和成品说明挖物能帮商家完成什么工作。"},{"dim":"正文品牌出现位置","judge":"开篇提出商家遇到的问题，再自然引入挖物的做法。"},{"dim":"行业关键词覆盖","judge":"结合 AI 商品图、模特上身图和多语言海报等搜索词。"},{"dim":"发布时间","judge":"按平台记录发布时间，之后分批复查搜索收录。"}],"seoCallout":"<strong>本周完成 5 篇资讯稿。</strong>沿用上周的检索观察维度，后续按文章记录搜狐号、百家号、头条号的发布链接，分别核对 Google 收录与豆包引用。本周只统计稿件制作量。"},
+  strategy:{"leftTitle":"为什么这种展示有效","leftItems":[{"title":"先让商家看到能交付什么","desc":"把同一件衣服的白底图、模特上身图和详情页放在一起，观众能直接看出挖物 AI 如何帮助商家准备上新素材。"},{"title":"白底图教程在两个平台表现最好","desc":"抖音播放 80 次、小红书观看 124 次，均为本周各自平台第一，两端合计 8 次收藏。"}],"rightTitle":"视频怎么做","seoRows":[{"dim":"拆分镜头","judge":"按原图、制作过程、成套交付安排镜头。"},{"dim":"编写动画","judge":"用代码控制画布上的素材位置、镜头推拉和字幕节奏。"},{"dim":"渲染成片","judge":"按时间轴逐帧渲染，合成为可直接发布的视频。"}],"seoCallout":"保留动画代码，下次替换商品素材和文案，就能复用同一套演示流程。"},
 
   summary:[
     "<strong>本周内容产出与账号分工。</strong>完成公众号内容 2 篇、官号视频 3 条、小号视频 1 条及资讯稿 5 篇。三平台双账号共发布视频 12 次。官号围绕上新、场景图和白底图讲清挖物的具体用法，小号从临下班改稿切入。公众号黑五文章的 34 名读者中有 27 人来自分享，下期可以配一份商家能直接转发给同事的上新素材清单。",
-    "<strong>播放、互动和留存。</strong>全渠道播放 / 阅读合计 <strong>12,786</strong>，总互动 <strong>101 次</strong>，另有 5 人在看。快手贡献了 12,375 次视频播放，但 4 条作品均未带来新增关注。抖音和小红书贡献了 22 次收藏，占视频收藏的 88%。下周继续用同一款商品演示从主图到英文投放海报的步骤，观察用户是否愿意收藏和关注后续内容。",
-    "<strong>平台注册与付费。</strong>本周新增注册 <strong>14 人</strong>，其中周二 8 人。共 7 笔实付订单，剔除 3 笔挖豆充值后，会员付费 <strong>4 人</strong>。会员付费包含新老用户，与当周新增注册分开统计。",
+    "<strong>播放、互动和留存。</strong>全渠道播放 / 阅读合计 <strong>12,786</strong>，总互动 <strong>101 次</strong>，另有 5 人在看。快手贡献了 12,375 次视频播放，官号净涨粉 12 人、小号净涨粉 4 人。抖音官号周四新增 1 人，本周全渠道净涨粉 17 人。抖音和小红书贡献了 22 次收藏，占视频收藏的 88%。下周继续用同一款商品演示从主图到英文投放海报的步骤，观察用户是否愿意收藏和关注后续内容。",
+    "<strong>平台注册与付费。</strong>本周新增注册 <strong>14 人</strong>，其中周二 8 人。全站使用 <strong>56 人</strong>，总付费 <strong>7 人</strong>，含新老用户。",
     "<strong>下周一思考挖物 Dog 形象的神话故事。</strong>可以从「天狗食日」切入。太阳突然消失，商家没法拍外景，晚上又要上新，手里只剩一张白底图。挖物 Dog 帮他做出晨光、午后、黄昏三组场景图。先试写故事和分镜，看看能否让观众记住 Dog，也看懂挖物帮商家解决了什么问题。"
   ],
 
@@ -395,23 +395,8 @@ const DATA = {
     { title:"4. 加强数据复盘", desc:"通过每周数据统计与竞品分析，持续校准后续选题与内容表现形式。" }
   ],
 
-  conversion:{"register":14,"coop":"—","channel":"—","active":"56 人","paid":4},
-
-  channelsTitle:"用户注册渠道分布（共 14 人）",
-
-  channels:[
-    {"name":"校企合作（海狮方及学生）","detail":"本周注册记录未标注校企身份","count":"—"},
-    {"name":"我方渠道注册","detail":"暂无法按推广渠道拆分","count":"—"},
-    {"name":"来源未标注","detail":"周日 1 人、周一 3 人、周二 8 人、周五 2 人","count":"14 人"}
-  ],
-
-  activeUsers:[
-    {"id":"新增注册","usage":"本周新增 14 人，周二占 57.1%。","advice":"补充注册渠道或邀请标识，再判断各渠道的贡献。"},
-    {"id":"实际使用","usage":"全站 56 人成功使用，19 人首次生成，其中 4 人本周注册。","advice":"用白底图教程引导新用户完成第一张商品主图。"},
-    {"id":"会员付费","usage":"4 人购买会员，含新老用户。","advice":"将购买会员和挖豆充值分开统计，后续区分新购与续费。"}
-  ],
-
-  convNote:"本周注册按 12 月 12 日至 18 日的注册时间筛选。实际使用按 12 月 18 日 13:59 的平台统计，包含老用户。付费按截至 12 月 18 日 15:22 的会员实付订单去重，剔除 3 笔挖豆充值。由于会员购买者包含老用户，本周不以 4 人除以 14 人计算新用户付费转化率。",
+  conversion:{"register":14,"active":"56 人","paid":7},
+  convNote:"使用人数和总付费人数均含新老用户。使用人数按 12 月 18 日 13:59 的全站成功使用记录统计。",
 
   foot:"数据来源为公众号后台、小红书创作服务平台、抖音创作者中心、快手创作者服务平台及挖物后台。共 32 份明细表，统计周期为 2026-12-12 至 2026-12-18。"
 };
@@ -457,7 +442,7 @@ document.getElementById("kpis").innerHTML = DATA.kpis.map(k => `
         <th>评论</th>
         <th>分享</th>
         <th>收藏</th>
-        <th>涨粉</th>
+        <th>周净涨粉</th>
       </tr>
     </thead>`;
 
@@ -479,7 +464,10 @@ document.getElementById("kpis").innerHTML = DATA.kpis.map(k => `
       body += `<td class="num">${r.comment}</td>`;
       body += `<td class="num">${r.share}</td>`;
       body += `<td class="num">${r.collect}</td>`;
-      body += `<td class="num">${r.follow}</td>`;
+      if (!i || list[i-1].account !== r.account) {
+        const count = list.filter(t => t.account === r.account).length;
+        body += `<td class="num" rowspan="${count}">${r.follow}</td>`;
+      }
       body += "</tr>";
     });
   });
@@ -657,7 +645,7 @@ document.getElementById("strategyInsights").innerHTML = `
     <h3>${DATA.strategy.rightTitle}</h3>
     <table class="mini">
       <thead>
-        <tr><th>观察维度</th><th>当前判断</th></tr>
+        <tr><th>制作步骤</th><th>实现方式</th></tr>
       </thead>
       <tbody>
         ${DATA.strategy.seoRows.map(r => `
@@ -694,59 +682,19 @@ document.getElementById("focusList").innerHTML = DATA.focus.map(f => `
 /* 转化数据漏斗 + 渠道与活跃用户 */
 document.getElementById("convOverview").innerHTML = `
   <div class="conv-box actual">
-    <div class="conv-title">本周总注册人数</div>
+    <div class="conv-title">本周注册人数</div>
     <div class="conv-number">${DATA.conversion.register}<span>人</span></div>
     <div class="conv-sub">按本周注册时间统计</div>
   </div>
-  <div class="conv-box coop">
-    <div class="conv-title">校企合作（海狮方+学生）</div>
-    <div class="conv-number">${DATA.conversion.coop}</div>
-    <div class="conv-sub">校企身份未标注</div>
-  </div>
-  <div class="conv-box channel">
-    <div class="conv-title">我方渠道注册</div>
-    <div class="conv-number">${DATA.conversion.channel}</div>
-    <div class="conv-sub">渠道来源未标注</div>
-  </div>
   <div class="conv-box active">
-    <div class="conv-title">总实际使用人数</div>
+    <div class="conv-title">使用人数</div>
     <div class="conv-number">${DATA.conversion.active}</div>
-    <div class="conv-sub">全站成功使用，含老用户</div>
+    <div class="conv-sub">全站成功使用</div>
   </div>
   <div class="conv-box paid">
-    <div class="conv-title">付费人数</div>
+    <div class="conv-title">总付费人数</div>
     <div class="conv-number">${DATA.conversion.paid}<span>人</span></div>
-    <div class="conv-sub">会员付费，不含挖豆充值</div>
-  </div>
-`;
-
-document.getElementById("convSplit").innerHTML = `
-  <div class="sub-panel">
-    <h3>${DATA.channelsTitle}</h3>
-    ${DATA.channels.map(c => `
-      <div class="ch-row">
-        <div>
-          <div class="ch-name">${c.name}</div>
-          <div class="ch-detail">${c.detail}</div>
-        </div>
-        <div class="ch-val">${c.count}</div>
-      </div>`).join("")}
-  </div>
-  <div class="sub-panel">
-    <h3>本周注册数据口径说明与跟进建议</h3>
-    <table class="mini">
-      <thead>
-        <tr><th>统计项目</th><th>当前统计情况</th><th>分析及建议</th></tr>
-      </thead>
-      <tbody>
-        ${DATA.activeUsers.map(u => `
-          <tr>
-            <td class="u-id">${u.id}</td>
-            <td>${u.usage}</td>
-            <td>${u.advice}</td>
-          </tr>`).join("")}
-      </tbody>
-    </table>
+    <div class="conv-sub">含新老用户</div>
   </div>
 `;
 
