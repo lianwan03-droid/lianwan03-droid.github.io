@@ -291,7 +291,17 @@ table.mini td.u-id{font-variant-numeric:tabular-nums;font-weight:600;color:var(-
       <span class="hint">本周注册 14 人 · 使用 56 人 · 总付费 7 人</span>
     </div>
     <div class="conv-overview" id="convOverview"></div>
-    <div id="convSplit"></div>
+    <div class="conv-split" id="convSplit">
+      <div class="sub-panel">
+        <h3>本周付费构成 · 净实收 946 元</h3>
+        <div class="ch-row"><div><div class="ch-name">会员购买 · 4 人</div><div class="ch-detail">新用户 2 人，老用户 2 人</div></div><div class="ch-val">786 元</div></div>
+        <div class="ch-row"><div><div class="ch-name">挖豆充值 · 3 人</div><div class="ch-detail">均为老用户</div></div><div class="ch-val">160 元</div></div>
+      </div>
+      <div class="sub-panel">
+        <h3>付费情况分析</h3>
+        <div class="insight-item">本周 7 笔实付订单来自 7 名用户，其中 2 人本周注册，5 人在本周以前注册。<strong style="display:inline;font-size:inherit">会员购买占净实收的 83.1%。</strong>旗舰版、专业版、高级版、创作版各售出 1 份。3 笔挖豆充值分别为 100 元、50 元和 10 元，均来自老用户。</div>
+      </div>
+    </div>
     <p class="conv-note" id="convNote"></p>
   </section>
 
@@ -396,7 +406,7 @@ const DATA = {
   ],
 
   conversion:{"register":14,"active":"56 人","paid":7},
-  convNote:"使用人数和总付费人数均含新老用户。使用人数按 12 月 18 日 13:59 的全站成功使用记录统计。",
+  convNote:"使用人数和总付费人数均含新老用户。统计周期为 12 月 12 日至 18 日，使用人数截至 16:51，订单截至 16:52。付费人数按实付用户去重，包含会员购买及挖豆充值。",
 
   foot:"数据来源为公众号后台、小红书创作服务平台、抖音创作者中心、快手创作者服务平台及挖物后台。共 32 份明细表，统计周期为 2026-12-12 至 2026-12-18。"
 };
