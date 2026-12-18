@@ -1,0 +1,16 @@
+MediaPipe Tasks Vision and Pose Landmarker Lite
+Copyright Google LLC and the MediaPipe Authors
+Apache License, Version 2.0. See LICENSE.txt in this folder.
+
+vision.js and loader.js are the unmodified vision_bundle.mjs and
+wasm/vision_wasm_internal.js builds of @mediapipe/tasks-vision
+0.10.22-rc.20250304. core.bin is the gzip-compressed SIMD runtime
+wasm/vision_wasm_internal.wasm from the same distribution.
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.22-rc.20250304
+
+pose-a.bin and pose-b.bin together form the unchanged Pose Landmarker Lite
+bundle (float16, version 1), split into two parts for parallel download.
+The checksum below refers to the concatenation of both parts, in order.
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+SHA-256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0314">
+<meta name="description" content="霓虹斩击，一款用摄像头捕捉双手动作的 60 秒体感游戏。挥动双手切碎晶体，也能用鼠标或触屏游玩。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' blob:; media-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>霓虹斩击 · NEON SLASH</title>
+<link rel="icon" href="./mark.svg">
+<link rel="preload" href="./cover.webp" as="image">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./game.js"></script>
+</head>
+<body data-phase="menu">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+ <symbol id="cam" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 24"><path d="m4 3 17 7-7 3 5 6-3 2-5-6-4 6z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="small" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+ <symbol id="on" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zm4 5q3 3 0 6m3-9q6 6 0 12"/></symbol>
+ <symbol id="off" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zm5 5 6 6m-6 0 6-6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 9-12 9-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5m-5 1h10"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+ <symbol id="arrows" viewBox="0 0 24 24"><path d="m5 5 6 7-6 7m8-14 6 7-6 7" stroke-width="3"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.4 2.7Q12 12.4 12 14m0 3h.01"/></symbol>
+ <symbol id="return" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+</svg>
+<main id="app">
+ <div id="hero"><img src="./cover.webp" alt="" fetchpriority="high" draggable="false"></div>
+ <div id="sparks" aria-hidden="true"></div>
+ <video id="video" muted autoplay playsinline disablepictureinpicture></video>
+ <div id="tint"></div>
+ <canvas id="field" aria-label="斩击游戏区"></canvas>
+ <section id="menu">
+  <div id="intro">
+   <h1><img src="./title.svg" alt="NEON SLASH"><span class="name"><i></i>霓虹斩击</span></h1>
+   <p>挥动双手，切碎晶体，避开炸弹。</p>
+   <div class="actions">
+    <button class="primary" id="camera"><svg><use href="#cam"/></svg>开启体感游戏<svg class="next"><use href="#arrows"/></svg></button>
+    <button class="secondary" id="manual"><svg><use href="#mouse"/></svg>鼠标 / 触屏试玩</button>
+   </div>
+  </div>
+  <footer><div><svg><use href="#cup"/></svg>最高分 <b id="record">000000</b></div><div><svg><use href="#lock"/></svg>摄像头画面仅在本机处理</div></footer>
+ </section>
+ <header>
+  <div id="brand"><svg viewBox="0 0 52 40" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 33 18 6h9L9 33zm12 3L34 2h11L23 36zm15 0 18-27h7L34 36z"/></svg><span>MOTION <em>ARCADE</em></span></div>
+  <button id="back" class="tool" aria-label="返回主页" hidden><svg><use href="#return"/></svg></button>
+  <nav>
+   <button class="tool" id="guide" aria-label="玩法说明"><svg><use href="#help"/></svg><span>玩法说明</span></button>
+   <button class="tool" id="mute" aria-label="关闭声音"><svg><use href="#on"/></svg></button>
+   <button class="tool" id="expand" aria-label="全屏游戏"><svg><use href="#full"/></svg></button>
+   <button class="tool" id="hold" aria-label="暂停游戏" hidden><svg><use href="#pause"/></svg></button>
+  </nav>
+ </header>
+ <div id="hud" hidden>
+  <div class="scoring"><small>得分</small><b id="score">000000</b><span id="combo"></span></div>
+  <div class="clock"><b id="time">60</b> <small>秒</small><div class="bar"><i id="timer"></i></div></div>
+  <div id="boost"></div>
+ </div>
+ <section class="center" id="loader" hidden>
+  <div class="panel"><div class="kicker">MOTION TRACKING</div>
+   <h2 id="status" role="status">准备摄像头</h2>
+   <div class="bar"><i id="percent"></i></div>
+   <p>面向镜头，让上半身和双手进入画面。<br>摄像头画面仅在本机处理。</p>
+   <button id="lite" class="textbtn" hidden>使用轻量动作检测</button>
+   <button class="textbtn" data-action="home">取消</button>
+  </div>
+ </section>
+ <section id="setup" hidden>
+  <div class="framing" aria-hidden="true"></div>
+  <div id="badge"></div>
+  <div class="instructions"><h2 id="gesture"></h2>
+   <p id="advice"></p>
+   <button class="primary" id="start">开始挑战</button>
+  </div>
+ </section>
+ <div id="countdown" hidden><b id="num"></b><span id="tip"></span></div>
+ <div id="lost" hidden>双手移回画面，继续游戏<button id="switch" class="textbtn">切换到轻量动作检测</button></div>
+ <section class="center" id="dialog" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+   <div id="kicker" class="kicker"></div>
+   <h2 id="heading"></h2>
+   <p id="message"></p>
+   <div id="results" hidden>
+    <strong id="total"></strong>
+    <div><span>切中晶体<b id="hits"></b></span><span>最高连击<b id="chain"></b></span><span>本机最高<b id="best"></b></span></div>
+   </div>
+   <div id="rules" hidden>
+    <p>60 秒内，用任意一只手快速划过晶体。双手可以同时出击。也可以移动鼠标或用手指滑动。</p>
+    <div><img id="gem" alt="">切中晶体<span>+100 分起</span></div>
+    <div><img id="gold" alt="">闪电晶体<span>双倍得分 5 秒</span></div>
+    <div><img id="bomb" alt="">红色炸弹<span>−50 分，打断连击</span></div>
+    <p>连击越多，单颗得分越高。漏掉晶体会中断连击。请在有足够活动空间的地方玩。</p>
+   </div>
+   <button class="primary" id="accept"></button>
+   <button class="secondary" id="other"></button>
+   <button class="textbtn" data-action="home" id="home">返回主页</button>
+   <button class="tool" aria-label="关闭" id="close"><svg><use href="#close"/></svg></button>
+  </div>
+ </section>
+ <noscript>请在浏览器中启用 JavaScript 后重新打开游戏。</noscript>
+</main>
+</body></html>
