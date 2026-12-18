@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>内容运营周报 · 2026.12.12–12.18｜挖物 WOOWU</title>
+<style>
+:root{--ink:#152139;--muted:#56657e;--light:#66758e;--edge:#e5eaf3;--bg:#f3f6fb;--violet:#4d49c6;--teal:#00796c;--sky:#207298;--wash:#f6f8fc;--fill:#5451d9;--warm:#ca580d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding:15px}
+body{background:var(--bg);color:var(--ink);font:15px/1.72 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;margin:0;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer}
+button,select,.prev{border:1px solid #dce3ef;border-radius:9px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+button:hover,select:hover,.prev:hover{border-color:var(--violet);color:var(--violet)}
+:focus-visible{outline:3px solid #58b0ed;outline-offset:3px}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+h2{font-size:21px;letter-spacing:-.035em;line-height:1.5}
+h3{font-size:16px;line-height:1.6}
+h4{font-size:14px}
+p{color:var(--muted);font-size:14px}
+strong{color:var(--ink)}
+main{width:min(1192px,calc(100% - 42px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 0 38px}
+nav,.heading,.between,.brand,.chips,.key,.period,.actions{display:flex;align-items:center}
+nav,.heading,.between,.period{justify-content:space-between;gap:14px}
+nav{color:#45526a}
+.prev{background:white}
+.jump{display:flex;gap:25px;font-size:13px;font-weight:600}
+.jump a:hover,.back:hover{color:var(--violet)}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:21px;color:white;background:linear-gradient(110deg,#131f37 0%,#172443 54%,#292660 99%);padding:30px 35px 31px}
+.hero svg{position:absolute;inset:0 0 0 auto;height:100%;width:47%;z-index:-1}
+.brand{font:700 12px/1.35 Arial,sans-serif;letter-spacing:.145em;color:#c8d2ff;gap:12px}
+.brand b{font-weight:900;letter-spacing:.05em;color:#fff;font-size:17px}
+.brand i{width:1px;height:13px;background:#8191b5}
+.hero h1{font-size:34px;line-height:1.25;letter-spacing:.01em;margin:10px 0}
+.period>div{text-align:right;color:#d0d9ff;font-size:13px}
+.period b{font:600 30px/1.25 Arial;letter-spacing:.04em;display:block;color:white}
+.hero p{color:#e1e6f6;max-width:795px;font-size:15px;line-height:1.85;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpi,.panel{background:white;border:1px solid var(--edge);box-shadow:0 3px 8px #132b5b04,0 1px 1px #132b5b03;border-radius:17px}
+.kpi{padding:15px 16px 16px;border-radius:14px;position:relative}
+.kpi dt{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#485771}
+.kpi dt:before{content:"";display:block;width:8px;height:8px;background:var(--fill);border-radius:3px}
+.kpi dd{margin:7px 0 6px;font:700 30px/1.15 Arial,sans-serif;letter-spacing:-.035em}
+.kpi small{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0;margin-left:4px}
+.kpi p{font-size:12px;line-height:1.6}
+dl{margin:0}
+.panel{padding:24px 27px;min-width:0}
+.heading{margin-bottom:19px;flex-wrap:wrap;gap:6px 14px}
+.heading h2{display:flex;gap:11px;align-items:center}
+.heading h2:before{display:inline-block;content:"";height:20px;width:4px;background:var(--fill);border-radius:3px}
+.hint,figcaption,.note,.subtle{font-size:12.5px;line-height:1.75;color:var(--light)}
+.subtle{font-weight:400}
+.marketline{display:grid;grid-template-columns:2.1fr repeat(3,1fr) .82fr;align-items:center;gap:32px;padding:13px 18px;text-align:right;border-bottom:1px solid var(--edge);font-size:15px}
+.marketline>div:first-child,.marketline>span:first-child{text-align:left}
+.marketline:first-child,.marketline.final,thead{background:#f3f6fb}
+.marketline:first-child{border-radius:10px 10px 0 0;color:var(--muted);font-size:13px;padding-block:9px;font-weight:600}
+.marketline.final{border-radius:0 0 10px 10px;font-weight:700;border:none}
+.marketline .label{display:flex;align-items:center;gap:11px;font-weight:600;font-size:14px}
+.role{display:inline-block;background:#edeeff;color:#4f46ba;border-radius:5px;font-size:11.5px;font-weight:600;line-height:1.5;padding:2px 7px;white-space:nowrap}
+.role.alt{color:#007260;background:#dff6f0}
+.p0{--fill:#384760}.p1{--fill:#f47b39}.p2{--fill:#e95170}
+.net{display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.net:before{display:inline-block;content:"";width:8px;height:8px;background:var(--fill);border-radius:50%}
+.col{display:flex;gap:13px;align-items:center;flex-direction:row-reverse}
+.col b{font:600 15px/1.3 Arial;min-width:37px}
+.track{display:block;flex:1;overflow:hidden;border-radius:8px;background:#edf1f8;height:7px}
+.track i{display:block;height:100%;background:var(--fill);border-radius:inherit}
+.total,.final>div:last-child{font:700 17px Arial;color:#3633ac}
+.memo{margin-top:16px;padding:13px 17px;border-radius:10px;background:#f1f4ff;color:#39476c;font-size:14px}
+.memo strong{color:#3637a4}
+.twocol,.threecol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.threecol{grid-template-columns:repeat(3,minmax(0,1fr))}
+.twocol>*{min-width:0}
+.insights{margin-top:17px}
+.insights>div{border-left:2px solid #dfe4f2;padding:0 16px}
+.insights p{font-size:13.5px;margin-top:4px}
+.insights strong{font-size:15px}
+details{border-top:1px solid var(--edge);margin-top:20px;padding-top:15px}
+summary{cursor:pointer;list-style:none;color:var(--violet);font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"＋";display:grid;place-items:center;border-radius:6px;background:#edf0ff;width:23px;height:23px;line-height:1}
+details[open]>summary:before{content:"−"}
+summary .hint{font-weight:400}
+.tablewrap{max-width:100%;overflow:auto;border:1px solid var(--edge);border-radius:11px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6;white-space:nowrap;text-align:right}
+th,td{padding:11px 12px;border-bottom:1px solid var(--edge)}
+th{color:#526079;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border:0}
+tbody tr:hover{background:#f8faff}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0 10px}
+.toolbar output{font-size:13px;margin-left:auto;color:var(--muted);font-weight:600}
+.toolbar select{padding-block:5px}
+#detail td,#detail th{padding:10px 8px}
+#detail .role{margin-left:8px}
+#detail td:nth-child(3){font-weight:700}
+#detail td:nth-child(2),#detail th:nth-child(2){text-align:left}
+.titlecell{min-width:205px;max-width:268px;white-space:normal;font-size:12.5px}
+.titlecell small{color:#586981;margin-right:7px;font-size:11.5px}
+sup{line-height:0;color:var(--violet)}
+.note{margin-top:12px}
+.switch{display:flex;gap:7px;flex-wrap:wrap}
+.switch button{font-size:12.5px;padding:5px 12px}
+.switch button[aria-pressed=true]{border-color:var(--violet);background:var(--violet);color:white}
+.chartgrid{display:grid;grid-template-columns:1.32fr 1fr;gap:32px}
+.chartgrid>div{min-width:0}
+.key{gap:16px;font-size:12px;color:var(--muted)}
+.key span:before{content:"";display:inline-block;width:15px;height:3px;background:var(--fill);margin:0 7px 3px 0;border-radius:1px}
+#curve{width:100%;height:auto;display:block;overflow:visible;margin-top:9px}
+#curve text{font:12px Arial;fill:#566580}
+#curve .ink{fill:var(--violet);font-weight:bold}
+#curve .peer{stroke:#99aac3;stroke-dasharray:4 4}
+#curve .own{stroke:#514eda}
+#curve .own,#curve .peer{fill:none;stroke-width:2.5;stroke-linejoin:round}
+#chartinfo{background:var(--wash);border-radius:8px;padding:8px 11px;color:#384563;display:block;text-align:center;font-size:13px}
+.kgroup{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:11px 0 14px}
+.kgroup div{background:var(--wash);border-radius:10px;padding:11px 13px}
+.kgroup span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.kgroup b{font:700 21px/1.3 Arial,sans-serif}
+.barrow{display:grid;align-items:center;gap:14px;grid-template-columns:76px 1fr 62px;font-size:13px;color:#465570;margin:10px 0}
+.barrow b{text-align:right;color:var(--ink);font-size:13px}
+#traffic{--fill:#5f62d9}
+#traffic .barrow{margin:6px 0}
+.sources{margin-top:15px}
+.rule{border-top:1px solid var(--edge);margin:20px 0 16px}
+.pair .heading{margin-bottom:12px}
+.pair .panel{display:flex;flex-direction:column}
+.pair .tablewrap{margin:13px 0 12px}
+.pair h3,.article h3{margin-bottom:6px}
+.pair .memo{margin-top:auto}
+.pair .bodytext{margin-bottom:18px}
+.article{--fill:#08987e}
+.article .kgroup{grid-template-columns:repeat(5,1fr);margin:15px 0}
+.article .kgroup div{background:#eff9f7}
+.article .kgroup b{color:#066951}
+.article .twocol{gap:5%;margin-top:20px}
+.article .twocol>div:last-child{--fill:#4e71c5}
+.platform{--fill:#1376aa}
+.platformpath{display:grid;grid-template-columns:.93fr 1.2fr;gap:32px;align-items:center}
+.regs{display:flex;gap:10px;justify-content:space-between;margin:6px 0 8px}
+.daybar{flex:1;text-align:center;font-size:12px;line-height:1.5}
+.daybar>div{height:102px;display:flex;flex-direction:column;justify-content:end;align-items:center;border-bottom:1px solid #dce4ef;margin-bottom:6px}
+.daybar b{font:600 15px Arial;margin-bottom:6px}
+.daybar i{width:min(63%,34px);border-radius:5px 5px 0 0;background:#95bcd9}
+.daybar:nth-child(4) i{background:#2176ad}
+.daybar small{display:block;color:#65748c;font:11px/1.6 Arial}
+.platform .kgroup div{padding:13px;background:#f0f7fc}
+.platform .kgroup b{color:#0f5788;font-size:24px}
+.platform .kgroup em{display:block;font-size:12px;font-style:normal;color:#53677d;margin-top:2px}
+.story p{padding:12px 0;border-bottom:1px solid var(--edge);line-height:1.9}
+.story p:last-child{border:0;padding-bottom:0}
+.story p strong{display:block;font-size:15.5px;color:#243958}
+.workgrid{display:grid;gap:0;grid-template-columns:1fr 1fr;column-gap:34px}
+.workrow{display:grid;grid-template-columns:58px 1fr;gap:13px;border-bottom:1px solid var(--edge);padding:16px 0}
+.workrow:nth-last-child(-n+2){border-bottom:0}
+.workrow time{font-size:12px;display:block;line-height:1.5;text-align:center;padding:7px 2px;border-radius:9px;background:#f1f2ff;color:#4546a2;align-self:start}
+.workrow time b{display:block;font-size:14px}
+.workrow.plan time{background:#e8f6f5;color:#006f68}
+.workrow h3{font-size:15.5px}
+.workrow p{font-size:13.5px}
+.whead{background:var(--wash);padding:9px 13px;border-radius:9px;font-size:14px;font-weight:600;color:#394766}
+.whead span{margin-left:8px;color:#5a6981;font-weight:400;font-size:13px}
+.focus{margin-top:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:19px;padding:16px 18px;background:#f6f8fc;border-radius:11px}
+.focus p{font-size:13px}
+.focus strong{display:block;margin-bottom:3px}
+footer{margin:2px 5px 0;color:#69768d;font-size:12px}
+footer .between{margin-top:14px}
+.back{font-size:13px;font-weight:600;color:#4444a6}
+[hidden]{display:none!important}
+
+@media screen and (max-width:1060px){
+ .stats{grid-template-columns:repeat(3,1fr)}.marketline{gap:16px}.chartgrid{gap:20px}
+ .twocol.pair{grid-template-columns:1fr}.focus{grid-template-columns:1fr 1fr}.platformpath{gap:22px}
+ .jump{gap:16px}.marketline .label{font-size:13px}.col{gap:5px}
+}
+@media screen and (max-width:850px){
+ .chartgrid,.platformpath{grid-template-columns:1fr}.jump{display:none}.marketline{gap:13px;padding-inline:9px}
+ .hero{padding:25px}.hero h1{font-size:29px}.period b{font-size:23px}
+ .panel{padding:20px}.threecol{grid-template-columns:1fr;gap:13px}
+ .workgrid{grid-template-columns:1fr}.workgrid .plan{order:2}.workgrid .whead.plan{margin-top:12px}
+ .workrow:nth-last-child(3){border:0}.workrow:nth-last-child(2){border-bottom:1px solid var(--edge)}
+ .article .twocol{grid-template-columns:1fr;gap:18px}
+ .marketline .label{align-items:start;flex-direction:column;gap:5px}
+ .switch{margin-top:6px}
+}
+@media screen and (max-width:650px){
+ body{font-size:14px}main{width:calc(100% - 22px);gap:12px;padding:12px 0 25px}
+ .hero{padding:22px 18px;border-radius:16px}.hero svg{width:78%;opacity:.55}
+ .period{display:block}.period>div{text-align:left;font-size:12px}
+ .period b{font-size:15px;display:inline;margin-right:10px}.hero p{font-size:13px;margin-top:12px;line-height:1.7}
+ .hero h1{font-size:27px}.brand{font-size:10px;letter-spacing:.1em}.brand b{font-size:14px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kpi{padding:13px 12px}.kpi dd{font-size:25px}.kpi p{font-size:11.5px}
+ .kpi dt{font-size:12px}.panel{padding:17px 13px;border-radius:14px}
+ .heading{margin-bottom:12px;gap:4px}h2{font-size:18px}.heading h2{gap:8px}.heading h2:before{height:17px}
+ .hint,.note{font-size:12px}.marketline{grid-template-columns:repeat(3,1fr);gap:9px 13px;padding:11px 8px;text-align:left}
+ .marketline .label{grid-column:1/3;flex-direction:row;align-items:center;gap:6px;font-size:12px}
+ .marketline .total{grid-row:1;grid-column:3;text-align:right}
+ .marketline:first-child{display:none}.marketline:nth-child(2){padding-top:4px}
+ .col{display:grid;grid-template-columns:auto auto;align-items:center;gap:5px;justify-content:space-between}
+ .col:before{font-size:11px;color:#536179}.col.p0:before{content:"抖音"}.col.p1:before{content:"快手"}.col.p2:before{content:"小红书"}
+ .col .track{grid-column:1/-1;height:5px}.col b{font-size:12px;min-width:0}
+ .marketline.final>div:first-child{grid-column:1/3}.final>div:last-child{grid-column:3;grid-row:1;text-align:right}
+ .final>div{font-size:13px}.marketline.final>div:nth-child(n+2):nth-child(-n+4){text-align:right}
+ .marketline.final>div:nth-child(2):before{content:"抖音"}.marketline.final>div:nth-child(3):before{content:"快手"}.marketline.final>div:nth-child(4):before{content:"小红书"}
+ .marketline.final>div:before{float:left;font-size:11px;font-weight:400}
+ .insights{gap:12px}.insights>div{padding-inline:11px 4px}
+ .insights p,.memo,.story p,.workrow p{font-size:13px}.memo{padding:11px 13px}
+ .toolbar output{display:block;width:100%;font-size:12px}.toolbar select{font-size:12px}
+ .raw{border:0;overflow:visible}
+ #detail,#detail tbody{display:block;width:100%}
+ #detail thead{display:none}
+ #detail tr{display:grid;grid-template-columns:repeat(5,1fr);padding:10px 3px;border:1px solid var(--edge);border-radius:9px;margin:0 0 10px;background:#fbfcfe}
+ #detail td{display:block;text-align:center;padding:3px 1px;border:0;font-size:12px}
+ #detail td:first-child,#detail td:nth-child(2){grid-column:1/-1;max-width:none;width:auto;text-align:left;padding:2px 8px}
+ #detail td:nth-child(2){padding-bottom:7px;border-bottom:1px solid var(--edge);margin-bottom:6px;color:#45546c}
+ #detail td[data-h]:before{content:attr(data-h);display:block;font-size:10.5px;color:var(--light)}
+ .switch{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .switch button{padding:6px 4px}.kgroup{gap:6px}.kgroup div,.platform .kgroup div{padding:10px 8px}.kgroup b,.platform .kgroup b{font-size:18px}
+ .kgroup span,.platform .kgroup em{font-size:11.5px}.article .kgroup{grid-template-columns:repeat(3,1fr)}
+ #chartinfo{font-size:12px}th,td{padding:9px 8px;font-size:12px}
+ .xhs td,.xhs th{font-size:11px;padding:10px 3px}.xhs td:first-child,.xhs th:first-child{white-space:normal;width:23%}
+ .workrow{gap:10px;grid-template-columns:50px 1fr}.focus{grid-template-columns:1fr;gap:10px;padding:14px}
+ .workrow time{font-size:11px}.workrow h3{font-size:14.5px}.workrow time b{font-size:13px}
+ .between{flex-wrap:wrap}.key{gap:9px}.regs{gap:5px}.daybar small{font-size:10px}
+ summary .hint{display:none}nav .prev,nav button{font-size:12px}
+}
+@media screen and (max-width:375px){.marketline{gap:8px;padding-inline:4px}.col:before,.marketline.final>div:before{font-size:10px}.marketline .label{font-size:11.5px}.marketline.final>div{font-size:12px}.role{font-size:10.5px;padding:2px 5px}.kpi p{font-size:11px}}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ html{scroll-behavior:auto}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{width:100%;padding:0;gap:11px;display:block}nav,.back,.toolbar select,summary:before,.switch{display:none}
+ .hero{padding:20px 25px}.panel,.stats{margin-top:13px}.panel{padding:15px 20px;break-inside:avoid}
+ .stats{grid-template-columns:repeat(6,1fr)}.kpi{padding:10px}.kpi p{font-size:11px}
+ .tablewrap{overflow:visible}#detail td,#detail th{padding:6px 5px;font-size:11px}
+ .chartgrid{grid-template-columns:1.2fr 1fr}.twocol.pair{grid-template-columns:1fr 1fr}.threecol{grid-template-columns:repeat(3,1fr)}
+ .workgrid{grid-template-columns:1fr 1fr}.workrow{padding:10px 0}.focus{grid-template-columns:repeat(4,1fr)}
+ .workrow p,.focus p,.pair p{font-size:12px}.xhs td,.xhs th{font-size:11px;padding:6px}
+ #matrix{break-inside:auto}details,.story,.workgrid,.pair,.kpi{break-inside:avoid}#rawdata{break-before:page}
+ .heading{margin-bottom:11px}.article .twocol{grid-template-columns:1fr 1fr}
+ .pair .panel{padding:15px}.pair .memo{font-size:12px}
+ body{zoom:.82}
+ #douyin,.pair,#users,#review{break-before:page}
+ #matrix .marketline{padding-block:9px}
+ #matrix .marketline .label{flex-direction:row;align-items:center}
+ #matrix .insights{margin-top:12px}
+ #matrix .insights p{font-size:13px}
+ .article .kgroup{margin:8px 0}.article .twocol{margin-top:10px}
+ .article .barrow{margin:6px 0}.article .memo{margin-top:10px}
+ .article p{font-size:13px}
+ .pair .bodytext{margin-bottom:10px}
+ .pair .tablewrap{margin:6px 0 9px}
+ .sources td,.sources th{padding:7px 12px}
+ .panel#wechat{padding-block:12px}
+ .pair .heading{margin-bottom:5px}
+ #douyin .chartgrid{grid-template-columns:1.05fr 1fr}
+ #rawdata summary .hint{display:none}
+ .pair .tablewrap{margin:3px 0 6px}
+ .pair .bodytext,.pair .memo{font-size:12px;line-height:1.55}
+ .pair .memo,.article .memo{padding:8px 12px}
+ .article .twocol{margin-top:8px;gap:3%}
+ .article .kgroup div{padding:6px 10px}
+ .article .barrow{margin:5px 0}
+ .article .rule{margin:10px 0}
+ .article .heading,.pair .heading{margin-bottom:4px}
+ .article h3{font-size:14px}
+ .article .note{margin-top:5px}
+ .platformpath{grid-template-columns:1fr 1.3fr}
+ .story p{font-size:14px;padding-block:10px}
+ .workgrid .plan{order:0}
+ .workgrid .whead.plan{margin-top:0}
+ #detail td,#detail th{padding:10px 8px;font-size:12px}
+ .focus{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body id="top">
+<main>
+<nav aria-label="周报导航">
+<a class="prev" href="https://lianwan03-droid.github.io/zb/20261211.html">← 上一周 · 12.11</a>
+<div class="jump"><a href="#matrix">短视频</a><a href="#douyin">观看留存</a><a href="#wechat">公众号</a><a href="#users">注册与转化</a><a href="#review">工作与计划</a></div>
+<button id="print" type="button">打印 / 保存 PDF</button>
+</nav>
+<header class="hero">
+<svg viewBox="0 0 525 205" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="lines" x2="1" y2="0"><stop stop-color="#a8b2ff" stop-opacity="0"/><stop offset="1" stop-color="#a8b2ff" stop-opacity=".35"/></linearGradient><path id="wave" d="M-20 194 C123 201 193 22 347 43 S501 166 588 96" fill="none" stroke="url(#lines)" stroke-width="1"/></defs>
+<use href="#wave" transform="translate(0 -60) rotate(-5 320 90)"/><use href="#wave" transform="translate(0 -53) rotate(-3.9 320 90)"/><use href="#wave" transform="translate(0 -46) rotate(-2.8 320 90)"/><use href="#wave" transform="translate(0 -39) rotate(-1.6999999999999997 320 90)"/><use href="#wave" transform="translate(0 -32) rotate(-0.5999999999999996 320 90)"/><use href="#wave" transform="translate(0 -25) rotate(0.5 320 90)"/><use href="#wave" transform="translate(0 -18) rotate(1.6000000000000005 320 90)"/><use href="#wave" transform="translate(0 -11) rotate(2.700000000000001 320 90)"/><use href="#wave" transform="translate(0 -4) rotate(3.8000000000000007 320 90)"/><use href="#wave" transform="translate(0 3) rotate(4.9 320 90)"/><use href="#wave" transform="translate(0 10) rotate(6 320 90)"/><use href="#wave" transform="translate(0 17) rotate(7.100000000000001 320 90)"/><use href="#wave" transform="translate(0 24) rotate(8.200000000000001 320 90)"/><use href="#wave" transform="translate(0 31) rotate(9.3 320 90)"/><use href="#wave" transform="translate(0 38) rotate(10.400000000000002 320 90)"/><use href="#wave" transform="translate(0 45) rotate(11.5 320 90)"/><use href="#wave" transform="translate(0 52) rotate(12.600000000000001 320 90)"/><use href="#wave" transform="translate(0 59) rotate(13.700000000000003 320 90)"/><use href="#wave" transform="translate(0 66) rotate(14.8 320 90)"/><use href="#wave" transform="translate(0 73) rotate(15.900000000000002 320 90)"/>
+</svg>
+<div class="brand"><b>WOOWU</b><i></i> WEEKLY REPORT &nbsp; 2026 W51</div>
+<div class="period"><h1>内容运营周报</h1><div><b>12.12 — 12.18</b>2026 年 · 周六至周五</div></div>
+<p>官号 3 条、小号 1 条视频同步发布至抖音、快手和小红书。快手贡献了 97.0% 的播放量，白底图上新教程在抖音和小红书的观看量均居首。</p>
+</header>
+<div class="stats" aria-label="本周关键数据">
+<dl class="kpi"><dt>完成内容</dt><dd>11<small>篇 / 条</small></dd><p>图文 7 篇 · 视频 4 条</p></dl>
+<dl class="kpi" style="--fill:#2888ba"><dt>视频分发</dt><dd>12<small>次</small></dd><p>官号 9 次 · 小号 3 次</p></dl>
+<dl class="kpi" style="--fill:#0b9b83"><dt>视频播放 / 观看</dt><dd>12,752<small>次</small></dd><p>官号 9,683 · 小号 3,069</p></dl>
+<dl class="kpi" style="--fill:#ef8931"><dt>视频互动</dt><dd>89<small>次</small></dd><p>58 赞 · 6 评 · 25 藏</p></dl>
+<dl class="kpi" style="--fill:#099d6b"><dt>公众号阅读</dt><dd>34<small>人</small></dd><p>送达 85 人 · 分享 7 人</p></dl>
+<dl class="kpi" style="--fill:#7c5adb"><dt>挖物新注册</dt><dd>13<small>人</small></dd><p>首次生成 4 人 · 付费 2 人</p></dl>
+</div>
+<section class="panel" id="matrix">
+<div class="heading"><h2>四条视频在各平台的表现</h2><span class="hint">按各平台最高播放量分别绘制条形 · 数值单位为次</span></div>
+<div class="market">
+<div class="marketline"><span>视频主题</span><span><span class="net p0">抖音</span></span><span><span class="net p1">快手</span></span><span><span class="net p2">小红书</span></span><span>三平台合计</span></div>
+<div class="marketline"><div class="label"><span class="role">官号</span><span>白底图做整套上新图</span></div><div class="col p0"><b>80</b><span class="track"><i style="width:100.00%"></i></span></div><div class="col p1"><b>3,053</b><span class="track"><i style="width:94.78%"></i></span></div><div class="col p2"><b>124</b><span class="track"><i style="width:100.00%"></i></span></div><div class="total">3,257</div></div><div class="marketline"><div class="label"><span class="role">官号</span><span>一款香水，四个拍摄场景</span></div><div class="col p0"><b>32</b><span class="track"><i style="width:40.00%"></i></span></div><div class="col p1"><b>3,221</b><span class="track"><i style="width:100.00%"></i></span></div><div class="col p2"><b>58</b><span class="track"><i style="width:46.77%"></i></span></div><div class="total">3,311</div></div><div class="marketline"><div class="label"><span class="role">官号</span><span>上新活动的临时需求</span></div><div class="col p0"><b>39</b><span class="track"><i style="width:48.75%"></i></span></div><div class="col p1"><b>3,068</b><span class="track"><i style="width:95.25%"></i></span></div><div class="col p2"><b>8</b><span class="track"><i style="width:6.45%"></i></span></div><div class="total">3,115</div></div><div class="marketline"><div class="label"><span class="role alt">小号</span><span>下班前，老板说「可以啊」</span></div><div class="col p0"><b>22</b><span class="track"><i style="width:27.50%"></i></span></div><div class="col p1"><b>3,033</b><span class="track"><i style="width:94.16%"></i></span></div><div class="col p2"><b>14</b><span class="track"><i style="width:11.29%"></i></span></div><div class="total">3,069</div></div><div class="marketline final"><div>播放合计</div><div>173</div><div>12,375</div><div>204</div><div>12,752</div></div>
+</div>
+<div class="threecol insights">
+<div><strong>播放最多的是香水场景图</strong><p>合计 3,311 次。快手贡献 3,221 次，作品获得平台助推。比较选题时需要考虑这部分额外曝光。</p></div>
+<div><strong>收藏集中在抖音和小红书</strong><p>两平台合计 377 次观看，带来 22 次收藏，占全部视频收藏的 88%。白底图教程一条就有 8 次收藏。</p></div>
+<div><strong>小号在快手拿到更多互动</strong><p>《下班前》获得 12 赞、2 评、1 藏，共 15 次互动，在快手本周 4 条视频中最高。</p></div>
+</div>
+<details id="rawdata" open>
+<summary>逐条发布明细 <span class="hint">按平台和账号筛选，查看对应合计</span></summary>
+<div class="toolbar">
+<select aria-label="选择平台" id="net"><option value="">全部平台</option><option value="0">抖音</option><option value="1">快手</option><option value="2">小红书</option></select>
+<select aria-label="选择账号" id="owner"><option value="">全部账号</option><option value="0">官号</option><option value="1">小号</option></select>
+<output id="filtered" aria-live="polite">12 条发布 · 12,752 次播放 · 89 次互动</output>
+</div>
+<div class="tablewrap raw">
+<table id="detail" aria-label="12 条短视频平台明细"><thead><tr><th>平台与账号</th><th>发布日期与标题</th><th>播放</th><th>赞</th><th>评</th><th>藏</th><th>分享</th><th>涨粉</th><th>平均时长</th><th>完播率</th><th>2秒跳出</th><th>5秒完播</th></tr></thead><tbody><tr data-owner="0" data-source="0"><td><span class="net p0">抖音</span><span class="role">官号</span></td><td class="titlecell"><small>12.16</small>一张白底图，能做出整套上新图吗？</td><td data-h="播放">80</td><td data-h="赞">6</td><td data-h="评">0</td><td data-h="藏">5</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">7秒</td><td data-h="完播率">9.47%</td><td data-h="2秒跳出">54.7%</td><td data-h="5秒完播">23.93%</td></tr>
+<tr data-owner="0" data-source="1"><td><span class="net p1">快手</span><span class="role">官号</span></td><td class="titlecell"><small>12.16</small>一张白底图，能做出整套上新图吗？</td><td data-h="播放">3,053</td><td data-h="赞">6</td><td data-h="评">1</td><td data-h="藏">0</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">—</td><td data-h="完播率">1.83%<sup>*</sup></td><td data-h="2秒跳出">59.63%<sup>*</sup></td><td data-h="5秒完播">8.26%<sup>*</sup></td></tr>
+<tr data-owner="0" data-source="2"><td><span class="net p2">小红书</span><span class="role">官号</span></td><td class="titlecell"><small>12.16</small>一张白底图，能做出整套上新图吗？</td><td data-h="播放">124</td><td data-h="赞">2</td><td data-h="评">0</td><td data-h="藏">3</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">8.5秒</td><td data-h="完播率">7.5%</td><td data-h="2秒跳出">45%</td><td data-h="5秒完播">—</td></tr>
+<tr data-owner="0" data-source="0"><td><span class="net p0">抖音</span><span class="role">官号</span></td><td class="titlecell"><small>12.16</small>原来AI生成一张商品图，背后发生了这么多事……</td><td data-h="播放">32</td><td data-h="赞">5</td><td data-h="评">0</td><td data-h="藏">4</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">8秒</td><td data-h="完播率">2.22%</td><td data-h="2秒跳出">60%</td><td data-h="5秒完播">14%</td></tr>
+<tr data-owner="0" data-source="1"><td><span class="net p1">快手</span><span class="role">官号</span></td><td class="titlecell"><small>12.16</small>原来AI生成一张商品图，背后发生了这么多事……</td><td data-h="播放">3,221</td><td data-h="赞">8</td><td data-h="评">0</td><td data-h="藏">1</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">—</td><td data-h="完播率">0.46%<sup>*</sup></td><td data-h="2秒跳出">25.11%<sup>*</sup></td><td data-h="5秒完播">34.25%<sup>*</sup></td></tr>
+<tr data-owner="0" data-source="2"><td><span class="net p2">小红书</span><span class="role">官号</span></td><td class="titlecell"><small>12.16</small>原来AI生成一张图，背后发生了这么多事……</td><td data-h="播放">58</td><td data-h="赞">3</td><td data-h="评">0</td><td data-h="藏">2</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">5.3秒</td><td data-h="完播率">3.2%</td><td data-h="2秒跳出">32.8%</td><td data-h="5秒完播">—</td></tr>
+<tr data-owner="0" data-source="0"><td><span class="net p0">抖音</span><span class="role">官号</span></td><td class="titlecell"><small>12.15</small>今晚8点上新，主图刚定，广告呢？</td><td data-h="播放">39</td><td data-h="赞">4</td><td data-h="评">1</td><td data-h="藏">4</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">6秒</td><td data-h="完播率">1.96%</td><td data-h="2秒跳出">57.89%</td><td data-h="5秒完播">19.3%</td></tr>
+<tr data-owner="0" data-source="1"><td><span class="net p1">快手</span><span class="role">官号</span></td><td class="titlecell"><small>12.15</small>活动图咋做，顾客一看就懂？</td><td data-h="播放">3,068</td><td data-h="赞">8</td><td data-h="评">2</td><td data-h="藏">1</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">—</td><td data-h="完播率">0%<sup>*</sup></td><td data-h="2秒跳出">37.72%<sup>*</sup></td><td data-h="5秒完播">14.04%<sup>*</sup></td></tr>
+<tr data-owner="0" data-source="2"><td><span class="net p2">小红书</span><span class="role">官号</span></td><td class="titlecell"><small>12.15</small>主图刚定，群里又来了3个「顺便」😭</td><td data-h="播放">8</td><td data-h="赞">2</td><td data-h="评">0</td><td data-h="藏">2</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">20.6秒</td><td data-h="完播率">14.3%</td><td data-h="2秒跳出">50%</td><td data-h="5秒完播">—</td></tr>
+<tr data-owner="1" data-source="0"><td><span class="net p0">抖音</span><span class="role alt">小号</span></td><td class="titlecell"><small>12.16</small>下班前，最怕老板回一句「可以啊」</td><td data-h="播放">22</td><td data-h="赞">2</td><td data-h="评">0</td><td data-h="藏">2</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">5秒</td><td data-h="完播率">3.45%</td><td data-h="2秒跳出">67.74%</td><td data-h="5秒完播">16.13%</td></tr>
+<tr data-owner="1" data-source="1"><td><span class="net p1">快手</span><span class="role alt">小号</span></td><td class="titlecell"><small>12.16</small>下班前，最怕老板回一句「可以啊」</td><td data-h="播放">3,033</td><td data-h="赞">12</td><td data-h="评">2</td><td data-h="藏">1</td><td data-h="分享">0</td><td data-h="涨粉">0</td><td data-h="均时">—</td><td data-h="完播率">4.72%<sup>*</sup></td><td data-h="2秒跳出">55.66%<sup>*</sup></td><td data-h="5秒完播">29.25%<sup>*</sup></td></tr>
+<tr data-owner="1" data-source="2"><td><span class="net p2">小红书</span><span class="role alt">小号</span></td><td class="titlecell"><small>12.16</small>下班前，最怕老板回一句「可以啊」</td><td data-h="播放">14</td><td data-h="赞">0</td><td data-h="评">0</td><td data-h="藏">0</td><td data-h="分享">0</td><td data-h="涨粉">—</td><td data-h="均时">—</td><td data-h="完播率">—</td><td data-h="2秒跳出">—</td><td data-h="5秒完播">—</td></tr>
+</tbody></table>
+</div>
+<p class="note"><strong>* 快手</strong> 播放及互动按日相加至 12 月 17 日，带星号的比率取发布首日。时长列的单位无法确认，未参与比较。<strong>抖音</strong> 取 12 月 18 日导出的作品总览。<strong>小红书</strong> 取笔记总览，互动由后台与运营记录补充，2 秒指标为退出率。小号按运营记录计 14 次观看、0 赞、0 藏。</p>
+<p class="note">互动为点赞、评论、收藏和分享之和。涨粉为单条作品带来的新增关注，可查的 11 条均为 0。「—」表示缺少可核实的数值。不同平台的播放与观看相加，未跨平台去重。</p>
+</details>
+</section>
+
+<section class="panel" id="douyin">
+<div class="heading"><h2>抖音观众在哪里离开</h2><div class="switch" aria-label="切换分析作品"><button data-id="0" aria-pressed="true">白底图上新</button><button data-id="1" aria-pressed="false">香水场景图</button><button data-id="2" aria-pressed="false">上新活动</button><button data-id="3" aria-pressed="false">小号 · 下班前</button></div></div>
+<div class="chartgrid">
+<div>
+<div class="between"><h3 id="curvetitle">逐秒留存</h3><div class="key"><span>本条视频</span><span style="--fill:#99aac3">平台同类作品</span></div></div>
+<svg id="curve" viewBox="0 0 560 210" role="img" aria-label="抖音逐秒留存率曲线"></svg>
+<output id="chartinfo"></output>
+</div>
+<div><h3>观看质量与流量来源</h3>
+<div class="kgroup" id="quality"></div>
+<div id="traffic"></div>
+</div>
+</div>
+<p class="memo"><strong>下一条先给观众看成品。</strong> 四条抖音视频的 2 秒跳出率在 54.70% 至 67.74% 之间。白底图教程的 5 秒完播率最高，为 23.93%。下次把原图和整套上新图放进同一个开场，再演示怎样用挖物做出这些素材。</p>
+<details><summary>四条视频的流量来源 <span class="hint">查看推荐、搜索和粉丝播放占比</span></summary>
+<div class="tablewrap sources"><table aria-label="抖音流量来源"><thead><tr><th>作品</th><th>粉丝播放占比</th><th>推荐页</th><th>个人主页</th><th>消息页</th><th>搜索</th><th>朋友页</th></tr></thead><tbody><tr><td>白底图上新</td><td>25%</td><td>72.6%</td><td>14.7%</td><td>8.4%</td><td>3.2%</td><td>1.1%</td></tr><tr><td>香水场景图</td><td>75%</td><td>42.2%</td><td>28.9%</td><td>13.3%</td><td>6.7%</td><td>8.9%</td></tr><tr><td>上新活动</td><td>51.28%</td><td>31.3%</td><td>31.3%</td><td>25%</td><td>6.3%</td><td>6.3%</td></tr><tr><td>下班前</td><td>22.73%</td><td>65.5%</td><td>13.8%</td><td>—</td><td>10.3%</td><td>10.3%</td></tr></tbody></table></div>
+<p class="note">粉丝播放占比与流量来源是两个独立维度。来源占比按平台原值展示，四舍五入后合计可能略偏离 100%。曲线来自「留存分析」，5 秒完播率取自「指标数据」。</p></details>
+</section>
+<div class="twocol pair">
+<section class="panel xhs" style="--fill:#e95170">
+<div class="heading"><h2>小红书 · 官号笔记</h2><span class="hint">615 次曝光 · 190 次观看</span></div>
+<div class="tablewrap"><table aria-label="小红书官号数据"><thead><tr><th>主题</th><th>曝光</th><th>观看</th><th>封面点击率</th><th>均时</th><th>完播率</th></tr></thead><tbody><tr><td>白底图上新</td><td>373</td><td>124</td><td>7.4%</td><td>8.5秒</td><td>7.5%</td></tr><tr><td>香水场景图</td><td>207</td><td>58</td><td>4.5%</td><td>5.3秒</td><td>3.2%</td></tr><tr><td>上新活动</td><td>35</td><td>8</td><td>22.9%</td><td>20.6秒</td><td>14.3%</td></tr></tbody></table></div>
+<p class="bodytext">白底图教程贡献了官号 65.3% 的观看，非粉丝观看占这篇笔记的 93.4%。《上新活动》的封面点击率为 22.9%，但只有 35 次曝光，暂时不据此判断封面效果。</p>
+<p class="memo"><strong>下次封面测试</strong>　保留「一张白底图」这个明确起点，分别用模特上身图和整套详情页做封面，记录点击率与收藏量。</p>
+</section>
+<section class="panel" style="--fill:#f47b39">
+<div class="heading"><h2>快手 · 四条视频</h2><span class="hint">12,375 次播放 · 42 次互动</span></div>
+<div class="tablewrap"><table aria-label="快手四条视频首日留存"><thead><tr><th>作品</th><th>首日播放</th><th>2秒跳出</th><th>5秒完播</th><th>首日完播</th></tr></thead><tbody>
+<tr><td>白底图上新</td><td>3,051</td><td>59.63%</td><td>8.26%</td><td>1.83%</td></tr>
+<tr><td>香水场景图</td><td>3,215</td><td>25.11%</td><td>34.25%</td><td>0.46%</td></tr>
+<tr><td>上新活动</td><td>3,062</td><td>37.72%</td><td>14.04%</td><td>0%</td></tr>
+<tr><td>下班前</td><td>3,023</td><td>55.66%</td><td>29.25%</td><td>4.72%</td></tr>
+</tbody></table></div>
+<p class="bodytext">香水视频的前 5 秒留人效果最好，首日完播率却只有 0.46%。小号《下班前》首日完播率最高，达到 4.72%。两条视频时长不同，后续用相近时长再比较。</p>
+<p class="memo"><strong>下次剪辑测试</strong>　把四个场景的切换提前，压缩过程说明，保留原图与成品对比。观察 5 秒后还能留下多少观众。</p>
+</section>
+</div>
+<section class="panel article" id="wechat">
+<div class="heading"><h2>公众号 · 文章传播</h2><span class="hint">12 月 15 日发布 · 数据更新至 12 月 17 日</span></div>
+<h3>《TikTok Shop黑五增长超60%，跨境商家下一波生意应该怎么接？》</h3>
+<div class="kgroup">
+<div><span>送达人数</span><b>85</b></div><div><span>阅读人数</span><b>34</b></div><div><span>平均停留</span><b>54 秒</b></div><div><span>完读率</span><b>35.29%</b></div><div><span>分享带来的阅读</span><b>27 人</b></div>
+</div>
+<p>首日 32 人阅读，随后两天各 1 人。7 人分享、5 人点赞、5 人在看，留言、收藏及新增关注均为 0。85 名送达用户中，4 人从公众号消息打开，打开率为 4.71%。</p>
+<div class="twocol">
+<div><h3>读者从哪里来</h3><div class="barrow"><span>朋友圈</span><span class="track"><i style="width:55.88235294117647%"></i></span><b>19 人</b></div><div class="barrow"><span>聊天会话</span><span class="track"><i style="width:23.52941176470588%"></i></span><b>8 人</b></div><div class="barrow"><span>推荐</span><span class="track"><i style="width:14.705882352941178%"></i></span><b>5 人</b></div><div class="barrow"><span>公众号消息</span><span class="track"><i style="width:11.76470588235294%"></i></span><b>4 人</b></div><div class="barrow"><span>搜一搜</span><span class="track"><i style="width:2.941176470588235%"></i></span><b>1 人</b></div><p class="note">同一读者可来自多个渠道，渠道人数存在重叠。</p></div>
+<div><h3>读者年龄分布</h3><div class="barrow"><span>18-25岁</span><span class="track"><i style="width:20.59%"></i></span><b>20.59%</b></div><div class="barrow"><span>26-35岁</span><span class="track"><i style="width:50.0%"></i></span><b>50.00%</b></div><div class="barrow"><span>36-45岁</span><span class="track"><i style="width:29.41%"></i></span><b>29.41%</b></div><div class="rule"></div>
+<p>男性 52.94%，女性 47.06%。福建读者占 82.35%，广东占 8.82%，其余为北京、浙江及未知地区。</p></div>
+</div>
+<p class="memo"><strong>下期可以直接回答商家的操作问题。</strong> 本篇 34 名读者中有 27 人通过分享阅读。下篇可增加一份能转给同事的「跨境上新素材清单」，同时跟踪消息打开率和分享带来的阅读人数。</p>
+</section>
+<section class="panel platform" id="users">
+<div class="heading"><h2>挖物平台 · 注册与转化</h2><span class="hint">北京时间 12 月 12 日 00:00 至 12 月 18 日 13:59</span></div>
+<div class="platformpath">
+<div><h3>每天新注册的人数</h3><div class="regs"><div class="daybar"><div><b>0</b><i style="height:2px"></i></div><span>周六</span><small>12.12</small></div><div class="daybar"><div><b>1</b><i style="height:9px"></i></div><span>周日</span><small>12.13</small></div><div class="daybar"><div><b>3</b><i style="height:27px"></i></div><span>周一</span><small>12.14</small></div><div class="daybar"><div><b>8</b><i style="height:72px"></i></div><span>周二</span><small>12.15</small></div><div class="daybar"><div><b>0</b><i style="height:2px"></i></div><span>周三</span><small>12.16</small></div><div class="daybar"><div><b>0</b><i style="height:2px"></i></div><span>周四</span><small>12.17</small></div><div class="daybar"><div><b>1</b><i style="height:9px"></i></div><span>周五</span><small>12.18</small></div></div></div>
+<div><h3>本周注册用户的后续行为</h3>
+<div class="kgroup"><div><span>新增注册</span><b>13 人</b><em>本周注册用户</em></div><div><span>首次成功生成</span><b>4 人</b><em>占新用户 30.8%</em></div><div><span>已付费</span><b>2 人</b><em>占新用户 15.4%</em></div></div>
+<p>13 名新用户中，4 人成功生成了图片或视频，2 人有实付记录，其中 1 人同时完成两项。两项比例都以 13 人为分母。</p></div>
+</div>
+<p class="memo"><strong>优先跟进首次使用。</strong> 截至统计时，仍有 9 名新用户未成功生成内容。可用白底图教程设计一条首次使用引导，带用户上传一张商品图，完成第一张商品主图。</p>
+<p class="note">全站同期成功使用 56 人，首次成功生成 19 人，付费 7 人，均包含存量用户。上方新用户数据按后台用户编号交叉核对。周二新增 8 人，缺少来源归因数据，无法判断具体由哪篇文章或视频带来。</p>
+</section>
+<section class="panel">
+<div class="heading"><h2>本周总结</h2></div>
+<div class="story">
+<p><strong>一张图能交付什么，值得继续拍。</strong>白底图教程在抖音和小红书分别获得 80 次、124 次观看，在这两个平台都排第一。下一条可以只选一件商品，开头同时展示原图、模特上身图和详情页，再讲清商家需要提供什么、最后能拿到什么。</p>
+<p><strong>快手带来了播放，关注还没有跟上。</strong>四条视频共获得 12,375 次快手播放，作品涨粉均为 0。下周给结尾一个具体的追更理由，例如这次做商品主图，下次用同一件商品做英文投放海报。复盘时看新增关注和收藏。</p>
+<p><strong>下周一，试着让挖物 Dog 成为故事主角。</strong>从「天狗食日」的神话找灵感，试写《太阳被吃掉后，今晚还怎么上新？》。天色突然暗下来，商家的外景拍摄被迫中断，手里只剩一张白底图。挖物 Dog 帮他把商品放进晨光、午后和黄昏三个场景。第一版先试做日光消失和成片出现这两个镜头，看看观众能否一眼看懂 Dog 替商家解决了什么问题。</p>
+</div>
+</section>
+<section class="panel" id="review">
+<div class="heading"><h2>本周工作与下周计划</h2><span class="hint">本周完成 2 篇公众号内容、4 条视频、5 篇资讯内容</span></div>
+<div class="workgrid">
+<div class="whead">本周完成<span>12.14 — 12.18</span></div><div class="whead plan">下周安排<span>12.21 — 12.25</span></div>
+<div class="workrow"><time datetime="2026-12-14"><b>周一</b>12.14</time><div><h3>制作公众号主文</h3><p>围绕 TikTok Shop 黑五增长，梳理跨境商家下一阶段的上新需求，完成文章撰写与排版。</p></div></div>
+<div class="workrow plan"><time datetime="2026-12-21"><b>周一</b>12.21</time><div><h3>公众号制作与挖物 Dog 神话故事试作</h3><p>完成主文选题、撰写与排版，复核校企合作附文。同时构思挖物 Dog 的神话故事，写出首版脚本，试做开场分镜。</p></div></div>
+<div class="workrow"><time datetime="2026-12-15"><b>周二</b>12.15</time><div><h3>发布公众号，完成附文与官号视频</h3><p>发布黑五主题文章，备好下周校企合作附文《挖物AI赋能电商实战，产教融合共育新商》。完成上新活动视频，官号同步发布至三个平台。</p></div></div>
+<div class="workrow plan"><time datetime="2026-12-22"><b>周二</b>12.22</time><div><h3>官号视频</h3><p>制作并发布抖音、快手、小红书官号视频。优先展示商品原图与成套素材，讲清挖物能帮商家完成哪些上新工作。</p></div></div>
+<div class="workrow"><time datetime="2026-12-16"><b>周三</b>12.16</time><div><h3>官号两条、小号一条，共发布 9 次</h3><p>官号制作香水场景图、白底图上新两条演示，小号制作《下班前》剧情短片。三条视频均同步至抖音、快手和小红书。</p></div></div>
+<div class="workrow plan"><time datetime="2026-12-23"><b>周三</b>12.23</time><div><h3>小号视频</h3><p>延续职场剧情方向，从临下班接到改稿需求切入，把商品图制作过程放进故事，完成三平台发布。</p></div></div>
+<div class="workrow"><time datetime="2026-12-17"><b>周四</b>12.17</time><div><h3>制作 5 篇资讯平台内容</h3><p>为搜狐号、百家号和头条号共制作 5 篇内容，作为三个资讯渠道的内容储备。</p></div></div>
+<div class="workrow plan"><time datetime="2026-12-24"><b>周四</b>12.24</time><div><h3>GEO 文章</h3><p>围绕「AI 电商工具」「AI 商品创作」「AI 营销」等关键词制作文章，同步发布至搜狐号、百家号和头条号。</p></div></div>
+<div class="workrow"><time datetime="2026-12-18"><b>周五</b>12.18</time><div><h3>竞品分析、数据复盘与内容规划</h3><p>分析竞品内容，汇总双账号视频、公众号及平台注册数据，整理下周选题、发布安排与素材需求。</p></div></div>
+<div class="workrow plan"><time datetime="2026-12-25"><b>周五</b>12.25</time><div><h3>数据分析</h3><p>统计各平台数据，复盘同行选题、封面和开头表现，结合播放、收藏、完播与新用户首次生成情况安排后续内容。</p></div></div>
+</div>
+<div class="focus"><p><strong>稳定更新</strong>保持五天的制作与发布节奏。</p><p><strong>强化品牌认知</strong>用具体商品展示挖物的用途。</p><p><strong>区分账号定位</strong>官号讲操作，小号用剧情讲需求。</p><p><strong>持续复盘</strong>跟踪观看、互动与注册后的使用。</p></div>
+</section>
+<footer>
+<p class="hint">数据来自 32 份导出表（抖音 24 份、快手 4 份、小红书 3 份、公众号 1 份），并结合创作者后台、挖物平台汇总与运营记录。统计本期新发布的 4 条视频与 1 篇公众号文章，校企合作附文及 5 篇资讯内容只计制作量。公众号阅读按人数单列。</p>
+<div class="between"><span>WOOWU · 内容运营周报　2026.12.12 — 12.18</span><a href="#top" class="back">回到顶部 ↑</a></div>
+</footer>
+</main>
+
+<script>
+const curves=[{"name":"白底图上新","own":[100.0,71.74,45.65,36.96,28.7,24.35,22.61,20.0,15.65,15.65,13.91,13.04,13.04,13.04,12.17,12.17,12.17,11.3,11.3,10.43,10.43,10.43,10.43,9.57,9.57,9.57,9.57,8.7,8.7,8.7,7.83,7.83,7.83,6.96,6.96,6.96,6.96,6.96,6.09,6.09,5.22],"peer":[100.0,81.57,54.26,44.21,37.26,32.05,28.59,25.91,23.36,21.22,19.37,17.05,14.77,13.49,12.5,11.64,10.79,10.01,9.41,8.9,8.43,8.02,7.64,7.28,6.96,6.66,6.37,6.1,5.85,5.62,5.4,5.19,4.99,4.81,4.63,4.46,4.3,4.14,3.95,3.79,3.61],"sources":{"推荐页":72.6,"个人主页":14.7,"消息页":8.4,"搜索":3.2,"朋友页":1.1},"fan":"25%","mean":"7秒","full":"9.47%","five":"23.93%","exit":"54.7%","part":"16.35%"},{"name":"香水场景图","own":[100.0,63.44,41.94,29.03,20.43,13.98,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,9.68,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,6.45,4.3,4.3,2.15],"peer":[100.0,82.87,60.53,50.31,43.51,38.58,35.19,32.55,30.12,28.06,26.38,24.73,23.13,21.96,20.97,20.11,19.3,18.51,17.83,17.2,16.6,16.03,15.54,15.07,14.58,14.12,13.69,13.29,12.91,12.57,12.25,11.93,11.63,11.32,11.01,10.74,10.47,10.19,9.94,9.7,9.47,9.24,9.01,8.78,8.57,8.36,8.15,7.94,7.73,7.5,7.26,7.05,6.83,6.62,6.43,6.25,6.08,5.91,5.76,5.61,5.46,5.32,5.19,5.07,4.95,4.84,4.72,4.6,4.49,4.37,4.27,4.16,4.06,3.95,3.84,3.73,3.61,3.49,3.35,3.21,3.04],"sources":{"推荐页":42.2,"个人主页":28.9,"消息页":13.3,"朋友页":8.9,"搜索":6.7},"fan":"75%","mean":"8秒","full":"2.22%","five":"14%","exit":"60%","part":"9.42%"},{"name":"上新活动","own":[100.0,66.67,44.44,35.19,24.07,20.37,18.52,16.67,14.81,12.96,9.26,9.26,7.41,7.41,7.41,7.41,7.41,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,5.56,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85],"peer":[100.0,85.82,64.54,53.54,46.59,41.74,38.22,35.48,33.08,30.98,29.34,27.79,26.41,25.27,24.26,23.36,22.54,21.78,21.1,20.48,19.91,19.33,18.76,18.26,17.76,17.26,16.81,16.41,16.05,15.7,15.34,14.94,14.29,13.88,13.53,13.21,12.89,12.6,12.33,12.07,11.83,11.58,11.35,11.12,10.9,10.69,10.48,10.28,10.08,9.88,9.69,9.51,9.32,9.13,8.94,8.75,8.56,8.38,8.21,8.05,7.87,7.69,7.52,7.37,7.23,7.09,6.96,6.83,6.71,6.59,6.47,6.36,6.24,6.13,6.02,5.91,5.81,5.69,5.59,5.49,5.39,5.29,5.19,5.08,4.97,4.86,4.73,4.59,4.38,4.04,3.8],"sources":{"个人主页":31.3,"推荐页":31.3,"消息页":25.0,"朋友页":6.3,"搜索":6.3},"fan":"51.28%","mean":"6秒","full":"1.96%","five":"19.3%","exit":"57.89%","part":"6.74%"},{"name":"下班前","own":[100.0,66.67,33.33,26.67,16.67,16.67,16.67,16.67,13.33,13.33,13.33,13.33,13.33,13.33,13.33,13.33,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,6.67,3.33,3.33,0.0,0.0],"peer":[100.0,83.27,59.72,48.46,41.15,35.97,32.28,29.52,27.21,25.3,23.66,22.06,20.63,19.51,18.56,17.7,16.88,16.1,15.39,14.69,13.96,13.29,12.67,12.09,11.54,11.02,10.51,10.02,9.52,8.99,8.35],"sources":{"推荐页":65.5,"个人主页":13.8,"搜索":10.3,"朋友页":10.3},"fan":"22.73%","mean":"5秒","full":"3.45%","five":"16.13%","exit":"67.74%","part":"15.14%"}];
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+function filter(){
+ const source=$('#net').value,owner=$('#owner').value;
+ let count=0,views=0,eng=0;
+ all('#detail tbody tr').forEach(r=>{
+   r.hidden=!!((source&&r.dataset.source!==source)||(owner&&r.dataset.owner!==owner));
+   if(r.hidden)return;
+   count++;
+   const value=i=>Number(r.cells[i].textContent.replace(/,/g,''));
+   views+=value(2);eng+=value(3)+value(4)+value(5)+value(6);
+ });
+ $('#filtered').textContent=count+' 条发布 · '+views.toLocaleString('en-US')+' 次播放 · '+eng+' 次互动';
+}
+['#net','#owner'].forEach(s=>$(s).onchange=filter);
+filter();
+function showCurve(i){
+ const item=curves[i],svg=$('#curve'),length=item.own.length-1,X=t=>47+498*t/length,Y=v=>178-v*1.58;
+ const coord=a=>a.map((v,t)=>X(t).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+ all('.switch button').forEach((e,k)=>e.setAttribute('aria-pressed',i===k?'true':'false'));
+ $('#curvetitle').textContent=item.name+' · '+length+' 秒';
+ $('#quality').innerHTML=[['2 秒跳出率',item.exit],['5 秒完播率',item.five],['完播率',item.full]].map(([l,v])=>'<div><span>'+l+'</span><b>'+v+'</b></div>').join('');
+ $('#traffic').innerHTML=Object.entries(item.sources).map(([l,v])=>'<div class="barrow"><span>'+l+'</span><span class="track"><i style="width:'+v+'%"></i></span><b>'+v+'%</b></div>').join('')+'<p class="hint">粉丝播放占比 '+item.fan+' · 平均观看 '+item.mean+'</p>';
+ let s='<defs><linearGradient id="under" x2="0" y2="1"><stop stop-color="#6868e9" stop-opacity=".19"/><stop offset="1" stop-color="#6868e9" stop-opacity=".03"/></linearGradient></defs>';
+ for(let k=0;k<=100;k+=25){s+='<path stroke="#e6ebf2" d="M47 '+Y(k)+'H545"/><text x="39" y="'+(Y(k)+4)+'" text-anchor="end">'+k+'%</text>'}
+ for(let j=0;j<=5;j++){let t=Math.round(j*length/5);s+='<text x="'+X(t)+'" y="201" text-anchor="middle">'+t+'s</text>'}
+ s+='<polygon fill="url(#under)" points="47,178 '+coord(item.own)+' 545,178"/><polyline class="peer" points="'+coord(item.peer)+'"/><polyline class="own" points="'+coord(item.own)+'"/><g id="cursor"><line y1="20" y2="178" stroke="#9aabc1" stroke-dasharray="3 3"/><circle r="4" stroke="#fff" stroke-width="1.5" fill="#8397b1"/><circle r="4.7" fill="#514eda" stroke="#fff" stroke-width="1.5"/></g>';
+ svg.innerHTML=s;
+ function show(t){
+  const g=$('#cursor');g.setAttribute('transform','translate('+X(t)+' 0)');
+  g.children[1].setAttribute('cy',Y(item.peer[t]));g.children[2].setAttribute('cy',Y(item.own[t]));
+  $('#chartinfo').textContent='第 '+t+' 秒　作品留存 '+item.own[t]+'%　同类 '+item.peer[t]+'%';
+ }
+ svg.onpointermove=e=>{let rect=svg.getBoundingClientRect();show(Math.min(length,Math.max(0,Math.round(((e.clientX-rect.left)*560/rect.width-47)*length/498))))};
+ svg.onpointerleave=()=>show(5);
+ show(5);
+}
+all('.switch button').forEach((b,i)=>b.onclick=()=>showCurve(i));
+showCurve(0);
+let saved;
+window.addEventListener('beforeprint',()=>{saved=[$('#net').value,$('#owner').value,all('details').map(el=>el.open)];$('#net').value=$('#owner').value='';filter();all('details').forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{if(!saved)return;$('#net').value=saved[0];$('#owner').value=saved[1];filter();all('details').forEach((d,i)=>d.open=saved[2][i]);saved=null});
+$('#print').onclick=()=>window.print();
+</script>
+</body>
+</html>
