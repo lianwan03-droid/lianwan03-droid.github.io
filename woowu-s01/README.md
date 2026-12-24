@@ -9,3 +9,7 @@
 3. 在 lessons.json 的 assets 填写素材。键名全站唯一，复用已有角色时直接使用旧键。新增 EP03portrait 与 EP03wide 两个封面键。path 从网站根目录算起。来源不明的附件保留空路径与说明。
 4. 复制一条 lessons 记录，id 为 EP03A，ep 为 EP03，key 为 A，后续按 B、C 排列。src、poster、path 指向片段、封面帧和提示词 TXT。at 为在成片中的秒数，未采用填 null。refs 严格按回执或工程输入排序，extra 单列复拍建议和剧照。tips 包含小标题与三步讲解。纯代码课增加 source 和 snippet，生成课可增加 rewrite。关键帧可在记录中加入 stops 数组，每项为秒数与动作名称。
 5. 在本目录运行 python update.py，核验通过后将 woowu-s01 目录提交到 main。页面自动生成分集、课程、素材索引和收藏入口。收藏仅保存在当前浏览器，不跨设备同步。
+
+## 十步创作课
+
+course.js 的 course 数组保存每一课的标题、核心问题、配图、创作复盘、两集案例、方法、作业、练习提示词和关联片段。前两集作为基础教学案例，新增剧集无需改动课程。策划稿仅存当前浏览器 localStorage，按需导出 Markdown，不会写入仓库。
