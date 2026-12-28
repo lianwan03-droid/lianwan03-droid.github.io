@@ -1,0 +1,37 @@
+{
+  "before": "../raw/scene.png",
+  "mask": "mask1.png",
+  "after": "result1.png",
+  "scene2": "../raw/shop.png",
+  "result2": "../raw/clean2.png",
+  "mask2": "../ref/mask2.png",
+  "feet2": [0.325,0.817],
+  "feet_span2": 0.435,
+  "overview2": [0.5,0.5,0.999],
+  "crop2": [0.754,0.647,0.458],
+  "source": "../ref/clock.png",
+  "clock": [
+    0.348,
+    0.467
+  ],
+  "feet": [
+    0.347,
+    0.694
+  ],
+  "feet_span": 0.413,
+  "stool": [
+    0.838,
+    0.696,
+    0.245,
+    0.277
+  ],
+  "overview": [
+    0.504,
+    0.5,
+    0.992
+  ],
+  "shadow": [
+    0.863,
+    0.816
+  ]
+}
