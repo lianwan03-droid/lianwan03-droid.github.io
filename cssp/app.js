@@ -39,7 +39,7 @@ function setFilm(f){
   $('#title').textContent=f.title;document.title=f.title+' · 挖物放映室';
   $('#details').innerHTML=[f.channel,...f.spec].map(t=>'<span>'+t+'</span>').join('');
   $('#getMovie').href='media/'+f.id+'.mp4';$('#getMovie').download=f.title+'.mp4';$('#getMovie').setAttribute('aria-label','下载成片');
-  $('#package').href='notes/'+f.id+'.txt';$('#package').download=f.title+'-提示词.txt';$('#package small').hidden=true;
+  $('#package').href=f.id==='ep03'?'https://github.com/lianwan03-droid/lianwan03-droid.github.io/archive/d732d0fc997140c2899b49e7399c0f778710406d.zip':release+f.id+'.zip';$('#package small').textContent=f.size;
   $('#num').textContent='0'+(films.indexOf(f)+1)+' / 03';
   for(const b of list.children)b.setAttribute('aria-current',String(b.dataset.film===f.id))
 }
@@ -65,7 +65,8 @@ function update(){
  if(tab==='story'){pane.innerHTML=story(f);pane.querySelector('video')?.addEventListener('play',()=>player.pause())}
  if(tab==='covers'){const ext=f.id==='xiaowang'?'.jpg':'.png';
  pane.innerHTML='<div class="section-head"><h2>'+f.title+' · 横竖封面</h2><span class="tag">点击查看大图，或直接下载原文件</span></div><div class="grid covers">'+card(f.id+'-v'+ext,'竖版 3∶4',f.id+'-v.webp')+card(f.id+'-h'+ext,'横版 4∶3',f.id+'-h.webp')+'</div>'}
- if(tab==='materials'){pane.innerHTML='<div class="section-head"><h2>'+f.title+' · 素材</h2><a class="download" href="notes/'+f.id+'.txt" download>'+dl+'下载本片提示词</a></div><p class="lead">'+({ep03:'从角色定妆到门头照片。完整工程另含三段剧情原片、补镜、无字幕版、字幕文件和合成脚本。',aigc:'人物设定、闹钟白底图与片中剧照。独立工程里还收录了原生视频、封面和提示词。',xiaowang:'两次布景、黑白选区和挖物返回的消除结果。独立工程还保留了视频合成和拟音脚本。'})[f.id]+'</p><div class="grid">'+f.images.map(([p,n])=>card(p,n,['zhan','clock','wide','cafe','scene','clean','shop','clean2'].includes(p.split('.')[0])?p.replace('.png','.webp'):p)).join('')+'</div>'}
+ if(tab==='materials'){pane.innerHTML='<div class="section-head"><h2>'+f.title+' · 素材</h2><a class="download" href="'+$('#package').href+'">'+dl+'下载本片工程</a></div><p class="lead">'+({ep03:'从角色定妆到门头照片。下方可分段预览拍摄素材。完整工程包含 1080p 原件、字幕和合成脚本。下载后直接打开成片即可，运行 render.py 时会自动合并原片分卷。',aigc:'人物设定、闹钟白底图与片中剧照。独立工程里还收录了原生视频、封面和提示词。',xiaowang:'两次布景、黑白选区和挖物返回的消除结果。独立工程还保留了视频合成和拟音脚本。'})[f.id]+'</p><div class="grid">'+f.images.map(([p,n])=>card(p,n,['zhan','clock','wide','cafe','scene','clean','shop','clean2'].includes(p.split('.')[0])?p.replace('.png','.webp'):p)).join('')+'</div>'}
+ if(tab==='materials'&&f.id==='ep03')shotRoom();
  if(tab==='prompts'){pane.innerHTML='<div class="section-head"><h2>'+f.title+' · 提示词</h2><a class="download" href="notes/'+f.id+'.txt" download>'+dl+'下载本片提示词</a></div><p class="note">参考图按生成时的顺序编号。完整工程包含图片、视频和对应关系，重新生成时画面和动作可能不同。</p>'+f.prompts.map(([k,n],i)=>'<details class="tile" '+(i===0?'open':'')+'><summary><span>0'+(i+1)+'</span>'+n+'</summary><pre>'+esc(prompts[k])+'</pre><button data-copy="'+k+'">复制提示词</button></details>').join('')}
 }
 list.innerHTML=films.map(f=>'<button class="film" aria-label="选择'+f.title+'" data-film="'+f.id+'"><span class="thumb"><img alt="" src="img/'+f.id+'-h.webp"><span>'+f.seconds+'</span></span><span class="copy"><small>'+f.channel+'</small><b>'+f.title+'</b><em>'+f.topic+'</em></span></button>').join('');
@@ -82,3 +83,16 @@ pane.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  if(b.dataset.t){seek(+b.dataset.t);$('#theater').scrollIntoView({block:'center',behavior:'smooth'})}
  if(b.dataset.copy)copy(prompts[b.dataset.copy])});
 update();
+
+function shotRoom(){
+ const rows=[['a','01 · 桌子伸长','20 秒'],['b','02 · 门头照','20 秒'],['c','03 · 相亲现场','20 秒'],['pick','补镜 · 展开相片','8 秒'],['nosub','无字幕全片','67.55 秒']];
+ const section=document.createElement('section');section.className='subsec raw-rushes';
+ section.innerHTML='<div class="section-head"><h2>分段原片与无字幕版</h2><span class="tag">网页预览 540p　·　工程原件 1080p</span></div><div class="strip"><video id="rush" playsinline controls preload="none" poster="img/shot0.jpg" src="media/cut-a.mp4" aria-label="分段预览"></video><div class="rush-list">'+rows.map(([id,label,duration],i)=>'<button type="button" data-shot="'+id+'" aria-pressed="'+(i===0)+'"><b>'+label+'</b><span>'+duration+'</span></button>').join('')+'</div></div><p class="note">对照第三段和补镜，看看竖照片如何在剪辑里变成横幅，以及结尾怎样保住长桌的远景。</p>';
+ pane.append(section);
+ const vid=section.querySelector('video');
+ vid.onplay=()=>player.pause();
+ section.querySelectorAll('button').forEach(b=>{b.onclick=()=>{
+   section.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',String(b===c)));
+   vid.removeAttribute('poster');vid.src='media/cut-'+b.dataset.shot+'.mp4';vid.play().catch(()=>notify('可点击播放器继续播放'));
+ }});
+}
