@@ -1,0 +1,36 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Film,PingFang SC Bold,72,&H00FFFFFF,&H00FFFFFF,&H0017100E,&H60090603,-1,0,0,0,100,100,1,0,1,3.4,2,2,60,60,79,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:05.24,0:00:06.20,Film,,0,0,0,,我说的是
+Dialogue: 0,0:00:06.29,0:00:07.96,Film,,0,0,0,,给我一点私人空间！
+Dialogue: 0,0:00:10.13,0:00:10.89,Film,,0,0,0,,这么多
+Dialogue: 0,0:00:11.09,0:00:11.76,Film,,0,0,0,,够吗？
+Dialogue: 0,0:00:13.22,0:00:14.73,Film,,0,0,0,,连木纹都接上了
+Dialogue: 0,0:00:15.78,0:00:16.40,Film,,0,0,0,,老板
+Dialogue: 0,0:00:16.45,0:00:16.76,Film,,0,0,0,,嗯？
+Dialogue: 0,0:00:16.80,0:00:18.66,Film,,0,0,0,,他已经被开了三回了
+Dialogue: 0,0:00:20.39,0:00:21.17,Film,,0,0,0,,上回
+Dialogue: 0,0:00:21.62,0:00:23.59,Film,,0,0,0,,裁缝让我把裤腿放长两寸
+Dialogue: 0,0:00:23.66,0:00:24.69,Film,,0,0,0,,你放了多少？
+Dialogue: 0,0:00:25.67,0:00:26.75,Film,,0,0,0,,到下个路口
+Dialogue: 0,0:00:28.37,0:00:29.36,Film,,0,0,0,,那这张呢？
+Dialogue: 0,0:00:29.73,0:00:30.95,Film,,0,0,0,,店里要做横幅
+Dialogue: 0,0:00:31.03,0:00:32.30,Film,,0,0,0,,照片拍竖了
+Dialogue: 0,0:00:32.89,0:00:34.02,Film,,0,0,0,,把门拉宽？
+Dialogue: 0,0:00:34.13,0:00:34.99,Film,,0,0,0,,门别动
+Dialogue: 0,0:00:35.08,0:00:37.33,Film,,0,0,0,,把两边的街接出来
+Dialogue: 0,0:00:47.58,0:00:48.91,Film,,0,0,0,,这回没弄错吧？
+Dialogue: 0,0:00:50.01,0:00:50.68,Film,,0,0,0,,阿展
+Dialogue: 0,0:00:50.75,0:00:52.01,Film,,0,0,0,,明天来我店里上班
+Dialogue: 0,0:00:52.83,0:00:54.01,Film,,0,0,0,,那俩怎么办？
+Dialogue: 0,0:01:00.01,0:01:01.22,Film,,0,0,0,,你人挺好的
+Dialogue: 0,0:01:01.43,0:01:03.09,Film,,0,0,0,,可我接受不了异地恋
