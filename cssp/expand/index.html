@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#113c32">
+<meta name="description" content="用挖物 AI 扩图，把咖啡馆的门头竖照做成 16:9 横幅。观看小旺的操作演示，对照原图和生成结果，复制完整补充要求。">
+<meta property="og:image" content="https://lianwan03-droid.github.io/cssp/expand/cover-4x3.jpg">
+<title>门头竖照怎么做横幅？｜小旺别玩啦 · 挖物 AI 扩图</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23113c32' rx='7'/%3E%3Cpath stroke='%23ffe24c' stroke-width='2.5' fill='none' d='M13 6h6v20h-6zM2 16h9m10 0h9M6 12l-4 4 4 4m20-8 4 4-4 4'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--green:#113c32;--night:#092b24;--cream:#fcf9ef;--yellow:#ffe349;--muted:#51675f;--line:#d4d8cb;--pale:#c8dbd2;--gap:clamp(36px,5vw,76px)}
+html{scroll-behavior:smooth}
+body,h1,h2,h3,p,figure,ol,blockquote{margin:0}
+body{background:var(--cream);color:var(--green);font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{background:none;padding:0;border:0}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #389bfa;outline-offset:4px}
+img,video{display:block;max-width:100%}
+svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,89%);margin:auto}
+.row,.btn,.back,.brand,.label,.credit,.file,.head,.ctas,.preview figcaption,.photo-row,.load{display:flex;align-items:center}
+.row,.head,.preview figcaption,.file{justify-content:space-between}
+.top{background:var(--green);color:var(--cream)}
+.head{height:72px;border-bottom:1px solid #ffffff29}
+.brand{font-weight:700;letter-spacing:.05em}
+.brand img{width:142px;margin-left:-7px}
+.brand span{line-height:1.1;border-left:1px solid #ffffff54;margin-left:13px;padding-left:18px}
+.back{font-size:14px;gap:6px;color:var(--pale);min-height:44px}
+.back:hover,.link:hover,.file:hover{color:var(--yellow)}
+.hero{display:grid;grid-template-columns:clamp(290px,41svh,380px) minmax(0,1fr);grid-template-areas:"screen intro" "screen preview" "screen actions";align-items:center;align-content:center;gap:clamp(20px,3.8svh,36px) var(--gap);padding:clamp(26px,4svh,50px) 0 clamp(36px,5.5svh,64px)}
+.intro{grid-area:intro;align-self:end}
+.label{font-size:15px;color:var(--yellow);gap:11px;font-weight:650}
+.label svg{width:24px;height:24px}
+.label span{color:var(--pale);font-weight:500;padding-left:14px;border-left:1px solid #ffffff59;line-height:1.05;margin-left:5px}
+h1{font-size:clamp(35px,4.8vw,63px);line-height:1.22;letter-spacing:-.035em;margin:14px 0 12px;font-weight:800}
+h1 em{font-style:normal;color:var(--yellow)}
+.intro p{font-size:clamp(15px,1.3vw,18px);color:#d7e8df;max-width:36em;line-height:1.75;text-wrap:pretty}
+.screen{grid-area:screen;width:100%;aspect-ratio:9/16;position:relative;isolation:isolate;border-radius:19px;overflow:hidden;box-shadow:0 14px 36px #041d1866,0 0 0 1px #ffffff38;background:#071e19}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.screen .launch{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;background:var(--night);color:var(--cream);text-align:left}
+.screen .launch:focus-visible{outline-offset:-4px}
+.launch>img{width:100%;height:75%;object-fit:contain;background:var(--night)}
+.credit,.load{padding:0 7%;justify-content:space-between}
+.credit{height:11%;font-size:13px;color:var(--pale);letter-spacing:.03em}
+.credit>span:first-child{display:flex;align-items:center;gap:7px}
+.credit svg{width:17px;height:17px}
+.load{height:14%;font-size:18px;font-weight:700}
+.play{background:var(--yellow);color:var(--green);width:clamp(42px,6svh,57px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transition:transform .18s}
+.play svg{fill:currentColor;stroke:none;width:46%;height:46%;margin-left:5%}
+.launch:hover .play{transform:scale(1.07)}
+.preview{grid-area:preview;min-width:0}
+.photo-row{justify-content:space-between;align-items:flex-start;gap:3%}
+.preview figure{flex:1090 1 0;min-width:0}
+.preview figure:last-child{flex-grow:2564}
+.preview img{width:100%;height:auto;border-radius:9px}
+.preview a{display:block;position:relative}
+.preview a:after{content:"↗";display:grid;place-items:center;position:absolute;right:9px;top:9px;width:29px;height:29px;border-radius:50%;background:#072e24c9;color:white;font-size:18px;line-height:1}
+.preview a:hover:after{background:var(--yellow);color:var(--night)}
+.preview figcaption{font-size:14px;margin-top:9px;column-gap:6px}
+.preview small{font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--pale)}
+.arrow{align-self:center;flex:none;color:var(--yellow);width:6%;height:auto;margin-bottom:30px}
+.ctas{grid-area:actions;gap:14px;align-self:start;flex-wrap:wrap}
+.btn{justify-content:center;gap:9px;border-radius:8px;font-size:15px;padding:12px 21px;white-space:nowrap;font-weight:650;min-height:48px;border:1px solid transparent;transition:background .16s,color .16s}
+.yellow{color:var(--night);background:var(--yellow)}
+.yellow:hover{background:#ffef91}
+.ghost{border-color:#ffffff61}
+.ghost:hover{background:#ffffff15}
+.link{font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;margin-left:auto}
+.link svg{width:17px}
+.body{padding:62px 0 35px}
+.lesson{display:grid;grid-template-columns:1fr 1.06fr;gap:var(--gap);align-items:start;scroll-margin:24px}
+h2{font-weight:750;line-height:1.35;font-size:clamp(25px,2.2vw,31px);letter-spacing:-.018em}
+ol{padding:0;list-style:none;counter-reset:step}
+li{position:relative;counter-increment:step;border-bottom:1px solid var(--line);padding:21px 0 21px 50px}
+li::before{content:"0" counter(step);font:700 17px/1.9 ui-monospace,Consolas,monospace;position:absolute;left:0;top:21px;color:#377360}
+li:last-child{border-bottom:none;padding-bottom:0}
+h3{font-size:19px;line-height:1.6;margin-bottom:4px}
+.body p{color:var(--muted);line-height:1.8;font-size:15px}
+.prompt{padding:clamp(22px,2.5vw,34px);background:#e6ecdd;border-radius:16px}
+.prompt .row{gap:12px;flex-wrap:wrap}
+.prompt h2{font-size:23px}
+.dark{background:var(--green);color:white;padding:8px 15px;min-height:43px;font-size:14px}
+.dark:hover{background:#205647}
+.dark svg{width:17px;height:17px}
+blockquote{font-size:clamp(16px,1.33vw,19px);line-height:1.95;margin:21px 0 23px;user-select:all}
+.prompt p{padding-top:16px;border-top:1px solid #bfcab8;font-size:14px}
+.prompt .notice{color:#784029;padding-top:10px;border:0}
+.assets{margin-top:54px;padding-top:38px;border-top:1px solid var(--line)}
+.assets .row{margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.file{gap:20px;padding:18px 22px 18px 18px;background:#fffdf7;border:1px solid var(--line);border-radius:12px}
+.file:hover{border-color:#397564;color:#20624e}
+.file img{height:136px;width:auto;max-width:50%;object-fit:contain;border-radius:5px}
+.file b,.file small{display:block}
+.file b{font-size:17px}
+.file small{font-size:14px;color:var(--muted);margin-top:3px}
+.file span{margin-right:auto}
+.file svg{width:23px;height:23px}
+footer{border-top:1px solid var(--line);padding:21px 0 28px;font-size:14px;color:var(--muted)}
+footer a{display:flex;align-items:center;gap:6px;padding:5px 0}
+footer a:hover{color:var(--green);text-decoration:underline}
+@media(max-width:1030px) and (min-width:801px){
+ .wrap{width:92%}.hero{grid-template-columns:minmax(250px,34%) 1fr;gap:22px 30px}
+ .btn{font-size:14px;padding:10px 15px}.ctas{gap:10px}.link{font-size:14px}
+ h1{font-size:4.75vw}.file{gap:13px;padding:14px}.file img{height:120px}
+}
+@media(max-width:800px){
+ .wrap{width:min(90%,565px)}
+ .head{height:59px}.brand img{width:112px;margin-left:-4px}.brand span{margin-left:8px;padding-left:11px;font-size:15px}.back{font-size:13px}
+ .hero{grid-template-columns:1fr;grid-template-areas:"intro" "screen" "actions" "preview";row-gap:23px;padding:25px 0 28px}
+ .intro h1{font-size:clamp(27px,8.6vw,48px);margin:9px 0 0}.intro p{display:none}
+ .label{font-size:14px;gap:8px}.label svg{height:20px;width:20px}.label span{padding-left:11px;margin-left:3px}
+ .screen{justify-self:center;width:min(100%,38svh,354px);border-radius:13px}
+ .credit{font-size:12px}.load{font-size:16px}
+ .ctas{gap:12px;display:grid;grid-template-columns:1fr 1fr}.ctas .btn{padding:10px 7px;font-size:14px}
+ .ctas .link{display:none}
+ .preview figcaption{font-size:13px;margin-top:7px}.preview small{font-size:12px}
+ .preview img{border-radius:6px}.preview a:after{width:22px;height:22px;right:5px;top:5px;font-size:14px}
+ .body{padding:34px 0 28px}.lesson,.covers{grid-template-columns:1fr;gap:28px}.covers{gap:13px}
+ .prompt h2{font-size:20px}.prompt{padding:20px}
+ .assets{margin-top:34px;padding-top:28px}.assets .row{margin-bottom:16px}
+ .file{padding:12px 16px 12px 12px;gap:16px}.file img{height:104px}
+ .file b{font-size:16px}.file small{font-size:13px}.file svg{width:20px}
+ footer{font-size:13px}.dark{padding:8px 12px}
+ li{padding:17px 0 17px 39px}li::before{top:17px}
+}
+@media(max-width:370px){.brand span{display:none}.preview figure:first-child small{display:none}.prompt{padding:16px}.prompt h2{font-size:18px}.file img{height:89px}.file{gap:12px}.file b{font-size:15px}}
+@media(max-height:620px) and (max-width:800px){.screen{width:min(82vw,310px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
+</defs></svg>
+<main>
+ <div class="top" id="top">
+  <header class="wrap head">
+   <div class="brand"><img src="../img/english.png" width="2172" height="528" style="height:auto" alt="WOOWU AI"><span>小旺别玩啦</span></div>
+   <a class="back" href="../"><svg aria-hidden="true"><use href="#back"/></svg>回放映室</a>
+  </header>
+  <section class="wrap hero" aria-labelledby="title">
+   <div class="intro">
+    <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="18" rx="1"/><path d="M6 12H1m3-3-3 3 3 3m14-3h5m-3-3 3 3-3 3"/></svg>挖物 AI 扩图<span>操作教程</span></div>
+    <h1 id="title">门头竖照怎么做<em>横幅</em>？</h1>
+    <p>直接裁成横图，遮阳篷和门槛就只能留一个。试试往左右两边扩，让门口多出两组露天座位。</p>
+   </div>
+   <div class="screen">
+    <video id="video" aria-label="门头竖照怎么做横幅？挖物 AI 扩图教程" playsinline controls preload="metadata" poster="cover-3x4.jpg" src="lesson.mp4">请<a href="lesson.mp4">打开视频</a>观看。</video>
+    <button hidden class="launch" id="launch" aria-label="播放教程">
+     <span class="credit"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>中文讲解</span><span id="duration">竖屏视频</span></span>
+     <img src="cover-3x4.jpg" width="900" height="1200" alt="" fetchpriority="high">
+     <span class="load">播放教程<span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 3 16 9-16 9z"/></svg></span></span>
+    </button>
+   </div>
+   <div class="preview">
+    <div class="photo-row">
+     <figure><a href="../img/cafe.png" target="_blank" rel="noopener" title="查看竖版原图"><img src="../img/cafe.webp" width="680" height="900" alt="原图中有薄荷绿双开门、条纹遮阳篷与两棵橄榄树"></a><figcaption>原图<small>3:4</small></figcaption></figure>
+     <svg class="arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h35M27 2l10 10-10 10" stroke-width="2.6"/></svg>
+     <figure><a href="../img/wide.png" target="_blank" rel="noopener" title="查看扩图原文件"><img src="../img/wide.webp" width="1320" height="743" alt="挖物扩图结果，两侧多了玻璃橱窗、藤椅和咖啡桌"></a><figcaption>挖物扩图结果<small>16:9</small></figcaption></figure>
+    </div>
+   </div>
+   <nav class="ctas" aria-label="教程与素材">
+    <a class="btn yellow" href="lesson.mp4" download="小旺-门头竖照怎么做横幅.mp4"><svg aria-hidden="true"><use href="#dl"/></svg>下载成片</a>
+    <a class="btn ghost" href="lesson.zip" download="小旺-AI扩图教程工程.zip"><svg aria-hidden="true"><use href="#dl"/></svg>下载工程</a>
+    <a class="link" href="#steps">查看步骤和提示词<svg aria-hidden="true"><use href="#down"/></svg></a>
+   </nav>
+  </section>
+ </div>
+ <div class="wrap body">
+  <section class="lesson" id="steps">
+   <div>
+    <h2>跟着做一遍</h2>
+    <ol>
+     <li><h3>在画布上选中竖图</h3><p>把门头照放进挖物画布，点一下图片，在上方工具栏找到「AI扩图」。</p></li>
+     <li><h3>目标比例选 16:9</h3><p>这次用 1K 清晰度。填好「补充要求」，告诉它哪些细节要保留、两边要增加什么，再点「开始扩图」。</p></li>
+     <li><h3>放大检查接缝</h3><p>先对照门框和灯的位置，再看墙面、地砖和树影能不能接上。新加的桌椅也要逐一检查。</p></li>
+    </ol>
+   </div>
+   <div class="prompt">
+    <div class="row"><h2>本次补充要求</h2><button class="btn dark" id="copyText" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite" id="copyLabel">复制全文</span></button></div>
+    <blockquote id="prompt">保持原有中央薄荷绿双开门、两侧陶罐橄榄树、红白条纹遮阳篷、旧铜灯宽高比例、位置和细节不变，自然向左右两侧拓宽街景，延续米白墙面、玻璃橱窗和地面树影，两边新增复古户外咖啡桌椅。不要增加招牌、文字、人物或标识。</blockquote>
+    <p>教程中的操作界面由代码演示。上方两张图分别是这次挖物 AI 扩图的实际输入和输出。这次扩图消耗了 40 挖豆。</p>
+    <p class="notice" id="manual" hidden role="status">浏览器未允许自动复制，请长按或选中上面的文字手动复制。</p>
+   </div>
+  </section>
+  <section class="assets">
+   <div class="row"><h2>横竖封面</h2><a class="btn dark" href="../img/cafe.png" download="咖啡馆-练习原图.png"><svg aria-hidden="true"><use href="#dl"/></svg>下载练习原图</a></div>
+   <div class="covers">
+    <a class="file" href="cover-3x4.jpg" download="小旺-AI扩图-竖封3x4.jpg"><img src="cover-3x4.jpg" loading="lazy" alt=""><span><b>下载竖版封面</b><small>3:4　JPG</small></span><svg aria-hidden="true"><use href="#dl"/></svg></a>
+    <a class="file" href="cover-4x3.jpg" download="小旺-AI扩图-横封4x3.jpg"><img src="cover-4x3.jpg" loading="lazy" alt=""><span><b>下载横版封面</b><small>4:3　JPG</small></span><svg aria-hidden="true"><use href="#dl"/></svg></a>
+   </div>
+  </section>
+ </div>
+</main>
+<footer class="wrap row"><a href="../img/wide.png" download="咖啡馆-扩图结果.png"><svg aria-hidden="true"><use href="#dl"/></svg>下载扩图结果</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+const video = $('video'), launch = $('launch');
+function showTime(){
+  if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+  const n = Math.round(video.duration);
+  $('duration').textContent = [Math.floor(n / 60), n % 60].map(i => String(i).padStart(2, '0')).join(':');
+}
+video.addEventListener('durationchange', showTime);
+showTime();
+launch.hidden = false;
+video.controls = false;
+function reveal(){
+  launch.hidden = true;
+  video.controls = true;
+}
+launch.addEventListener('click', () => {
+  reveal();
+  video.play().catch(() => video.focus());
+});
+video.addEventListener('play', reveal);
+video.addEventListener('ended', () => {
+  launch.hidden = false;
+  video.controls = false;
+});
+const copy = $('copyText'), source = $('prompt');
+let reset;
+copy.hidden = false;
+copy.addEventListener('click', async () => {
+  clearTimeout(reset);
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(source.textContent.trim());
+    ok = true;
+  } catch {
+    const sel = getSelection(), range = document.createRange();
+    range.selectNodeContents(source);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { ok = document.execCommand('copy'); } catch {}
+    if (ok) sel.removeAllRanges();
+  }
+  $('manual').hidden = ok;
+  $('copyLabel').textContent = ok ? '已复制' : '复制全文';
+  reset = setTimeout(() => { $('copyLabel').textContent = '复制全文'; }, 2200);
+});
+</script>
+</body>
+</html>
