@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <title>我的页面库 · GitHub Pages</title>
-<meta name="description" content="预览真实网页截图，按名称、分类或网址查找挖物教程、短片、数据看板和周报。">
+<meta name="description" content="预览真实网页截图，按名称、分类或网址查找挖物教程、企业介绍、数据看板和周报。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='1' width='34' height='34' rx='10' fill='%233858ed'/%3E%3Cpath d='M7 14 18 8l11 6-11 6z M7 20l11 6 11-6' stroke='white' stroke-width='2.5' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <style>
 :root{--blue:#3059ea;--ink:#151921;--muted:#697081;--line:#e8e9ee;--pad:clamp(24px,5.5vw,110px);color-scheme:light}
@@ -61,6 +61,13 @@ main{padding:39px 0 85px}.hero,.controls{justify-content:space-between}.title{ga
 @media(max-height:530px) and (orientation:landscape){#viewer{width:min(94vw,calc((96dvh - 92px) * 1.6))}.vtop,.vbottom{height:46px;gap:6px;padding-inline:10px}.vname h2{font-size:14px}.vtop .plain,.vbottom .plain,#visit{height:30px;font-size:13px}.vname span{display:none}#viewport.large{height:calc(96dvh - 92px)}}
 .tiles .standard .shot{aspect-ratio:1.46}
 .tiles .standard .browser{width:89%}
+@media(min-width:1101px){
+ .tiles:has(>.standard:nth-child(4)+.sectionTitle){grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,1.8vw,32px)}
+ .tiles:has(>.standard:nth-child(4)+.sectionTitle) .standard{grid-column:span 1}
+ .tiles:has(>.standard:nth-child(4)+.sectionTitle) .weekly{grid-column:span 2}
+ .tiles .standard .caption{gap:3px}
+ .tiles .standard .caption a{font-size:clamp(15px,1.18vw,18px)}
+}
 @media(max-width:355px){.tiles .weekly .caption a{font-size:14px}.tiles .weekly .caption a .i{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
@@ -127,9 +134,7 @@ main{padding:39px 0 85px}.hero,.controls{justify-content:space-between}.title{ga
 <noscript><p>开启 JavaScript 可使用截图预览、搜索和收藏。也可以从下面直接打开网页。</p><a href="https://lianwan03-droid.github.io/woowu-s01/" rel="noopener noreferrer" target="_blank">挖物宇宙 · 创作手册</a>
 <a href="https://lianwan03-droid.github.io/shuju/fupan.html" rel="noopener noreferrer" target="_blank">三平台内容复盘</a>
 <a href="https://lianwan03-droid.github.io/woowu/liucheng/gongneng.html" rel="noopener noreferrer" target="_blank">挖物 AI 功能地图</a>
-<a href="https://lianwan03-droid.github.io/shipin/" rel="noopener noreferrer" target="_blank">天，往左边一点</a>
 <a href="https://lianwan03-droid.github.io/cs/" rel="noopener noreferrer" target="_blank">挖物企业介绍</a>
-<a href="https://lianwan03-droid.github.io/shipin2/" rel="noopener noreferrer" target="_blank">这一口，等了三年</a>
 <a href="https://lianwan03-droid.github.io/zb/20261231.html" rel="noopener noreferrer" target="_blank">运营周报 · 12.26 – 12.31</a>
 <a href="https://lianwan03-droid.github.io/zb/20261225.html" rel="noopener noreferrer" target="_blank">运营周报 · 12.19 – 12.25</a>
 <a href="https://lianwan03-droid.github.io/zb/20261218.html" rel="noopener noreferrer" target="_blank">运营周报 · 12.12 – 12.18</a>
@@ -157,7 +162,7 @@ main{padding:39px 0 85px}.hero,.controls{justify-content:space-between}.title{ga
 </dialog>
 <script>
 "use strict";
-const revision="256041a5be38";
+const revision="2cf98bdc36d8";
 const seeds=[
  {
   "path": "woowu-s01/index.html",
@@ -196,18 +201,6 @@ const seeds=[
   "date": "2026.12.25"
  },
  {
-  "path": "shipin/index.html",
-  "cat": "film",
-  "title": "天，往左边一点",
-  "desc": "切换白模、真人试镜和成片，看同一幕怎么变。",
-  "art": "shipin.jpg",
-  "tone": "sky",
-  "tags": "挖物 天庭 神将 影像 视频 从天庭白模、真人质感试镜到完整成片，切换三个版本看变化。",
-  "id": "7c1ed4de6482861bd24b7785771a8876f09e6ce8",
-  "stamp": "2026-12-21T11:52:41Z",
-  "date": "2026.12.21"
- },
- {
   "path": "cs/index.html",
   "cat": "brand",
   "title": "挖物企业介绍",
@@ -218,18 +211,6 @@ const seeds=[
   "id": "a94972075e4c4e340ea41cf3b0ba19fd4015f442",
   "stamp": "2026-12-03T03:09:07Z",
   "date": "2026.12.03"
- },
- {
-  "path": "shipin2/index.html",
-  "cat": "film",
-  "title": "这一口，等了三年",
-  "desc": "面馆灯箱里传来一声救命。按片段回看短片。",
-  "art": "shipin2.jpg",
-  "tone": "purple",
-  "tags": "视频 挖物宇宙 S01E01 EP01 今天正常营业 面馆灯箱里传来一声救命。按片段回看这部短片，直达结尾彩蛋。",
-  "id": "04b5d25c9e55683e439bffb7c3ae3b9b4882155f",
-  "stamp": "2026-12-22T12:47:23Z",
-  "date": "2026.12.22"
  },
  {
   "path": "zb/20261231.html",
@@ -328,7 +309,7 @@ const seeds=[
   "date": "2026.11.20"
  }
 ];
-const excluded=new Set(["cssp/index.html","cssp/expand/index.html","slash/index.html","woowu-sop.html"]);
+const excluded=new Set(["cssp/index.html","cssp/expand/index.html","slash/index.html","woowu-sop.html","shipin/index.html","shipin2/index.html"]);
 const categories={learn:["教程手册","book"],ops:["运营工具","chart"],film:["影像作品","film"],brand:["品牌介绍","globe"],weekly:["工作周报","calendar"],other:["其他页面","folder"]};
 const personal={all:["全部页面","grid"],saved:["我的收藏","star"],recent:["最近访问","history"]};
 
