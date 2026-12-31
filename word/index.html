@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>我的页面库 · GitHub Pages</title>
+<meta name="description" content="按名称、分类或网址查找已发布的挖物短片、AI 教程、运营工具和周报。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='1' width='34' height='34' rx='10' fill='%233858ed'/%3E%3Cpath d='M7 14 18 8l11 6-11 6z M7 20l11 6 11-6' stroke='white' stroke-width='2.5' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--side:clamp(218px,17vw,260px);--gap:clamp(24px,3.25vw,70px);--accent:#305be3;--ink:#191e2c;--sub:#687081;--line:#e6e9ee;--dim:#8b92a2;--bg:#f8f9fb;--focus:#4775ff}
+*{box-sizing:border-box}html{scroll-padding-top:100px}body{margin:0;background:#fff;color:var(--ink);font:14px/1.55 "Inter","PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{text-decoration:none;color:inherit}button,select,input{font:inherit;color:inherit}button,select,a{cursor:pointer;-webkit-tap-highlight-color:transparent}button{padding:0;border:none;background:none}h1,h2,p{margin:0}button:focus-visible,a:focus-visible,label:focus-within,.search:focus-within{outline:3px solid #8aafff;outline-offset:2px}
+.i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle} .sprites{position:absolute}
+.plain{display:inline-grid;place-items:center;border-radius:8px;width:34px;height:34px;transition:color .15s,background .15s}.plain:hover{color:var(--accent);background:#f0f4ff}
+.mobile,[hidden]{display:none!important}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--bg);border-right:1px solid var(--line);padding:0 clamp(14px,1.35vw,24px);z-index:12;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;padding-left:10px;letter-spacing:-.8px;min-height:87px;margin-bottom:22px}.mark{width:36px;height:36px;flex:none}
+nav{flex:1;padding-bottom:30px}.navitem{display:flex;align-items:center;width:100%;height:44px;padding:0 14px;gap:13px;text-align:left;color:#4c5464;border-radius:9px;margin-bottom:4px;font-weight:500;font-size:14.5px;transition:background .16s,color .16s}
+.navitem .i{width:19px;height:19px;color:#747d90}.navitem.category .i{color:var(--tone);stroke-width:1.7}.navitem:hover,.account:hover{background:#edf0f5}
+.navitem b{margin-left:auto;font-size:13px;font-weight:500;color:#858d9e;font-family:"Segoe UI",Arial,sans-serif}
+.navitem[aria-current=true]{color:var(--accent);background:#e7edff;font-weight:650}.navitem[aria-current=true]:not(.category) .i,.navitem[aria-current=true] b{color:var(--accent);font-weight:600}
+.group{margin:26px 12px 12px;color:#858d9a;font-size:12px;letter-spacing:.45px;padding-top:24px;border-top:1px solid #e4e8ef;font-weight:500}.account{margin:0 0 19px;display:flex;align-items:center;gap:11px;padding:12px 10px;border-radius:10px;font-size:13px;font-weight:600;line-height:1.6}.account .i:first-child{width:30px;height:30px}.account .i:last-child{margin-left:auto;width:16px;color:#8992a3}.account small{display:block;font-size:12px;font-weight:400;color:#757e90}
+main{margin-left:var(--side)}header{position:sticky;top:0;z-index:6;background:#fffffff5;border-bottom:1px solid #edf0f4;backdrop-filter:blur(18px)}
+.bar,.content{max-width:1660px;margin:0 auto;padding:0 var(--gap)}.bar{height:86px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.search{height:42px;background:#f5f6f9;width:clamp(320px,35vw,530px);padding:0 12px 0 15px;display:flex;align-items:center;gap:11px;border:1px solid transparent;border-radius:11px;color:#7a8496}.search:focus-within{background:white;border-color:#b4c4fa;outline:none;box-shadow:0 0 0 3px #edf2ff}
+#query{padding:0;border:0;background:none;outline:none;flex:1;min-width:0;color:var(--ink);font-size:14px}#query::placeholder{color:#8b93a3}input::-webkit-search-cancel-button{display:none}kbd{width:22px;height:22px;border:1px solid #e1e4eb;border-radius:5px;display:grid;place-items:center;font:13px Arial;background:#fff;color:var(--dim)}#clear{width:26px;height:26px}
+.syncbar,.tools,.controls,.order,#sync,.switch,#status{display:flex;align-items:center}#status{font-size:12.5px;color:#788296;gap:7px;margin-right:20px}#status:not(:empty):before{content:"";width:7px;height:7px;border-radius:100%;background:#2abc88;box-shadow:0 0 0 3px #e5f8f2}#status.warn:before{background:#eca238;box-shadow:0 0 0 3px #fff4de}
+#sync{gap:8px;color:#364051;font-size:13.5px;border:1px solid #dfe3ea;padding:0 14px;border-radius:9px;height:38px;box-shadow:0 1px 2px #1a315408;font-weight:500}#sync:hover{background:var(--bg);color:var(--accent)}#sync .i{width:16px}#sync:disabled{cursor:progress;color:#8592ad}#sync:disabled .i{animation:spin 1.3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.content{padding-bottom:65px}.controls{gap:12px;margin:32px 0 24px}h1{font-size:27px;font-weight:700;letter-spacing:-.85px;line-height:1.4}#count{font-size:14px;font-weight:600;font-family:"Segoe UI",Arial,sans-serif;color:#667084;background:#f0f2f6;padding:1px 9px;border-radius:7px}
+.tools{margin-left:auto;gap:20px}.order{position:relative;gap:7px;line-height:32px;color:#535d70;font-weight:500;font-size:13.5px}.order:hover{color:var(--accent)}.order .i{width:17px;height:17px}.order .i:last-of-type{width:14px}.order select{position:absolute;inset:0;width:100%;opacity:0}.switch{background:#f2f4f8;border-radius:9px;padding:3px;gap:2px}.switch button{height:30px;width:35px;border-radius:7px;color:#8790a2}.switch button:hover{color:var(--accent)}.switch .i{width:17px;height:17px;stroke-width:2}.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1828441c;color:var(--accent)}
+#items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(16px,1.6vw,28px)}
+.card{min-width:0;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;position:relative;background:#fff;border:1px solid #e4e7ed;box-shadow:0 2px 5px #20387105,0 1px 2px #20387103;transition:box-shadow .2s,transform .2s,border-color .2s}
+.card:hover,.card:focus-within{box-shadow:0 7px 26px #253a7813,0 2px 5px #1d377707;border-color:#cfd9ed}.card:has(a:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.cover{display:grid;place-items:center;aspect-ratio:2.04;position:relative;overflow:hidden;isolation:isolate;background:#e9ecf3;color:#73809b;flex:none;container-type:inline-size}
+.picture,.cover svg.art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .4s cubic-bezier(.2,.75,.4,1)}
+.cover .i{height:35%;width:auto;aspect-ratio:1;stroke-width:1.3}.cover.game .gametitle{position:absolute;width:49%;left:5%;top:38%}
+.copy{display:flex;flex-direction:column;flex:1;min-width:0;padding:16px 17px 11px}.card a{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:17px;line-height:1.5;font-weight:650;letter-spacing:-.2px;outline:none}
+.card a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card a:after{content:"";position:absolute;inset:0;z-index:1}.card a .i{width:17px;height:17px;stroke-width:2;color:#8992a2}.card a:hover,.card a:hover .i{color:var(--accent)}
+.card p{font-size:13.5px;line-height:1.68;color:var(--sub);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.meta{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;min-width:0}
+.tag{color:var(--t);background:var(--tint);border-radius:6px;display:inline-flex;align-items:center;font-size:12px;font-weight:500;padding:2px 8px;line-height:1.65;flex:none}
+.date{font:12px "Segoe UI",Arial,sans-serif;color:#818b9b;white-space:nowrap}
+.actions{display:flex;gap:2px;position:relative;z-index:2;color:#80899b;margin-left:auto;margin-right:-6px}.actions .plain{width:32px;height:32px}.actions .i{width:17px;height:17px}.actions [data-action=star] .i{width:18px;height:18px}.actions [aria-pressed=true] .i{fill:#ffcd48;stroke:#d59600}.actions [aria-pressed=true]:hover{background:#fff7df}
+#items.rows{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}.rows .card{flex-direction:row;align-items:center;gap:18px;border:0;box-shadow:none;border-radius:0;overflow:visible;border-bottom:1px solid var(--line);padding:15px 5px}.rows .card:hover{background:#f9faff}.rows .cover{border-radius:9px;width:132px}.rows .copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:15px;padding:0}.rows .card a{font-size:16px;justify-content:start}.rows .card p{-webkit-line-clamp:1}.rows .meta{grid-area:1/2/3/3;align-self:center;margin:0;padding:0;gap:16px}.rows .actions{margin-right:0}.rows .tag{justify-content:center}.rows .card:has(a:focus-visible){outline-offset:-1px}
+#empty{text-align:center;padding:11vh 0;color:#798397}#empty h2{font-size:19px;color:#343d4d;margin:15px auto 7px}#empty .i{width:39px;height:39px;color:#9cb1ed}#reset{padding:9px 18px;color:white;background:#3460eb;border-radius:10px;margin-top:22px}#toast{position:fixed;z-index:30;bottom:max(6vh,25px);left:50%;transform:translateX(-50%);background:#202738;color:#fff;padding:11px 20px;border-radius:10px;box-shadow:0 5px 20px #14265726;max-width:90vw;width:max-content;pointer-events:none}
+#clipboard{border:0;width:min(420px,90vw);border-radius:15px;padding:22px}#clipboard::backdrop{background:#12182755}#clipboard input{width:100%;padding:10px;border:1px solid #bcc9e9;border-radius:7px;margin-top:14px}#clipboard button{float:right}#clipboard label{line-height:34px}noscript a{display:block;color:var(--accent);padding:6px}
+#items.tiles .cover{aspect-ratio:16 / 9}
+#items.tiles .card p{text-wrap:pretty}
+.tiles .meta{padding-top:11px}
+@media(hover:hover){.card:has(a:hover) .picture{transform:scale(1.035)}}
+@media(min-width:1680px){#items{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1250px){:root{--side:204px;--gap:26px}.copy{padding:14px 14px 10px}.card a{font-size:16px}.card p{font-size:13px}.meta{padding-top:10px}.navitem{font-size:14px;gap:10px}.account{padding:12px 4px;gap:8px}.brand{padding-left:5px;font-size:20px}.tag{font-size:11.75px}.controls{margin:26px 0 21px}}
+@media(max-width:1080px){#items{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.rows .cover{width:100px}.rows .date{display:none}#status{display:none}.search{width:min(390px,70%)}.rows .meta{gap:8px}.bar{height:76px}}
+@media(max-width:830px){:root{--gap:21px;--side:245px}.mobile{display:inline-grid!important}aside{transform:translateX(-105%);visibility:hidden;padding:0 17px}body.drawer{overflow:hidden}.drawer aside{transform:none;visibility:visible}.brand{min-height:75px;margin-bottom:12px}#hideNav{margin-left:auto}#mask{position:fixed;inset:0;background:#151e346b;z-index:10}main{margin:0}.bar{height:70px;gap:12px}.search{flex:1;max-width:480px}.mobile.shelf{display:flex!important;gap:8px;overflow:auto;margin:0 calc(0px - var(--gap)) 18px;padding:2px var(--gap);scrollbar-width:none}.shelf button{padding:6px 13px;border-radius:20px;white-space:nowrap;color:#525c71;background:#f3f5f9;font-size:13px}.shelf [aria-current=true]{color:#234ad7;background:#e8eeff;font-weight:600}.controls{margin:21px 0 16px}.tools{gap:12px}h1{font-size:24px}#count{font-size:13px}kbd{display:none}#showNav{margin-left:-6px}#query{font-size:16px}#query::placeholder{font-size:14px}#items{gap:16px}.rows .card{gap:13px}.rows .cover{width:102px}.rows .copy{column-gap:9px}.rows .meta{gap:6px}.actions .plain{height:36px;width:36px}}
+@media(max-width:650px){:root{--gap:16px}.bar{height:64px;gap:8px}#sync span{display:none}#sync{width:39px;padding:0;justify-content:center}#sync .i{width:18px}.order{font-size:12px;gap:4px}.order .i:first-child{display:none}.search{padding:0 9px;gap:7px;height:39px}.search .i{width:17px}#query::placeholder{font-size:13px}.controls{gap:8px}.controls h1{font-size:22px}.switch button{width:31px;height:28px}#items{grid-template-columns:minmax(0,1fr)}.copy{padding:14px 16px 9px}.card a{font-size:17.5px}.card p{font-size:14px}.meta{gap:9px}.tag,.date{font-size:12.5px}.actions{gap:5px}.actions .plain{width:38px;height:38px}.rows .cover{width:24%;aspect-ratio:1.3}.rows .copy{display:flex;align-items:stretch}.rows .meta{align-self:stretch;margin-top:4px}.rows .card{gap:11px;padding:13px 0}.rows .card p{font-size:12px;margin-top:2px}.rows .card a{font-size:15px}.rows .tag{font-size:11.5px;padding:1px 6px}.rows .actions{margin-right:-5px}.rows .plain{width:32px;height:32px}.rows .cover .gametitle{display:none}}
+@media(max-width:360px){.order .i,.tag+.date{display:none}#count{padding:0 5px}.controls h1{font-size:20px}.bar{gap:6px}.tools{gap:8px}.controls{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 40 40">
+<path fill="#2447db" d="M3.2 24.5 18 16.6a4.4 4.4 0 0 1 4 0l14.8 7.9a2.45 2.45 0 0 1 0 4.4L22 36.8a4.4 4.4 0 0 1-4 0L3.2 28.9a2.45 2.45 0 0 1 0-4.4Z"/>
+<path fill="#759dff" stroke="#fff" stroke-width="1.7" d="M3.2 17 18 9a4.4 4.4 0 0 1 4 0l14.8 8a2.45 2.45 0 0 1 0 4.4L22 29.3a4.4 4.4 0 0 1-4 0L3.2 21.4a2.45 2.45 0 0 1 0-4.4Z"/>
+<path fill="#385ff5" stroke="#fff" stroke-width="1.7" d="M3.2 9.5 18 1.6a4.4 4.4 0 0 1 4 0l14.8 7.9a2.45 2.45 0 0 1 0 4.4L22 21.8a4.4 4.4 0 0 1-4 0L3.2 13.9a2.45 2.45 0 0 1 0-4.4Z"/>
+</symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2.8 3.06 6.15 6.79 1-4.9 4.78 1.16 6.75L12 18.3l-6.11 3.18 1.16-6.75-4.9-4.78 6.79-1Z"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 6M3 5v6h6M12 7v5l3.5 2.2"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 7V6a2 2 0 0 1 2-2H9l2.4 2.5h8.1a2 2 0 0 1 2 2V17a2.6 2.6 0 0 1-2.6 2.6H5.1A2.6 2.6 0 0 1 2.5 17Z" fill="currentColor" fill-opacity=".18"/><path d="M2.6 9h18.7"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M6.5 5.5h12v12"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.6 8.6 0 0 1 14.1-3.3L21 9.5M20 15a8.6 8.6 0 0 1-14.1 3.3L3 14.5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.4 16.4 4.6 4.6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h4m10-14v16m-4-4 4 4 4-4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8.5 5h12M8.5 12h12M8.5 19h12M3.5 5H4M3.5 12H4M3.5 19H4" stroke-width="2.2"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.4.55L21 10a5 5 0 0 0-7-7l-2 2m2 6a5 5 0 0 0-7.4-.55L3 14a5 5 0 0 0 7 7l2-2"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8A11.5 11.5 0 0 0 8.36 23.2c.58.11.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.11-.74.41-1.25.74-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .96-.31 3.16 1.18A10.95 10.95 0 0 1 12 6.42c.98 0 1.96.13 2.87.38 2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.04.75.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.09c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12 9 17 20 6"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+</defs></svg>
+<div id="mask" hidden></div>
+<aside id="sidebar" aria-label="页面导航">
+<div class="brand"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>我的页面库<button class="plain mobile" id="hideNav" aria-label="关闭导航"><svg class="i"><use href="#close"/></svg></button></div>
+<nav aria-label="选择页面" id="nav"></nav>
+<a class="account" href="https://github.com/lianwan03-droid/lianwan03-droid.github.io" target="_blank" rel="noopener noreferrer" title="查看 GitHub 仓库"><svg class="i"><use href="#github"/></svg><span>lianwan03-droid<small>GitHub 仓库</small></span><svg class="i"><use href="#open"/></svg></a>
+</aside>
+<main>
+<header><div class="bar">
+<button class="plain mobile" aria-controls="sidebar" aria-expanded="false" id="showNav" aria-label="打开导航"><svg class="i"><use href="#menu"/></svg></button>
+<div class="search" role="search"><svg class="i"><use href="#search"/></svg><input type="search" id="query" autocomplete="off" aria-label="搜索页面名称、内容或网址" placeholder="搜索页面名称、内容或网址" spellcheck="false"><kbd>/</kbd><button hidden id="clear" class="plain" aria-label="清空搜索"><svg class="i"><use href="#close"/></svg></button></div>
+<div class="syncbar"><span id="status" role="status"></span><button id="sync" aria-label="同步页面" title="从 GitHub 重新检查网页"><svg class="i"><use href="#refresh"/></svg><span>同步页面</span></button></div>
+</div></header>
+<section class="content" aria-labelledby="heading">
+<div class="controls"><h1 id="heading">全部页面</h1><span id="count" aria-live="polite"></span><div class="tools">
+<label class="order" title="排列方式"><svg class="i"><use href="#sort"/></svg><span id="sortLabel">默认排序</span><svg class="i"><use href="#down"/></svg>
+<select id="order" aria-label="排列方式"><option value="default">默认排序</option><option value="date">最近更新</option><option value="name">名称排序</option><option value="star">收藏优先</option></select></label>
+<div class="switch" role="group" aria-label="显示方式"><button class="plain" id="tiles" title="卡片视图" aria-label="卡片视图" aria-pressed="true"><svg class="i"><use href="#grid"/></svg></button><button class="plain" id="rows" aria-label="列表视图" title="列表视图" aria-pressed="false"><svg class="i"><use href="#list"/></svg></button></div>
+</div></div>
+<div class="mobile shelf" id="quick"></div>
+<div id="items"></div>
+<div id="empty" hidden><svg class="i"><use href="#search"/></svg><h2></h2><p></p><button id="reset">查看全部页面</button></div>
+<noscript><p>开启 JavaScript 可使用搜索和收藏。所有页面也可以在这里直接打开。</p><a href="https://lianwan03-droid.github.io/cssp/" rel="noopener noreferrer" target="_blank">挖物放映室</a>
+<a href="https://lianwan03-droid.github.io/shuju/fupan.html" rel="noopener noreferrer" target="_blank">三平台内容复盘</a>
+<a href="https://lianwan03-droid.github.io/cssp/expand/" rel="noopener noreferrer" target="_blank">AI 扩图实操课</a>
+<a href="https://lianwan03-droid.github.io/woowu/liucheng/gongneng.html" rel="noopener noreferrer" target="_blank">挖物 AI 功能地图</a>
+<a href="https://lianwan03-droid.github.io/woowu-s01/" rel="noopener noreferrer" target="_blank">挖物宇宙 · 创作手册</a>
+<a href="https://lianwan03-droid.github.io/slash/" rel="noopener noreferrer" target="_blank">霓虹斩击</a>
+<a href="https://lianwan03-droid.github.io/shipin2/" rel="noopener noreferrer" target="_blank">这一口，等了三年</a>
+<a href="https://lianwan03-droid.github.io/cs/" rel="noopener noreferrer" target="_blank">挖物企业介绍</a>
+<a href="https://lianwan03-droid.github.io/shipin/" rel="noopener noreferrer" target="_blank">天，往左边一点</a>
+<a href="https://lianwan03-droid.github.io/woowu-sop.html" rel="noopener noreferrer" target="_blank">校企合作 · 内容运营 SOP</a>
+<a href="https://lianwan03-droid.github.io/zb/20261225.html" rel="noopener noreferrer" target="_blank">运营周报 · 12.19 – 12.25</a>
+<a href="https://lianwan03-droid.github.io/zb/20261218.html" rel="noopener noreferrer" target="_blank">运营周报 · 12.12 – 12.18</a>
+<a href="https://lianwan03-droid.github.io/zb/20261211.html" rel="noopener noreferrer" target="_blank">运营周报 · 12.07 – 12.11</a>
+<a href="https://lianwan03-droid.github.io/zb/20261204.html" rel="noopener noreferrer" target="_blank">运营周报 · 11.30 – 12.04</a>
+<a href="https://lianwan03-droid.github.io/zb/20261127.html" rel="noopener noreferrer" target="_blank">运营周报 · 11.23 – 11.27</a>
+<a href="https://lianwan03-droid.github.io/zb/20261120.html" rel="noopener noreferrer" target="_blank">运营周报 · 11.16 – 11.20</a>
+<a href="https://lianwan03-droid.github.io/zb/20261113.html" rel="noopener noreferrer" target="_blank">运营周报 · 11.07 – 11.13</a></noscript>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="clipboard"><form method="dialog"><button class="plain" aria-label="关闭"><svg class="i"><use href="#close"/></svg></button><label>复制页面地址<input readonly></label></form></dialog>
+<script>
+"use strict";
+const revision="3d2f19fb52e9";
+const seeds=[
+ {
+  "path": "cssp/index.html",
+  "cat": "film",
+  "title": "挖物放映室",
+  "desc": "看《相亲桌》《它比我还困》等三部短片，逐镜头查看原图和提示词，下载制作工程。",
+  "art": "cssp/img/ep03.jpg",
+  "tags": "它比我还困 买闹钟 还送凳子 阿展 栗子 AIGC 小旺 挖物宇宙 EP03 视频 咖啡馆",
+  "id": "d917202313d5637568a40e1f707e9cd0457e6997",
+  "stamp": "2026-12-29T04:48:14Z",
+  "date": "2026.12.29"
+ },
+ {
+  "path": "shuju/fupan.html",
+  "cat": "ops",
+  "title": "三平台内容复盘",
+  "desc": "按账号、日期和作品筛选抖音、小红书和快手的运营数据，导出明细表。",
+  "art": "chart",
+  "tags": "看板 运营分析 视频 图文 Excel 复盘 小旺 主号 官号 AIGC 播放量",
+  "id": "82fcc755de667c4f1fe06bc03ecab2891d60c3ba",
+  "stamp": "2026-12-30T10:26:40Z",
+  "date": "2026.12.30"
+ },
+ {
+  "path": "cssp/expand/index.html",
+  "cat": "learn",
+  "title": "AI 扩图实操课",
+  "desc": "跟小旺把咖啡馆门头竖照扩成 16:9 横幅，对照前后效果，复制完整提示词。",
+  "art": "cssp/img/wide.webp",
+  "tags": "小旺别玩啦 挖物 AI 拓图 16:9 视频教程",
+  "id": "2e492ed4bc3acdbe9d2a6640a231dc96fb93b36e",
+  "stamp": "2026-12-29T04:48:14Z",
+  "date": "2026.12.29"
+ },
+ {
+  "path": "woowu/liucheng/gongneng.html",
+  "cat": "learn",
+  "title": "挖物 AI 功能地图",
+  "desc": "从商品原图到图文和视频交付，按章节查找画布操作、图片处理和 Agent 用法。",
+  "art": "woowu/liucheng/lesson/cover.jpg",
+  "tags": "上新 画布 Agent 技能 教程 课程 18:07 操作流程",
+  "id": "3a794fcbb6968e40e56c230f3b99555f4dd47eed",
+  "stamp": "2026-12-25T10:30:42Z",
+  "date": "2026.12.25"
+ },
+ {
+  "path": "woowu-s01/index.html",
+  "cat": "learn",
+  "title": "挖物宇宙 · 创作手册",
+  "desc": "跟着第一季前两集学角色设定、分镜和剪辑，在素材库里找角色图和场景图。",
+  "art": "woowu-s01/EP02/frames/hush.webp",
+  "tags": "EP01 EP02 第一季 栗子 素材库 纯代码 教程 S01",
+  "id": "ca8ebcf9f54c548d159ecf2bb18f22a5a1243f05",
+  "stamp": "2026-12-24T10:08:23Z",
+  "date": "2026.12.24"
+ },
+ {
+  "path": "slash/index.html",
+  "cat": "game",
+  "title": "霓虹斩击",
+  "desc": "挥动双手切碎晶体，挑战 60 秒体感游戏，也能用鼠标或触屏玩。",
+  "art": "slash/cover.webp",
+  "tags": "NEON SLASH 摄像头 互动 小游戏",
+  "id": "0997fe6d239a5da91ad7643e06de0cda5c70c9a3",
+  "stamp": "2026-12-18T01:46:10Z",
+  "date": "2026.12.18"
+ },
+ {
+  "path": "shipin2/index.html",
+  "cat": "film",
+  "title": "这一口，等了三年",
+  "desc": "面馆灯箱里传来一声救命。按片段回看这部短片，直达结尾彩蛋。",
+  "art": "shipin2/poster.jpg",
+  "tags": "视频 挖物宇宙 S01E01 EP01 今天正常营业",
+  "id": "04b5d25c9e55683e439bffb7c3ae3b9b4882155f",
+  "stamp": "2026-12-22T12:47:23Z",
+  "date": "2026.12.22"
+ },
+ {
+  "path": "cs/index.html",
+  "cat": "brand",
+  "title": "挖物企业介绍",
+  "desc": "了解挖物的电商服务、AI 营销和选品商城，查找合作入口。",
+  "art": "company",
+  "tags": "WOOWU 官网 关于我们 品牌 平台",
+  "id": "a94972075e4c4e340ea41cf3b0ba19fd4015f442",
+  "stamp": "2026-12-03T03:09:07Z",
+  "date": "2026.12.03"
+ },
+ {
+  "path": "shipin/index.html",
+  "cat": "film",
+  "title": "天，往左边一点",
+  "desc": "从天庭白模、真人质感试镜到完整成片，切换三个版本看变化。",
+  "art": "shipin/poster03.jpg",
+  "tags": "挖物 天庭 神将 影像 视频",
+  "id": "7c1ed4de6482861bd24b7785771a8876f09e6ce8",
+  "stamp": "2026-12-21T11:52:41Z",
+  "date": "2026.12.21"
+ },
+ {
+  "path": "woowu-sop.html",
+  "cat": "ops",
+  "title": "校企合作 · 内容运营 SOP",
+  "desc": "查看挖物与福建海狮合作的选题、制作要求和三平台发布流程。",
+  "art": "sop",
+  "tags": "抖音 小红书 搜狐号 运营 执行 学生 实习",
+  "id": "320de15bea9012cec4ab1dda873072ad55f4022c",
+  "stamp": "2026-11-20T09:20:06Z",
+  "date": "2026.11.20"
+ },
+ {
+  "path": "zb/20261225.html",
+  "cat": "weekly",
+  "title": "运营周报 · 12.19 – 12.25",
+  "desc": "复盘《挖物宇宙》的观众留存，分析播放增长与注册下降的原因。",
+  "art": "week",
+  "tags": "工作周报 内容运营周报 2026 12月19–12月25",
+  "id": "ab8602205dd0542761843e78d56118547f510517",
+  "stamp": "2026-12-25T05:57:55Z",
+  "date": "2026.12.25"
+ },
+ {
+  "path": "zb/20261218.html",
+  "cat": "weekly",
+  "title": "运营周报 · 12.12 – 12.18",
+  "desc": "用代码演示白底图上新流程，分析黑五文章的分享来源。",
+  "art": "week",
+  "tags": "工作周报 内容运营周报 2026 12月12–12月18",
+  "id": "4f6a992ecdd9823879e4d0732b02e5ae5aabb441",
+  "stamp": "2026-12-18T10:07:54Z",
+  "date": "2026.12.18"
+ },
+ {
+  "path": "zb/20261211.html",
+  "cat": "weekly",
+  "title": "运营周报 · 12.07 – 12.11",
+  "desc": "改用 Remotion 制作视频，复盘搜狐与头条的搜索收录。",
+  "art": "week",
+  "tags": "工作周报 内容运营周报 2026 12月07–12月11",
+  "id": "62b97263a3cbbbf210678c64e22301e25c95c784",
+  "stamp": "2026-12-11T07:38:19Z",
+  "date": "2026.12.11"
+ },
+ {
+  "path": "zb/20261204.html",
+  "cat": "weekly",
+  "title": "运营周报 · 11.30 – 12.04",
+  "desc": "对比官号、小号与个人账号的视频表现，优化官网展示。",
+  "art": "week",
+  "tags": "工作周报 内容运营周报 2026 11月30–12月04",
+  "id": "17499c714dbda8fe88975cd5bd4c054f49b350ab",
+  "stamp": "2026-12-04T05:21:11Z",
+  "date": "2026.12.04"
+ },
+ {
+  "path": "zb/20261127.html",
+  "cat": "weekly",
+  "title": "运营周报 · 11.23 – 11.27",
+  "desc": "制作腾讯广告图文与视频素材，验证搜狐文章的搜索收录。",
+  "art": "week",
+  "tags": "工作周报 内容运营周报 2026 11月23–11月27",
+  "id": "97b898cc0bf4984214809b3e0b127f9906315e2a",
+  "stamp": "2026-11-27T03:06:18Z",
+  "date": "2026.11.27"
+ },
+ {
+  "path": "zb/20261120.html",
+  "cat": "weekly",
+  "title": "运营周报 · 11.16 – 11.20",
+  "desc": "分发 GEO 文章，梳理校企合作的内容发布流程。",
+  "art": "week",
+  "tags": "工作周报 内容运营周报 2026 11月16–11月20",
+  "id": "2a7c3e64187d8899149b65bb5d9289b569edc36e",
+  "stamp": "2026-11-20T07:19:12Z",
+  "date": "2026.11.20"
+ },
+ {
+  "path": "zb/20261113.html",
+  "cat": "weekly",
+  "title": "运营周报 · 11.07 – 11.13",
+  "desc": "搭建新版官网页面，梳理从内容制作到多平台分发的流程。",
+  "art": "week",
+  "tags": "工作周报 内容运营周报 2026 11月07–11月13",
+  "id": "adb27d3950537087e5f33b8a4b5fb032ce8a77d4",
+  "stamp": "2026-11-20T05:49:01Z",
+  "date": "2026.11.20"
+ }
+];
+function artwork(p) {
+  const svg=body=>`<svg class="art" aria-hidden="true" viewBox="0 -14 400 225" preserveAspectRatio="xMidYMid slice">${body.replace('width="400" height="196"','y="-15" width="400" height="227"')}</svg>`;
+  const dash=`<defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#d8f1ff"/><stop offset=".55" stop-color="#98bfff"/><stop offset="1" stop-color="#667fea"/></linearGradient>
+    <linearGradient id="bars" x2="0" y2="1"><stop stop-color="#315ff4"/><stop offset="1" stop-color="#95bcff"/></linearGradient>
+    <linearGradient id="area" x2="0" y2="1"><stop stop-color="#5284ff" stop-opacity=".37"/><stop offset="1" stop-color="#5284ff" stop-opacity="0"/></linearGradient>
+    <filter id="drop" x="-1" y="-1" width="3" height="3"><feDropShadow dx="1" dy="7" stdDeviation="10" flood-color="#284db8" flood-opacity=".21"/></filter></defs>
+    <rect width="400" height="196" fill="url(#sky)"/><g fill="none" stroke="#fff" opacity=".56"><circle cx="5" cy="216" r="167"/><circle cx="5" cy="216" r="192"/><circle cx="399" cy="-23" r="114"/><circle cx="399" cy="-23" r="133"/></g>
+    <g transform="translate(80 40) rotate(-6 124 85)">
+    <rect width="256" height="177" rx="13" fill="white" filter="url(#drop)"/>
+    <g fill="#dfe8fc"><rect x="17" y="16" width="76" height="7" rx="3.5" fill="#9bb8ef"/><rect x="17" y="29" width="49" height="4" rx="2"/><rect x="207" y="15" width="32" height="14" rx="5" fill="#dee9ff"/></g>
+    <path d="M15 48H241M15 70H241M15 92H241M15 114H241M15 136H241" stroke="#dbe5fb" stroke-dasharray="3 3"/>
+    ${[36,57,28,53,78,49,61,89,62,73,94,108].map((h,i)=>`<rect x="${17+18.9*i}" y="${159-h}" width="12" height="${h}" rx="3" fill="${[1,4,7,11].includes(i)?'url(#bars)':'#d4e4ff'}"/>`).join('')}
+    </g><g transform="translate(24 56) rotate(5 53 52)"><rect width="101" height="106" rx="12" fill="white" filter="url(#drop)"/><circle cx="50.5" cy="47" r="27" fill="none" stroke="#dce6ff" stroke-width="11"/><circle cx="50.5" cy="47" r="27" fill="none" stroke="#4268f7" stroke-width="11" stroke-dasharray="97 170" transform="rotate(-90 50.5 47)"/><circle cx="50.5" cy="47" r="27" fill="none" stroke="#41c2da" stroke-width="11" stroke-dasharray="36 170" transform="rotate(125 50.5 47)"/><rect x="19" y="89" width="63" height="4" rx="2" fill="#cfdbf6"/></g>
+    <g transform="translate(228 97) rotate(6 71 39)"><rect width="149" height="80" rx="11" fill="#fff" filter="url(#drop)"/><rect x="13" y="12" width="41" height="5" rx="2.5" fill="#c7d6f6"/><path d="M11 59 30 49 44 52 67 31 83 42 95 32 107 34 135 12V72H11Z" fill="url(#area)"/><path d="M11 59 30 49 44 52 67 31 83 42 95 32 107 34 135 12" stroke="#3369fc" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="135" cy="12" r="4" fill="#2b68ff"/></g>`;
+  if(p.art==='chart')return svg(dash);
+  if(p.art==='company')return svg(`<rect width="400" height="196" fill="#111414"/>${Array.from({length:13},(_,i)=>`<ellipse cx="194" cy="135" rx="${145+i*11}" ry="${38+i*5}" transform="rotate(${-11+i*3} 200 98)" fill="none" stroke="#ffe22b" stroke-width=".7" opacity="${.24-i*.013}"/>`).join('')}`)+`<img style="width:61%;z-index:0" loading="lazy" alt="" src="${base}cssp/img/english.png">`;
+  if(p.art==='sop')return svg(`<rect width="400" height="196" fill="#ffe276"/><path d="M0 164 400 91V196H0" fill="#ffcf4e"/><g transform="translate(235 -18) rotate(14)"><rect x="14" y="9" width="138" height="193" rx="11" fill="#eeab35"/><rect width="138" height="193" rx="11" fill="#fffdf6"/><rect x="19" y="25" width="66" height="7" rx="3.5" fill="#4a4238"/>${[55,90,125,160].map(y=>`<g transform="translate(22 ${y})"><circle r="9" fill="#ffd34e"/><path d="m-4 0 3 3 5-6" fill="none" stroke="#352c18" stroke-width="2"/><path d="M19 -4h73M19 4h43" stroke="#dad4c9" stroke-width="4" stroke-linecap="round"/></g>`).join('')}</g><text x="32" y="82" font-family="Arial" fill="#282319" font-size="13" font-weight="bold" letter-spacing="2">WOOWU</text><text x="29" y="136" fill="#282319" font-size="62" font-weight="900" font-family="Arial">SOP</text>`);
+  if(p.art==='week'){
+    const m=p.path.match(/(\d{4})(\d\d)(\d\d)\.html$/), theme=[["#dde8ff","#2443af"],["#d3f3ec","#176558"],["#eee5ff","#6c45b5"],["#ffebd8","#a75124"]][Math.floor(new Date(m.slice(1).join("-")).getTime()/604800000)%4];
+    return svg(`<rect width="400" height="196" fill="${theme[0]}"/><g fill="none" stroke="${theme[1]}" opacity=".4" stroke-width="1.2">${Array.from({length:23},(_,i)=>`<path d="M${95+i*6} 220C${312-i*2} ${130-i*4} ${233+i*4} ${306-i*3} ${376+i*5} -24"/>`).join('')}</g><g fill="${theme[1]}" font-family="Arial"><text x="31" y="61" font-size="13" letter-spacing="2" font-weight="bold">${m[1]} / WEEKLY</text><text x="27" y="136" font-size="70" letter-spacing="-3" font-weight="bold">${m[2]}.${m[3]}</text></g>`);
+  }
+  if(p.art)return `<img class="picture" src="${base}${p.art}" loading="lazy" alt="">`+(p.cat==='game'?`<img class="gametitle" loading="lazy" src="${base}slash/title.svg" alt="">`:'');
+  return icon("globe");
+}
+
+
+const base="https://lianwan03-droid.github.io/";
+const api="https://api.github.com/repos/lianwan03-droid/lianwan03-droid.github.io";
+const categories={
+ film:["影像作品","#8760de","#7347bd","#f2edff"],
+ learn:["教程手册","#e69b35","#a95d0b","#fff3de"],
+ ops:["运营工具","#377dff","#2d62c1","#eaf2ff"],
+ weekly:["工作周报","#17af89","#107c65","#def7ee"],
+ brand:["品牌介绍","#e16a84","#bc4868","#ffedf2"],
+ game:["互动游戏","#279ebd","#0a7896","#e0f7fd"],
+ other:["其他页面","#8a94a8","#5b687f","#eef2f7"]
+};
+const personal={all:["全部页面","grid"],saved:["我的收藏","star"],recent:["最近访问","history"]};
+const $=id=>document.getElementById(id);
+const icon=s=>`<svg aria-hidden="true" class="i"><use href="#${s}"/></svg>`;
+const escapeHtml=s=>String(s).replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const urlOf=path=>base+path.replace(/(^|\/)index\.html$/,"$1").split("/").map(encodeURIComponent).join("/");
+const day=iso=>iso?new Date(new Date(iso).getTime()+28800000).toISOString().slice(0,10).replaceAll("-","."):"";
+const db="page-library-v1:";
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(db+key))??fallback}catch{return fallback}}
+function save(key,data){try{localStorage.setItem(db+key,JSON.stringify(data));return true}catch{return false}}
+let timer;
+function message(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,2600)}
+function status(s,warning=false){$("status").className=warning?"warn":"";$("status").textContent=s}
+const asList=k=>{const a=read(k,[]);return Array.isArray(a)?a:[]};
+const saved=new Set(asList("stars"));
+let historyList=asList("opens"),mode=read("mode","tiles")==="rows"?"rows":"tiles";
+let group="all",current=[],query=$("query"),order=$("order");
+const allPaths=new Map(seeds.map(p=>[p.path,p]));
+const cached=read("snapshot",null);
+function validPath(path){
+ return typeof path==="string"&&/\.html?$/i.test(path)&&!/(^|\/)(?:404\.html?|word\/index\.html)$/i.test(path)&&!/(^|\/)[_.]|[\\\u0000-\u001f]/.test(path);
+}
+function validSnapshot(s){
+ return s&&s.rev===revision&&Array.isArray(s.rows)&&s.rows.length&&s.rows.every(p=>p&&validPath(p.path)&&Object.hasOwn(categories,p.cat)&&typeof p.title==="string"&&typeof p.desc==="string"&&typeof p.id==="string"&&typeof p.stamp==="string"&&(!p.date||/^\d{4}\.\d{2}\.\d{2}$/.test(p.date)));
+}
+function fromCache(p){return allPaths.get(p.path)?.id===p.id?allPaths.get(p.path):{...p,art:allPaths.get(p.path)?.art||(/^zb\/20\d{6}\.html$/.test(p.path)?"week":"")}}
+let pages=validSnapshot(cached)?cached.rows.map(fromCache):seeds.slice();
+function matches(p,kind){
+ if(kind==="recent")return historyList.includes(p.path);
+ if(kind==="saved")return saved.has(p.path);
+ return kind==="all"||p.cat===kind;
+}
+function renderNav(){
+ let top="",list="",tabs="";
+ for(const [key,[label]] of Object.entries({...personal,...categories})){
+   const n=pages.filter(p=>matches(p,key)).length;
+   if(!personal[key]&&!n&&key!==group)continue;
+   const att=`data-go="${key}" aria-current="${key===group}"`;
+   const row=`<button class="navitem ${personal[key]?"":"category"}" style="--tone:${categories[key]?.[1]||'inherit'}" ${att}>${icon(personal[key]?.[1]||"folder")}${label}<b>${n}</b></button>`;
+   if(personal[key])top+=row;else list+=row;
+   tabs+=`<button ${att}>${key==="all"?"全部":label}</button>`;
+ }
+ $("nav").innerHTML=top+'<div class="group">页面分类</div>'+list;
+ $("quick").innerHTML=tabs;
+ const selected=$("quick").querySelector('[aria-current="true"]');
+ if(selected)$("quick").scrollLeft=selected.offsetLeft-$("quick").offsetLeft-32;
+}
+function tile(p,i){
+ const [label,,ink,bg]=categories[p.cat],title=escapeHtml(p.title),desc=escapeHtml(p.desc);
+ const fav=saved.has(p.path),link=urlOf(p.path),action=fav?"取消收藏":"收藏";
+ return `<article class="card" data-i="${i}">
+   <div class="cover ${p.cat}" aria-hidden="true">${artwork(p)}</div>
+   <div class="copy">
+    <a href="${link}" title="${title} · ${link}" target="_blank" rel="noopener noreferrer"><span>${title}</span>${icon("open")}</a>
+    <p title="${desc}">${desc}</p>
+    <div class="meta"><span class="tag" style="--t:${ink};--tint:${bg}">${label}</span>${p.date?`<time class="date" datetime="${p.date.replaceAll('.','-')}" title="页面文件更新日期">${p.date}</time>`:""}
+    <div class="actions"><button class="plain" data-action="copy" title="复制链接" aria-label="复制链接 · ${title}">${icon("link")}</button><button class="plain" data-action="star" title="${action}" aria-label="${action} · ${title}" aria-pressed="${fav}">${icon("star")}</button></div></div>
+   </div></article>`;
+}
+function clean(s){return s.toLowerCase().normalize("NFKC").replace(/[\s·/._\-，、–：《》？！]/g,"")}
+function draw(){
+ const terms=query.value.trim().split(/\s+/).map(clean).filter(Boolean);
+ $("clear").hidden=!query.value;
+ document.querySelector("kbd").hidden=!!query.value;
+ $("heading").textContent=(personal[group]||categories[group])[0];
+ current=pages.filter(p=>{
+   if(!matches(p,group))return false;
+   const text=clean([p.title,p.desc,p.tags,p.date,p.path,base+p.path,categories[p.cat][0]].join(" "));
+   return terms.every(k=>text.includes(k));
+ });
+ if(group==="recent"&&order.value==="default")current.sort((a,b)=>historyList.indexOf(a.path)-historyList.indexOf(b.path));
+ else if(order.value==="name")current.sort((a,b)=>a.title.localeCompare(b.title,'zh-CN',{numeric:true}));
+ else if(order.value==="date")current.sort((a,b)=>(b.stamp||"").localeCompare(a.stamp||""));
+ else if(order.value==="star")current.sort((a,b)=>Number(saved.has(b.path))-Number(saved.has(a.path)));
+ $("sortLabel").textContent=order.selectedOptions[0].text;
+ $("count").textContent=current.length;
+ $("items").innerHTML=current.map(tile).join("");
+ $("empty").hidden=current.length>0;
+ $("items").hidden=!current.length;
+ if(!current.length){
+  const [image,title,detail]=terms.length?["search","没有找到匹配的页面","换个关键词，或在全部页面里搜索。"]:group==="saved"?["star","还没有收藏","点页面右下角的星号，收藏会保存在这个浏览器里。"]:group==="recent"?["history","还没有访问记录","从这里打开的页面会在这个浏览器里留下记录。"]:["folder","这个分类还没有页面","可以切换分类或重新同步。"];
+  $("empty").querySelector("use").setAttribute("href","#"+image);
+  $("empty").querySelector("h2").textContent=title;$("empty").querySelector("p").textContent=detail;
+ }
+}
+function view(next){
+ mode=next;$("items").className=mode;for(const id of ["tiles","rows"])$(id).setAttribute("aria-pressed",mode===id);
+}
+function drawer(open){
+ document.body.classList.toggle("drawer",open);$("mask").hidden=!open;
+ $("showNav").setAttribute("aria-expanded",open);document.querySelector("main").inert=open;
+ if(open)$("hideNav").focus();else if($("showNav").offsetWidth)$("showNav").focus();
+}
+function jump(next){
+ group=Object.hasOwn(categories,next)||Object.hasOwn(personal,next)?next:"all";
+ query.value="";order.value="default";order.options[0].text=group==="recent"?"访问顺序":"默认排序";
+ if(!$("mask").hidden)drawer(false);renderNav();draw();window.scrollTo(0,0);
+}
+function go(next){if(location.hash.slice(1)===next)jump(next);else location.hash=next}
+function record(path){
+ historyList=[path,...historyList.filter(v=>v!==path)].slice(0,80);save("opens",historyList);renderNav();
+ if(group==="recent"&&order.value==="default")setTimeout(draw,40);
+}
+async function copy(url){
+ try{await navigator.clipboard.writeText(url);message("已复制页面链接")}
+ catch{const d=$("clipboard");const input=d.querySelector("input");input.value=url;d.showModal();input.focus();input.select()}
+}
+function onCard(e){
+ const c=e.target.closest(".card");if(!c)return;
+ const p=current[+c.dataset.i];if(!p)return;
+ if(e.target.closest("a")){if(e.button===0||e.button===1)record(p.path);return}
+ if(e.type!=="click")return;
+ const btn=e.target.closest("button");
+ if(btn?.dataset.action==="copy")copy(urlOf(p.path));
+ if(btn?.dataset.action==="star"){
+   const add=!saved.has(p.path);
+   if(add)saved.add(p.path);else saved.delete(p.path);
+   const ok=save("stars",Array.from(saved));
+   message(ok?(add?"已加入我的收藏":"已取消收藏"):"仅在本次浏览中保存");
+   renderNav();
+   if(group==="saved"||order.value==="star"){draw();return}
+   btn.setAttribute("aria-pressed",add);btn.title=add?"取消收藏":"收藏";btn.setAttribute("aria-label",btn.title+" · "+p.title);
+ }
+}
+$("items").addEventListener("click",onCard);
+$("items").addEventListener("auxclick",onCard);
+$("items").addEventListener("error",e=>{
+ if(e.target.tagName!=="IMG")return;
+ const holder=e.target.parentElement;
+ e.target.remove();if(!holder.children.length)holder.innerHTML=icon("globe");
+},true);
+for(const key of ["nav","quick"])$(key).addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+for(const key of ["tiles","rows"])$(key).onclick=()=>{view(key);save("mode",key)};
+$("showNav").onclick=()=>drawer(true);$("hideNav").onclick=$("mask").onclick=()=>drawer(false);
+matchMedia("(max-width:830px)").onchange=e=>{if(!e.matches)drawer(false)};
+$("reset").onclick=()=>go("all");
+window.addEventListener("hashchange",()=>jump(location.hash.slice(1)));
+query.oninput=()=>{draw();window.scrollTo(0,0)};
+$("clear").onclick=()=>{query.value="";query.oninput();query.focus()};
+order.onchange=draw;
+document.addEventListener("keydown",e=>{
+ if($("clipboard").open||e.isComposing)return;
+ if(e.key==="Escape"){if(!$("mask").hidden)drawer(false);else if(e.target===query){query.value="";query.oninput();query.blur()}}
+ if(e.key==="/"&&$("mask").hidden&&e.target!==query&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();query.focus();query.select()}
+});
+view(mode);jump(location.hash.slice(1));
+
+
+function groupFor(path){
+ if(/^zb\//.test(path))return "weekly";
+ if(/^shuju\/|sop/i.test(path))return "ops";
+ if(/^cssp\/expand\/|^woowu(?:-s\d+)?\//.test(path))return "learn";
+ if(/^shipin\d*\/|^cssp\//.test(path))return "film";
+ if(/^cs\//.test(path))return "brand";
+ if(/^slash\//.test(path))return "game";
+ return "other";
+}
+async function request(url,method="GET"){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ try{return await fetch(url,{method,signal:controller.signal,credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",redirect:"error"})}
+ finally{clearTimeout(timer)}
+}
+async function commitTime(path){
+ try{
+ const r=await request(`${api}/commits?path=${encodeURIComponent(path)}&per_page=1`);
+ if(r.ok)return (await r.json())[0]?.commit?.committer?.date||"";
+ }catch{}
+ return "";
+}
+function plain(text){return (text||"").replace(/<[^>]*>/g," ").replace(/&(amp|lt|gt|quot|#39|nbsp);/g,(_,k)=>({amp:"&",lt:"<",gt:">",quot:'"',"#39":"'","nbsp":" "}[k])).replace(/\s+/g," ").trim().slice(0,200)}
+function extract(path,html){
+ const month=path.match(/^zb\/(20\d\d)(\d\d)(\d\d)\.html$/);
+ const raw=plain(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
+ const heading=plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
+ const tag=html.match(/<meta\b[^>]*\bname\s*=\s*["']description["'][^>]*>/i)?.[0]||"";
+ let desc=plain(tag.match(/\bcontent\s*=\s*["']([^"']+)/i)?.[1]);
+ let title=raw||heading||path.replace(/\/index\.html$/,"").replace(/\.html?$/,"");
+ if(month){
+  title=`运营周报 · ${month[1]}.${month[2]}.${month[3]}`;
+  desc=desc||(/(\d{1,2}\.\d{2}\s*[-–—至]\s*\d{1,2}\.\d{2})/.test(raw)?raw:"查看本周的内容运营数据和工作复盘。");
+ }
+ return {title,desc:desc||(heading&&heading!==title?heading:"/"+path),tags:raw,cat:groupFor(path),art:month?"week":""};
+}
+async function sync(manual=false){
+ if($("sync").disabled)return;
+ $("sync").disabled=true;
+ const old=new Map(pages.map(p=>[p.path,p]));
+ if(manual)status("正在检查");
+ try{
+  const r=await request(`${api}/git/trees/main?recursive=1`);
+  if(!r.ok)throw new Error("repository");
+  const tree=await r.json();
+  if(tree.truncated||!Array.isArray(tree.tree))throw new Error("incomplete");
+  const paths=tree.tree.filter(x=>x.type==="blob"&&x.mode!=="120000"&&validPath(x.path));
+  const kept=new Map();let retry=0,index=0,checks=0;
+  async function inspect(file){
+    const path=file.path,before=old.get(path),known=allPaths.get(path),id=file.sha;
+    if(!manual&&before?.id===id)return kept.set(path,before);
+    try{
+     const same=before?.id===id;
+     const r=await request(urlOf(path),same?"HEAD":"GET");
+     if(r.status===404||r.status===410){retry++;return}
+     if(!r.ok||!r.headers.get("content-type")?.toLowerCase().includes("text/html"))throw new Error("unverified");
+     if(same)return kept.set(path,before);
+     const text=(await r.text()).slice(0,160000);
+     const latest=extract(path,text);
+     const stamp=checks++<8?await commitTime(path):"";
+     const custom=known?{...known,tags:[known.tags,latest.title].join(' ')}:latest;
+     kept.set(path,{...custom,path,id,stamp,date:day(stamp)});
+    }catch{retry++;if(before)kept.set(path,before)}
+  }
+  async function worker(){while(index<paths.length)await inspect(paths[index++])}
+  await Promise.all(Array.from({length:4},worker));
+  if(!kept.size)throw new Error("empty");
+  const rank=new Map(seeds.map(({path},i)=>[path,i]));
+  const rows=[...kept.values()].sort((a,b)=>{
+    if(a.cat==="weekly"&&b.cat==="weekly")return b.path.localeCompare(a.path);
+    const pos=p=>rank.get(p.path)??(p.cat==="weekly"?rank.get("zb/20261225.html")-.5:-1);
+    return pos(a)-pos(b)||b.path.localeCompare(a.path);
+  });
+  const added=rows.filter(p=>!old.has(p.path)).length;
+  const changed=rows.length!==pages.length||rows.some((p,i)=>p.path!==pages[i].path||p.id!==pages[i].id);
+  pages=rows;
+  save("snapshot",{rev:revision,rows,at:Date.now(),retry});
+  if(changed){renderNav();draw()}
+  status(retry?`${retry} 项待复查`:"已同步",!!retry);
+  if(manual||added)message([`已收录 ${rows.length} 个页面`,added?`新增 ${added} 个`:"",retry?`${retry} 项待复查`:""].filter(Boolean).join("，"));
+ }catch{
+  status("本地目录",true);
+  if(manual)message("暂时无法同步，已保留原有目录");
+ }finally{$("sync").disabled=false}
+}
+$("sync").onclick=()=>sync(true);
+if(validSnapshot(cached)&&!cached.retry&&Date.now()-cached.at>=0&&Date.now()-cached.at<5*60000)status("已同步");
+else sync();
+
+</script>
+</body>
+</html>
